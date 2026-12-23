@@ -822,6 +822,22 @@ details.missions>summary::after{content:"▾";margin-left:auto;color:var(--muted
 .sharebox img{max-width:min(420px,92vw);max-height:76vh;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.6);animation:tvrIn .35s both}
 /* ==== /SHOW ==== */
 
+.awards .awg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.aw{position:relative;display:grid;gap:4px;justify-items:center;text-align:center;padding:14px 10px 12px;border-radius:16px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 18%,var(--panel2,#222)),var(--panel2,#222));border:1px solid color-mix(in srgb,var(--c) 45%,transparent);animation:awin .5s var(--d) both}
+@keyframes awin{from{opacity:0;transform:translateY(14px) scale(.94)}}
+.aw-ic{font-size:34px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.aw-t{font-size:15px;text-transform:uppercase;letter-spacing:.04em}
+.aw-p{display:inline-flex;align-items:center;gap:6px;font-weight:800}.aw-p .av{width:26px;height:26px;display:inline-block}.aw-p .av svg{width:100%;height:100%}
+.aw small{opacity:.75;font-size:12.5px;line-height:1.3}
+
+.awards .awg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.aw{position:relative;display:grid;gap:4px;justify-items:center;text-align:center;padding:14px 10px 12px;border-radius:16px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 18%,var(--panel2,#222)),var(--panel2,#222));border:1px solid color-mix(in srgb,var(--c) 45%,transparent);animation:awin .5s var(--d) both}
+@keyframes awin{from{opacity:0;transform:translateY(14px) scale(.94)}}
+.aw-ic{font-size:34px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.aw-t{font-size:15px;text-transform:uppercase;letter-spacing:.04em}
+.aw-p{display:inline-flex;align-items:center;gap:6px;font-weight:800}.aw-p .av{width:26px;height:26px;display:inline-block}.aw-p .av svg{width:100%;height:100%}
+.aw small{opacity:.75;font-size:12.5px;line-height:1.3}
+
 /* ===== Guerra de Clubes: visual ===== */
 
 :root{--gold:#f7c948;--green:#19c37d}
@@ -1490,6 +1506,98 @@ h1.hlogo svg.marca{width:min(520px,100%)}
 
 .evcard{display:flex;flex-direction:column;gap:3px;padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,rgba(247,201,72,.16),rgba(247,201,72,.04));border:1px solid rgba(247,201,72,.35);margin-bottom:8px;animation:evIn .5s cubic-bezier(.2,.9,.3,1.2) both}.evcard b{font-size:14px}.evcard.ev-crise{background:linear-gradient(90deg,rgba(255,77,97,.18),rgba(255,77,97,.04));border-color:rgba(255,77,97,.4)}
 @keyframes evIn{from{transform:scale(.9);opacity:0}}
+/* ==== JC2: vestiário, dossiê, campinho com os 11, funções e CPI ==== */
+.hero7{display:grid;grid-template-columns:1fr 1.05fr;gap:0;border-radius:26px;overflow:hidden;border:1px solid var(--edge);background:var(--panel);margin-top:14px;min-height:520px}
+.hero7 .hcol{padding:40px 36px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.hero7 .hlogo svg{max-width:300px;height:auto}
+.hero7 h1{font:400 clamp(48px,6.4vw,78px)/.92 Anton,Impact,sans-serif;text-transform:uppercase;margin:0;letter-spacing:.005em}
+.hero7 h1 em{font-style:normal;color:var(--acc)}
+.hero7 p{margin:0;color:var(--muted);font-size:16.5px;line-height:1.5}.hero7 p b{color:var(--acc2)}
+.vest{position:relative;min-height:440px;--fl:72%;overflow:hidden;background:linear-gradient(180deg,#221b26 0%,#15111a 72%,#2a1d16 72%,#1c140f 100%)}
+.v-wall{position:absolute;inset:0 0 28% 0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.35) 0 3px,transparent 3px 118px),linear-gradient(180deg,rgba(255,255,255,.04),transparent)}
+.v-lamp{position:absolute;top:-20px;width:46%;height:90%;background:linear-gradient(180deg,rgba(255,236,200,.2),transparent 80%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);animation:vlamp 5s ease-in-out infinite}
+.v-lamp.l1{left:2%}.v-lamp.l2{left:50%;animation-delay:-2.5s}
+@keyframes vlamp{50%{opacity:.6}}
+.v-rail{position:absolute;left:2%;right:2%;top:13%;height:8px;border-radius:4px;background:linear-gradient(#d5d0dc,#7d7787);box-shadow:0 4px 8px rgba(0,0,0,.5);z-index:1}
+.v-hang{position:absolute;top:calc(13% - 6px);width:19.4%;text-align:center;z-index:2;transform-origin:50% 0;animation:vsw 6s ease-in-out infinite}
+.v-hang.h0{left:.6%}.v-hang.h1{left:20.4%;animation-delay:-1s}.v-hang.h2{left:40.2%;animation-delay:-2s}.v-hang.h3{left:60%;animation-delay:-3s}.v-hang.h4{left:79.8%;animation-delay:-4s}
+@keyframes vsw{50%{transform:rotate(1.2deg)}}
+.v-hk{display:block;width:24px;height:15px;margin:0 auto -5px;border:3px solid #b0a8bc;border-bottom:none;border-radius:16px 16px 0 0;position:relative;z-index:2}
+.v-hang svg.kit{width:100%;height:auto;filter:drop-shadow(0 14px 12px rgba(0,0,0,.6))}
+.v-hang.sus svg.kit{filter:drop-shadow(0 0 18px rgba(255,59,74,.6)) drop-shadow(0 14px 12px rgba(0,0,0,.6))}
+.v-nm{display:inline-block;margin-top:4px;background:#efe7d6;color:#1b1414;font:400 14px "Special Elite",monospace;padding:2px 9px;transform:rotate(-2deg);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.v-env{position:absolute;left:47%;top:41%;width:50px;height:32px;z-index:3;background:linear-gradient(135deg,#d8c79c,#b49a63);border-radius:3px;box-shadow:0 4px 8px rgba(0,0,0,.5);transform:rotate(-14deg)}
+.v-env:after{content:"R$";position:absolute;inset:0;display:grid;place-items:center;font:900 13px Archivo,sans-serif;color:#3c7a35}
+.v-stamp{position:absolute;left:26%;top:52%;z-index:3;font:400 28px Anton,Impact,sans-serif;letter-spacing:.08em;color:#ff3b4a;border:3px solid #ff3b4a;padding:0 12px;border-radius:6px;transform:rotate(-10deg);background:rgba(15,8,10,.35);animation:vstamp 3.2s ease-in-out infinite}
+@keyframes vstamp{0%,70%,100%{transform:rotate(-10deg) scale(1)}75%{transform:rotate(-10deg) scale(1.12)}}
+.v-bench{position:absolute;left:4%;right:4%;bottom:22%;height:22px;border-radius:6px;background:linear-gradient(#8a5a35,#5b3a21);box-shadow:0 18px 26px rgba(0,0,0,.6)}
+.v-bug{position:absolute;left:18px;bottom:18px;display:flex;align-items:stretch;border-radius:10px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.5);font:400 20px Anton,Impact,sans-serif}
+.v-bug span{padding:6px 11px;background:#f3eee6;color:#111}.v-bug b{padding:6px 11px;background:#111;color:#fff;font-weight:400}.v-bug i{font:800 10.5px Archivo,sans-serif;letter-spacing:.14em;background:#ff3b4a;color:#fff;padding:0 11px;display:grid;place-items:center;font-style:normal}
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.st4{position:relative;background:var(--panel);border:1px solid var(--edge);border-radius:18px;padding:16px;display:grid;gap:6px;align-content:start}
+.st4 .st-n{position:absolute;right:14px;top:6px;font:400 38px Anton,Impact,sans-serif;color:color-mix(in srgb,var(--ink) 12%,transparent)}
+.st4 .st-ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:color-mix(in srgb,var(--acc) 14%,transparent);border:1px solid color-mix(in srgb,var(--acc) 32%,transparent)}
+.st4 b{font:400 21px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;margin-top:4px}
+.st4>span:last-child{color:var(--muted);font-size:14px;line-height:1.45}
+/* dossiê */
+.dossie{position:relative;display:grid;grid-template-columns:96px 1fr;gap:4px 14px;background:linear-gradient(170deg,#e9d7ae,#cdb27a);color:#2a1e12;border-radius:6px 14px 14px 14px;padding:20px 18px 14px;margin-top:14px;box-shadow:0 18px 30px rgba(0,0,0,.45);font-family:"Special Elite",monospace;cursor:pointer;text-align:left}
+.dossie:before{content:"";position:absolute;left:0;top:-13px;width:110px;height:15px;background:#d9c391;border-radius:8px 8px 0 0}
+.ds-clip{position:absolute;right:20px;top:-10px;width:14px;height:42px;border:3px solid #8f8f99;border-radius:8px}
+.ds-ph{background:#f5ecd6;padding:6px 6px 12px;box-shadow:0 3px 8px rgba(0,0,0,.3);transform:rotate(-3deg);align-self:start}
+.ds-ph svg{width:100%;height:auto;display:block}.ds-apito{display:grid;place-items:center;height:80px;color:#2a1e12}.ds-apito svg{width:64px}
+.ds-head{display:grid;gap:2px;align-content:start}.ds-lnk{font-size:12px;letter-spacing:.05em;color:#6b5332}
+.dossie h3{font:400 34px Anton,Impact,sans-serif;color:#b3121f;margin:2px 0;line-height:1;text-transform:uppercase;letter-spacing:.02em}
+.dossie.r-time h3{color:#1d6b35}.dossie.r-olheiro h3{color:#1d4f8f}.dossie.r-tecnico h3{color:#7a5a12}
+.ds-stamp{position:absolute;left:18px;top:64px;font:400 17px Anton,Impact,sans-serif;letter-spacing:.06em;color:rgba(179,18,31,.88);border:3px solid rgba(179,18,31,.88);padding:0 7px;transform:rotate(-14deg);background:rgba(245,236,214,.55);z-index:2}
+.dossie.r-time .ds-stamp{color:rgba(29,107,53,.88);border-color:rgba(29,107,53,.88)}.dossie.r-olheiro .ds-stamp{color:rgba(29,79,143,.9);border-color:rgba(29,79,143,.9)}.dossie.r-tecnico .ds-stamp{color:rgba(122,90,18,.9);border-color:rgba(122,90,18,.9)}
+.dossie p{grid-column:1/-1;margin:8px 0 0;font-size:14px;line-height:1.45}
+.ds-crew{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}.ds-crew .tagw{background:rgba(0,0,0,.08);color:#2a1e12}
+.ds-fun{grid-column:1/-1;display:grid;gap:2px;margin-top:6px;padding:8px 10px;border-radius:8px;background:rgba(0,0,0,.07);border:1px dashed rgba(42,30,18,.35)}.ds-fun b{font:700 14px Archivo,sans-serif}.ds-fun small{font-size:12.5px}
+.ds-hide{grid-column:1/-1;font-size:11.5px;opacity:.65;text-align:right;font-style:normal}
+.dossie.hid>*:not(.ds-hide):not(.ds-clip){filter:blur(9px);opacity:.6}
+.minirole .apito{width:26px;color:var(--gold,#f7c948)}
+/* campinho com os 11 */
+.pitch11{position:relative;width:100%;max-width:560px;margin:8px auto 0;aspect-ratio:4/5;border-radius:16px;background:repeating-linear-gradient(0deg,#1f6b3a 0 9.09%,#1b6234 9.09% 18.18%);border:2px solid rgba(255,255,255,.2);overflow:hidden;box-shadow:inset 0 0 60px rgba(0,0,0,.35)}
+.p-lines i{position:absolute;border:2px solid rgba(255,255,255,.35)}
+.p-box.t{left:24%;right:24%;top:-2px;height:14%;border-top:none}.p-box.b{left:24%;right:24%;bottom:-2px;height:14%;border-bottom:none}
+.p-mid{left:-2px;right:-2px;top:50%;height:0;border-width:2px 0 0!important}.p-circ{left:50%;top:50%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%}
+.ptk{position:absolute;transform:translate(-50%,-50%);width:17%;display:grid;justify-items:center;gap:1px;background:none;border:0;padding:0;color:#fff;font:inherit;text-align:center}
+.ptk .p11k{width:74%;display:block}.ptk .p11k svg{width:100%;height:auto;display:block;filter:drop-shadow(0 5px 6px rgba(0,0,0,.45))}
+.ptk b{font:800 12px/1.1 Archivo,sans-serif;text-shadow:0 1px 3px #000;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ptk em{font:800 9.5px Archivo,sans-serif;font-style:normal;letter-spacing:.06em;background:rgba(10,8,12,.85);color:#9ff0b9;border-radius:5px;padding:0 5px}
+.ptk.bot{opacity:.55;filter:saturate(.6)}.ptk.bot b{font-weight:600;font-size:11px}.ptk.bot em{color:#ccc}
+.ptk.hum{z-index:2}.ptk.hum em{color:#ffd54a}
+button.ptk.hum{cursor:pointer}button.ptk.hum:disabled{cursor:default}
+.ptk.hum.off{opacity:.5}.ptk.hum.off:after{content:"banco";position:absolute;top:-6px;right:4%;font:800 8.5px Archivo,sans-serif;text-transform:uppercase;background:#333;color:#ddd;border-radius:4px;padding:0 4px}
+.ptk.hum.on .p11k svg{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 8px var(--acc2,#2fd16a)) drop-shadow(0 5px 6px rgba(0,0,0,.45))}
+.ptk.hum b.hn{background:var(--c);color:#111;border-radius:6px;padding:1px 6px;text-shadow:none;box-shadow:0 2px 6px rgba(0,0,0,.4)}.ptk.hum.me b.hn{outline:2px solid #fff}.ptk.hum.bad em{background:#ff3b4a;color:#fff}
+.bench{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.bpos{font-style:normal;font-size:10px;font-weight:800;opacity:.75;margin-left:4px}
+.ppos{font-style:normal;font:800 10px Archivo,sans-serif;letter-spacing:.06em;background:color-mix(in srgb,var(--ink) 10%,transparent);border-radius:5px;padding:1px 5px;margin-left:auto}
+.pill.tec{background:#f7c948!important;color:#2a1e12!important;border-color:transparent!important}
+.vbtn2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.vbtn2 button{border-radius:14px;padding:13px;font:400 22px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;cursor:pointer;border:1px solid transparent}
+.vbtn2 .vy{background:#2fd16a;color:#06210f;box-shadow:0 5px 0 #18803c}.vbtn2 .vn{background:var(--panel2);color:#ff8a93;box-shadow:0 5px 0 rgba(0,0,0,.35);border-color:var(--edge)}
+.vbtn2 button.on{outline:3px solid var(--ink);outline-offset:2px}.vbtn2 button:active{transform:translateY(3px);box-shadow:none}
+.vflip{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:6px;perspective:600px}
+.vf{display:grid;justify-items:center;gap:2px;padding:8px 4px;border-radius:12px;background:var(--panel2);border:1px solid var(--edge);animation:vfl .6s var(--d) both}
+.vf .av{width:42px!important;height:42px!important;display:block}.vf .av svg{width:100%!important;height:100%!important}.vf b{font-size:12.5px}.vf em{font:900 11px Archivo,sans-serif;font-style:normal;border-radius:6px;padding:2px 8px}
+.vf.y em{background:#2fd16a;color:#06210f}.vf.n em{background:#ff3b4a;color:#fff}
+@keyframes vfl{from{transform:rotateY(90deg);opacity:0}to{transform:none;opacity:1}}
+.pwbox{display:grid;gap:6px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--gold,#f7c948) 9%,var(--panel2));border:1px solid color-mix(in srgb,var(--gold,#f7c948) 40%,transparent)}
+.pwbox b{font-size:15px}.pwbox small{color:var(--muted);line-height:1.4}.pwbox .btn{justify-self:start}
+.pwbox.on{background:color-mix(in srgb,var(--acc2) 12%,var(--panel2));border-color:color-mix(in srgb,var(--acc2) 45%,transparent)}.pwbox.used{opacity:.7}
+.pwpick{display:flex;flex-wrap:wrap;gap:6px}.pwpick .plc{width:auto;min-width:110px}
+.intel{display:grid;gap:6px;padding:12px 14px;border-radius:14px;background:#0f1a2a;border:1px solid rgba(63,169,245,.4);color:#dbe9f7}
+html.light .intel{background:#e7f1fb;color:#14324f}
+.intel .bad{color:#ff5a68;font-weight:800}.intel .good{color:#2fd16a;font-weight:800}
+.tvres{display:inline-flex;align-items:stretch;border-radius:10px;overflow:hidden;font:400 22px Anton,Impact,sans-serif;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.tvres span{background:#f3eee6;color:#111;padding:5px 11px}.tvres span.o{background:#ddd}.tvres b{background:#ff3b4a;color:#fff;padding:5px 12px;font-weight:400}.tvres.w b{background:#2fd16a;color:#06210f}
+.tvres i{font:800 11px Archivo,sans-serif;font-style:normal;letter-spacing:.14em;color:#ffd54a;background:#111;padding:0 12px;display:grid;place-items:center}
+.cpip{border-color:rgba(247,201,72,.5)!important;background:linear-gradient(160deg,color-mix(in srgb,#f7c948 10%,var(--panel)),var(--panel))!important}
+@media (max-width:860px){.hero7{grid-template-columns:1fr}.vest{min-height:340px}.hero7 .hcol{padding:26px 20px}.steps4{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.steps4{grid-template-columns:1fr}.v-nm{font-size:11px;padding:1px 5px}.v-stamp{font-size:20px}.ptk b{font-size:10px}.ptk em{font-size:8px}.ptk.bot b{font-size:9px}.dossie{grid-template-columns:76px 1fr}.dossie h3{font-size:27px}}
+.v-prop{position:absolute;bottom:calc(22% + 18px);font-size:34px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.6));z-index:2}.v-prop.b1{left:12%}.v-prop.b2{left:66%;font-size:30px}.v-prop.b3{left:80%;font-size:28px}
+/* ==== /JC2 ==== */
 /* ==== TEMA DO JOGO ==== */
 /* Jogo Comprado: escândalo das apostas: noite, néon vermelho do alerta e verde do dinheiro, carimbos de dossiê */
 :root{--paper:#0d0b10;--panel:#17131b;--panel2:#211b26;--ink:#f6efe9;--muted:#b3a8b8;--edge:rgba(255,255,255,.1);--acc:#ff3b4a;--acc2:#2fd16a;--on-acc:#fff;--hard:#050306}
@@ -1499,6 +1607,39 @@ html.light body{background:radial-gradient(circle at 10% -10%,rgba(214,31,51,.14
 .kick,.eyebrow{font-family:"Special Elite",monospace!important;font-weight:400!important;letter-spacing:.1em!important}
 .card{box-shadow:0 18px 40px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.04)!important}
 /* ==== /TEMA ==== */
+/* ==== KIT3: camisas v2 ==== */
+.kitg2{display:grid;grid-template-columns:200px 1fr;gap:14px;margin-top:8px;align-items:start}
+.kg-locker{position:relative;border-radius:16px;padding:18px 12px 12px;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#3a3245 0%,#1a1620 55%,#100e14 100%);border:1px solid rgba(255,255,255,.08)}
+.kg-locker:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 50px);pointer-events:none}
+.kg-spot{position:absolute;left:50%;top:-50px;width:220px;height:220px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,240,210,.2),transparent);pointer-events:none}
+.kg-hook{position:relative;display:block;width:26px;height:16px;margin:0 auto -6px;border:3px solid #9a93a6;border-bottom:none;border-radius:16px 16px 0 0;z-index:2}
+.kitbk{position:relative;width:150px;margin:0 auto;filter:drop-shadow(0 12px 14px rgba(0,0,0,.55))}
+.kitbk svg.kit{width:100%;height:auto;display:block}
+.kg-num{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;color:#d8d0e2}
+.kg-num span{font:800 10px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-right:2px}
+.kg-num b{min-width:30px;text-align:center;font-size:20px;font-weight:900;color:#fff}
+.kg-num button{width:30px;height:30px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#fff;font-size:18px;font-weight:900;cursor:pointer;line-height:1}
+.kg-num button:hover{background:rgba(255,255,255,.14)}
+.kg-tabs{display:flex;gap:6px;margin-bottom:8px}
+.kg-tabs button{padding:6px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:inherit;font-weight:700;font-size:13px;cursor:pointer;opacity:.75}
+.kitg2[data-tab="0"] .kg-tabs .t0,.kitg2[data-tab="1"] .kg-tabs .t1{background:var(--ink,#f3eee6);color:var(--paper,#111);opacity:1;border-color:transparent}
+.kitg2[data-tab="0"] .kg1,.kitg2[data-tab="1"] .kg0{display:none!important}
+.kitg2 .kits{display:grid!important;margin-top:0;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px}
+.kitg2 .kits button{position:relative;aspect-ratio:auto;display:grid;justify-items:center;gap:2px;padding:7px 3px 5px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:radial-gradient(100% 80% at 50% 10%,rgba(255,255,255,.08),rgba(255,255,255,.02));cursor:pointer;transition:transform .12s,border-color .12s}
+.kitg2 .kits button:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.25)}
+.kitg2 .kits button svg.kit{width:46px;height:46px}
+.kitg2 .kits button small{font-size:10px;line-height:1.1;opacity:.8;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kitg2 .kits button.on{border:2px solid var(--acc,#ff3b4a);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc,#ff3b4a) 22%,transparent)}
+.kitg2 .kits button.on:after{content:"✓";position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:var(--acc,#ff3b4a);color:var(--on-acc,#fff);font:900 10px/16px system-ui;text-align:center}
+.kitg2 .kits button.on small{font-weight:800;opacity:1}
+.kitg2 .kitsel{display:block;margin-top:8px;font-size:12.5px;opacity:.85}
+html.light .kitg2 .kits button{border-color:rgba(0,0,0,.1);background:rgba(0,0,0,.03)}
+html.light .kg-tabs button,html.light .kg-num button{border-color:rgba(0,0,0,.15)}
+svg.kit2{overflow:visible}
+@media (max-width:620px){.kitg2{grid-template-columns:1fr}.kitbk{width:120px}.kg-locker{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;padding:12px}.kg-locker .kg-hook,.kg-spot{display:none}.kg-num{flex-direction:column;margin:0}.kitg2 .kits{grid-template-columns:repeat(4,1fr)}}
+.kitg2 .kits button{color:inherit}
+
+/* ==== /KIT3 ==== */
 </style></head><body>
 <div id="app"><div class="boot"><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="fjc_g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1216"/><stop offset="1" stop-color="#0e0608"/></linearGradient></defs><rect x="4" y="4" width="112" height="112" rx="26" fill="url(#fjc_g4)"/><rect x="4" y="4" width="112" height="112" rx="26" fill="none" stroke="#ff3b4a" stroke-width="5"/><g transform="translate(60 62) scale(0.62)"><g transform="translate(-22 -38) rotate(-14)"><rect x="-26" y="-14" width="52" height="28" rx="3" fill="#1f9d55" stroke="#0b3d20" stroke-width="2.5"/><circle r="8" fill="none" stroke="#0b3d20" stroke-width="2"/><text x="0" y="4" text-anchor="middle" font-size="11" fill="#0b3d20" font-family="Arial" font-weight="bold">$</text></g><g transform="translate(4 -38) rotate(8)"><rect x="-26" y="-14" width="52" height="28" rx="3" fill="#2fd16a" stroke="#0b3d20" stroke-width="2.5"/><circle r="8" fill="none" stroke="#0b3d20" stroke-width="2"/><text x="0" y="4" text-anchor="middle" font-size="11" fill="#0b3d20" font-family="Arial" font-weight="bold">$</text></g><g transform="translate(-8 -38) rotate(-3)"><rect x="-26" y="-14" width="52" height="28" rx="3" fill="#27b860" stroke="#0b3d20" stroke-width="2.5"/><circle r="8" fill="none" stroke="#0b3d20" stroke-width="2"/><text x="0" y="4" text-anchor="middle" font-size="11" fill="#0b3d20" font-family="Arial" font-weight="bold">$</text></g><rect x="-22" y="-44" width="44" height="18" rx="7" fill="none" stroke="#14161c" stroke-width="10"/><rect x="-22" y="-44" width="44" height="18" rx="7" fill="none" stroke="#5b4636" stroke-width="5"/><rect x="-62" y="-30" width="124" height="80" rx="13" fill="#14161c"/><rect x="-58" y="-26" width="116" height="72" rx="10" fill="#6b4a2f"/><rect x="-58" y="-26" width="116" height="34" rx="10" fill="#7d5838"/><rect x="-58" y="2" width="116" height="9" fill="#3b2818"/><rect x="-14" y="-6" width="28" height="22" rx="4" fill="#f7c948" stroke="#14161c" stroke-width="3"/><circle cy="5" r="3.2" fill="#14161c"/><g transform="translate(0 30)"><circle r="13" fill="#fff" stroke="#14161c" stroke-width="3"/><path d="M0 -6l5.7 4.1-2.2 6.7h-7l-2.2-6.7z" fill="#14161c"/></g></g></svg><b>JOGO <i>COMPRADO</i></b><div class="bar"><i></i></div><small>Conferindo quem está na folha de pagamento...</small></div></div></div><div id="toast" class="toast" role="status"></div>
 <script src="config.js"></script>
@@ -1508,37 +1649,59 @@ const CLUBES = [{"id": 614, "n": "Flamengo", "s": "FLA", "a": "#c8102e", "b": "#
 if (false) module.exports = { CLUBES };
 
 /* ================= Jogo Comprado: telas ================= */
-const ROLE = { time: { n: "Jogador honesto", c: "#2fd16a" }, vendido: { n: "Vendido", c: "#ff3b4a" }, tecnico: { n: "Técnico", c: "#3fa9f5" } };
+const ROLE = { time: { n: "Ficha limpa", c: "#2fd16a" }, vendido: { n: "Vendido", c: "#ff3b4a" }, olheiro: { n: "Olheiro", c: "#3fa9f5" }, tecnico: { n: "Técnico", c: "#f7c948" } };
+const POSV = [
+  { k: "GOL", n: "Goleiro", s: "g", x: 50, y: 90, num: 1 }, { k: "LD", n: "Lateral-direito", s: "d", x: 84, y: 70, num: 2 }, { k: "ZAG", n: "Zagueiro", s: "d", x: 62, y: 76, num: 3 },
+  { k: "ZAG", n: "Zagueiro", s: "d", x: 38, y: 76, num: 4 }, { k: "LE", n: "Lateral-esquerdo", s: "d", x: 16, y: 70, num: 6 }, { k: "VOL", n: "Volante", s: "m", x: 50, y: 58, num: 5 },
+  { k: "MEI", n: "Meia", s: "m", x: 72, y: 46, num: 8 }, { k: "MEI", n: "Meia", s: "m", x: 28, y: 46, num: 10 }, { k: "PD", n: "Ponta-direita", s: "a", x: 82, y: 22, num: 7 },
+  { k: "CA", n: "Centroavante", s: "a", x: 50, y: 14, num: 9 }, { k: "PE", n: "Ponta-esquerda", s: "a", x: 18, y: 22, num: 11 }];
+const SETORV = { g: "Goleiro", d: "Defesa", m: "Meio-campo", a: "Ataque" };
+const FUNV = {
+  g: { k: "par", n: "Paredão", ic: "🧤", d: "Se você for titular, ative antes do jogo: a primeira entrega daquele jogo é anulada." },
+  d: { k: "mar", n: "Marcação", ic: "🛡️", d: "Na reunião, escolha alguém que jogou o último jogo: você vê em segredo se ele jogou pra ganhar ou entregou." },
+  m: { k: "lei", n: "Leitura de jogo", ic: "🔎", d: "Na reunião, escolha duas pessoas: você descobre em segredo se tem pelo menos um vendido entre elas." },
+  a: { k: "pen", n: "Pênalti decisivo", ic: "⚡", d: "Se você for titular, ative antes do jogo: se o time perder por uma entrega só, você cobra um pênalti (50%) pra virar." }
+};
 function clubC() { return CLUBES[(S && S.settings.club) || 0] || CLUBES[0]; }
 function oppC(i) { return CLUBES[i] || CLUBES[1]; }
 function crestImg(C) { return `https://tmssl.akamaized.net/images/wappen/head/${C.id}.png`; }
 function myRole() { const m = me(); return m && m.role; }
-function sizes() { const n = Math.min(10, Math.max(4, S.players.length)); return ({ 4: [2, 3, 2, 3, 3], 5: [2, 3, 2, 3, 3], 6: [2, 3, 4, 3, 4], 7: [2, 3, 3, 4, 4], 8: [3, 4, 4, 5, 5], 9: [3, 4, 4, 5, 5], 10: [3, 4, 4, 5, 5] })[n]; }
-function nBad() { return ({ 4: 1, 5: 2, 6: 2, 7: 3, 8: 3, 9: 3, 10: 4 })[Math.min(10, Math.max(4, S.players.length))]; }
+function tecP() { return S && S.players.find(p => p.role === "tecnico"); }
+function amTec() { const t = tecP(); return !!t && t.pid === MYPID; }
+function fieldP() { return S.players.filter(p => p.role !== "tecnico"); }
+function nField() { return Math.min(9, Math.max(3, (S.g ? fieldP().length : S.players.length - 1))); }
+function sizes() { return ({ 3: [2, 2, 2, 2, 2], 4: [2, 3, 2, 3, 3], 5: [2, 3, 2, 3, 3], 6: [2, 3, 4, 3, 4], 7: [2, 3, 3, 4, 4], 8: [3, 4, 4, 5, 5], 9: [3, 4, 4, 5, 5] })[nField()]; }
+function nBad() { return ({ 3: 1, 4: 1, 5: 2, 6: 2, 7: 3, 8: 3, 9: 3 })[nField()]; }
+function posOf(p) { return p && p.pos != null ? POSV[p.pos] : null; }
+function funOf(p) { const q = posOf(p); return q && S.settings.fun ? FUNV[q.s] : null; }
+function teamKit() { const C = clubC(), i = AVKITS.findIndex(k => k[4] === C.n); return i >= 0 ? i : ["p", C.a, C.b, "", C.n, { co: C.b }]; }
 function maleta(cls) { return `<svg class="maleta ${cls || ""}" viewBox="0 0 64 56" aria-hidden="true"><rect x="22" y="2" width="20" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="4"/><rect x="3" y="10" width="58" height="42" rx="7" fill="currentColor"/><rect x="3" y="24" width="58" height="5" fill="rgba(0,0,0,.28)"/><rect x="27" y="20" width="10" height="13" rx="2" fill="#f7c948"/><text x="32" y="47" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="13" fill="rgba(0,0,0,.45)">R$</text></svg>`; }
+function apito() { return `<svg class="apito" viewBox="0 0 64 48" aria-hidden="true"><path d="M8 20 h26 a14 14 0 1 1 -2 18 L16 38 a8 8 0 0 1 -8 -8 z" fill="currentColor"/><circle cx="44" cy="29" r="6" fill="rgba(0,0,0,.3)"/><path d="M8 20 l-4 -8 h14 l4 8" fill="currentColor" opacity=".7"/></svg>`; }
 
 /* ---------- início ---------- */
 function inviteView() {
   return `<section class="invwrap"><div class="card col play invcard" id="jogar"><span class="kick">Você foi convidado</span><h2>Sala <b class="num">${codeTxt(UI.invite)}</b></h2><label class="f" for="nm">Seu nome<input type="text" id="nm" maxlength="16" value="${esc(UI.name)}" placeholder="Ex.: Igão" autocomplete="off" enterkeyhint="go"></label><div class="f">Sua camisa${kitPicker(store("jc_av"), UI.name)}</div><input type="hidden" id="code" value="${esc(UI.invite)}"><button class="btn gold big" data-a="join">Entrar na sala</button><div class="err">${esc(UI.err)}</div><button class="btn sm ghost" data-a="noinv">Ver o jogo ou criar outra sala</button></div></section>`;
 }
 function heroArt() {
-  const P = [["Ana", 0], ["Beto", 3], ["Caio", 7], ["Duda", 11], ["Edu", 15]];
-  return `<div class="hart"><div class="h-pitch"></div>${P.map(([n, k], i) => `<div class="h-pl p${i} ${i === 2 ? "sus" : ""}"><span class="h-kit">${kitSVG(k, n[0])}</span><b>${n}</b>${i === 2 ? `<em class="h-stamp">VENDIDO?</em>` : ""}</div>`).join("")}
-    <div class="h-env"><span>${maleta()}</span><small>R$ 500 mil<br>pra perder</small></div><div class="h-score"><b>1</b><span>×</span><b>3</b><small>LANCE SUSPEITO</small></div></div>`;
+  const H = [["Ana", 0, 9], ["Beto", 3, 11], ["Caio", 7, 5], ["Duda", 2, 1], ["Edu", 19, 10]];
+  return `<div class="vest" aria-hidden="true"><div class="v-wall"></div><div class="v-lamp l1"></div><div class="v-lamp l2"></div><div class="v-rail"></div>
+    ${H.map(([n, k, num], i) => `<div class="v-hang h${i} ${i === 2 ? "sus" : ""}"><span class="v-hk"></span>${kitSVG(k, String(num), { back: 1, name: n })}<span class="v-nm">${n}</span></div>`).join("")}
+    <div class="v-env"></div><div class="v-stamp">VENDIDO?</div><div class="v-bench"></div><span class="v-prop b1">⚽</span><span class="v-prop b2">👟</span><span class="v-prop b3">🧴</span>
+    <div class="v-bug"><span>${esc(CLUBES[2].s)}</span><b>0 × 1</b><i>LANCE SUSPEITO</i></div></div>`;
 }
 function homeView() {
   if (UI.invite && !NET.code) return inviteView();
-  return `<section class="hero6"><div class="hcol"><div class="hlogo">${MARCA}</div><span class="kick">De 4 a 10 jogadores · online</span>
+  return `<section class="hero7"><div class="hcol"><div class="hlogo">${MARCA}</div><span class="kick">De 4 a 10 jogadores · online</span>
     <h1>Tem gente vendida<br><em>no seu time.</em></h1>
-    <p>Todo mundo joga no mesmo time, mas alguns foram comprados pela máfia das apostas. O capitão escala, o vestiário aprova e os escalados decidem em segredo: <b>jogar pra ganhar ou entregar o jogo</b>. Descubra quem está vendido antes de cair.</p>
+    <p>Todo mundo joga no mesmo time, mas alguns foram comprados pela máfia das apostas. O técnico escala, o vestiário aprova e os titulares decidem em segredo: <b>jogar pra ganhar ou entregar o jogo</b>. Descubra quem está vendido antes de a temporada acabar.</p>
     <div class="row hcta"><a class="btn gold big" href="#jogar">Jogar agora</a><button class="btn big" data-a="rules">Como funciona</button></div></div>
     ${heroArt()}</section>
-  <div class="feat4">${[[ico("grupo"), "O capitão escala", "A cada jogo um capitão diferente escolhe quem entra em campo. Escalar um vendido é pedir pra perder."], [ico("balao"), "O vestiário vota", "Todo mundo aprova ou recusa a escalação, e o voto de cada um fica à mostra. 5 recusas seguidas e o vestiário racha."], [maleta("fi"), "Ganhar ou entregar", "Os escalados escolhem em segredo. Uma entrega basta pra perder o jogo, e ninguém sabe de quem foi."], [ico("olho"), "Técnico e delação", "O técnico sabe quem são os vendidos, mas não pode se entregar: se o time for campeão, os vendidos ainda podem delatá-lo."]].map(([i, t, d]) => `<div><span class="fi">${i}</span><b>${t}</b><span>${d}</span></div>`).join("")}</div>
+  <div class="steps4">${[["📋", "O técnico escala", "Cada um tem uma posição num time de 11. O técnico escolhe quem da galera é titular; o resto do time é do clube."], ["🗳️", "O vestiário vota", "Todos aprovam ou vetam a escalação, e o voto de cada um fica à mostra. 5 vetos seguidos e o elenco racha."], ["💼", "Ganhar ou entregar", "Os titulares escolhem em segredo. Uma entrega basta pra perder, e o lance suspeito só diz de que setor veio."], ["🕵️", "Olheiro, delação e CPI", "O olheiro sabe quem foi comprado. Se o time for campeão, os vendidos tentam delatá-lo; se a máfia vencer, o técnico abre a CPI."]].map(([i, t, d], k) => `<div class="st4"><span class="st-n">0${k + 1}</span><span class="st-ic">${i}</span><b>${t}</b><span>${d}</span></div>`).join("")}</div>
   ${UI.invite ? `<div class="flash invite" style="margin-top:18px">${ico("casa")} Você foi convidado para a sala <b>${codeTxt(UI.invite)}</b>. Coloque seu nome e clique em <b>Entrar</b>.</div>` : ""}
   <div class="card col play" id="jogar" style="margin-top:22px">
     <div class="row"><span class="pi">${ico("grupo")}</span><div><h3>Jogar online</h3><span class="muted small">Crie uma sala e mande o link. De 4 a 10 pessoas, cada uma no seu celular.</span></div></div>
-    <div class="grid2"><label class="f" for="nm">Seu nome<input type="text" id="nm" maxlength="16" value="${esc(UI.name)}" placeholder="Ex.: Igão" autocomplete="off"></label>
-    <div class="f">Sua camisa${kitPicker(store("jc_av"), UI.name)}</div></div>
+    <label class="f" for="nm">Seu nome<input type="text" id="nm" maxlength="16" value="${esc(UI.name)}" placeholder="Ex.: Igão" autocomplete="off"></label>
+    <div class="f">Sua camisa${kitPicker(store("jc_av"), UI.name)}</div>
     ${window.CG_SERVER ? `<div class="row"><button class="btn gold big" data-a="create">Criar sala</button><span class="muted small">ou</span><input type="${UI.streamer ? "password" : "text"}" id="code" maxlength="4" placeholder="Código" value="${esc(UI.invite)}" style="max-width:130px;text-transform:uppercase" autocomplete="off"><button class="btn big" data-a="join">Entrar</button></div>
     ${rooms().length ? `<div class="row"><span class="small muted">Voltar para:</span>${rooms().slice(0, 3).map(r => `<button class="btn sm" data-a="rejoin" data-k="${esc(r.code)}">Sala ${codeTxt(r.code)}</button>`).join("")}</div>` : ""}`
     : `<div class="warn">O servidor das salas ainda não foi configurado nesta versão (arquivo <b>config.js</b>).</div>`}
@@ -1548,15 +1711,18 @@ function homeView() {
 /* ---------- sala ---------- */
 function lobbyView() {
   const st = S.settings, h = isHost(), dis = !h, n = S.players.length, C = clubC();
+  const NB = { 3: 1, 4: 1, 5: 2, 6: 2, 7: 3, 8: 3, 9: 3 };
   return `<section class="banner"><div><span class="kick">Sala de espera</span><h2>Sala ${codeTxt(S.code)}</h2><p>Manda o link pros amigos: quem abrir entra direto na sala.</p></div><div class="row bx"><button class="btn sm gold icb" data-a="copy">${ic("link")} ${isMobile() ? "Enviar link" : "Copiar link"}</button><button class="btn sm icb" data-a="qr">${ic("qr")} QR code</button></div></section>
   <div class="side"><div class="col">
     <div class="card col"><div class="row"><h3>O time da turma</h3><span class="spacer"></span><span class="clubpick">${crest(C, "md")}<b>${esc(C.n)}</b></span></div>
       <span class="small muted">${h ? "Escolha o clube que vocês vão defender (e que alguém vai trair)." : "O anfitrião escolhe o clube."}</span>
       <div class="clubs">${CLUBES.map((c, i) => `<button class="clb ${st.club === i ? "on" : ""}" data-a="set" data-k="club" data-v="${i}" ${dis ? "disabled" : ""} title="${esc(c.n)}">${crest(c, "sm")}<span>${esc(c.s)}</span></button>`).join("")}</div></div>
     <div class="card col"><h3>Regras da sala</h3>
-      <label class="f">Técnico e delação${seg("tec", st.tec, [[1, "Com técnico"], [0, "Sem papéis especiais"]], dis)}<small class="muted">Um jogador honesto é o técnico: ele sabe quem são os vendidos. Se o time for campeão, os vendidos ainda podem tentar adivinhar quem é o técnico e roubar o título.</small></label>
+      <label class="f">Olheiro e delação${seg("olh", st.olh, [[1, "Com olheiro"], [0, "Sem olheiro"]], dis)}<small class="muted">Um jogador honesto é o olheiro e sabe quem são os vendidos. Se o time for campeão, os vendidos ainda podem tentar adivinhar quem é ele e roubar o título.</small></label>
+      <label class="f">Funções das posições${seg("fun", st.fun, [[1, "Com funções"], [0, "Sem funções"]], dis)}<small class="muted">Cada setor tem um poder pra usar uma vez: 🧤 Paredão, 🛡️ Marcação, 🔎 Leitura de jogo e ⚡ Pênalti decisivo.</small></label>
+      <label class="f">CPI das apostas${seg("cpi", st.cpi, [[1, "Com CPI"], [0, "Sem CPI"]], dis)}<small class="muted">Se a máfia vencer, o técnico tem uma última chance: apontar todos os vendidos. Se acertar, o time vira o placar.</small></label>
       <div class="grid2"><label class="f">Tempo para escalar${seg("tPick", st.tPick, [[60, "60 s"], [90, "90 s"], [120, "2 min"]], dis)}</label><label class="f">Reunião no vestiário${seg("meet", st.meet, [[45, "45 s"], [60, "60 s"], [90, "90 s"]], dis)}</label></div>
-      <div class="lineups">${[4, 5, 6, 7, 8, 9, 10].map(k => `<span class="${Math.min(10, Math.max(4, n)) === k ? "on" : ""}"><b>${k}</b> jogadores · ${({ 4: 1, 5: 2, 6: 2, 7: 3, 8: 3, 9: 3, 10: 4 })[k]} ${k === 4 ? "vendido" : "vendidos"}</span>`).join("")}</div>
+      <div class="lineups">${[4, 5, 6, 7, 8, 9, 10].map(k => `<span class="${Math.min(10, Math.max(4, n)) === k ? "on" : ""}"><b>${k}</b> jogadores · técnico + ${k - 1} em campo · ${NB[k - 1]} ${NB[k - 1] === 1 ? "vendido" : "vendidos"}</span>`).join("")}</div>
     </div>
   </div><div class="col">
     <div class="card col"><div class="row"><h3>Na sala</h3><span class="spacer"></span><span class="pill">${n}/10</span></div>
@@ -1568,73 +1734,129 @@ function lobbyView() {
   </div></div>`;
 }
 
+/* ---------- campinho com os 11 ---------- */
+// mode: "pick" (técnico escolhe), "show" (titulares + clube)
+function pitchHTML(team, mode, sel) {
+  const G = S.g, tk = teamKit(), inTeam = id => team.includes(id), picked = sel || [];
+  const humans = {}; fieldP().forEach(p => { if (p.pos != null) humans[p.pos] = p; });
+  const tok = (p, i) => {
+    const q = POSV[i], h = humans[i];
+    if (h && (mode === "pick" || inTeam(h.pid))) {
+      const on = mode === "pick" ? picked.includes(h.pid) : true, mine = h.pid === MYPID;
+      return `<button class="ptk hum ${on ? "on" : "off"} ${mine ? "me" : ""} ${h.role === "vendido" && h.pid !== MYPID ? "bad" : ""}" style="left:${q.x}%;top:${q.y}%;--c:${h.color}" ${mode === "pick" ? `data-a="tpick" data-k="${h.pid}"` : "disabled"}><span class="p11k">${AV(h)}</span><b class="hn">${esc(h.name)}</b><em>${q.k}</em></button>`;
+    }
+    return `<span class="ptk bot" style="left:${q.x}%;top:${q.y}%"><span class="p11k">${kitSVG(tk, String(q.num))}</span><b>${esc(G.bots[i] || "")}</b><em>${q.k}</em></span>`;
+  };
+  return `<div class="pitch11"><div class="p-lines"><i class="p-box t"></i><i class="p-box b"></i><i class="p-mid"></i><i class="p-circ"></i></div>${POSV.map(tok).join("")}</div>`;
+}
+function benchHTML(team) {
+  const B = fieldP().filter(p => !team.includes(p.pid)); if (!B.length) return "";
+  return `<div class="bench"><span class="small muted">No banco:</span>${B.map(p => tag(p.pid, `<em class="bpos">${posOf(p) ? posOf(p).k : ""}</em>`)).join("")}</div>`;
+}
+
 /* ---------- jogo ---------- */
 function seasonBar() {
-  const G = S.g, C = clubC(), sz = sizes();
+  const G = S.g, C = clubC(), sz = sizes(), T = tecP();
   const slots = [0, 1, 2, 3, 4].map(i => { const r = G.res[i], cur = i === G.m && !r, O = oppC(G.opps[i % G.opps.length]);
-    return `<div class="slot ${r ? (r.lost ? "l" : "w") : cur ? "cur" : ""}"><span class="sl-n">Jogo ${i + 1}</span>${crest(O, "sm")}${r ? `<b class="num">${r.gf} × ${r.ga}</b><em>${r.lost ? "DERROTA" : "VITÓRIA"}</em>` : `<b class="num">${sz[i]}</b><em>${S.players.length >= 7 && i === 3 ? "escalados · 2 entregas" : "escalados"}</em>`}</div>`; }).join("");
+    return `<div class="slot ${r ? (r.lost ? "l" : "w") : cur ? "cur" : ""}"><span class="sl-n">Jogo ${i + 1}</span>${crest(O, "sm")}${r ? `<b class="num">${r.gf} × ${r.ga}</b><em>${r.lost ? "DERROTA" : "VITÓRIA"}</em>` : `<b class="num">${sz[i]}</b><em>${nField() >= 7 && i === 3 ? "titulares · 2 entregas" : "titulares"}</em>`}</div>`; }).join("");
   const W = G.res.filter(r => !r.lost).length, L = G.res.filter(r => r.lost).length;
-  return `<section class="season"><div class="ss-club">${crest(C, "lg")}<div><span class="kick">Temporada</span><b>${esc(C.n)}</b><small>${W} ${W === 1 ? "vitória" : "vitórias"} · ${L} ${L === 1 ? "derrota" : "derrotas"} · 3 pra decidir</small></div></div>
-    <div class="slots">${slots}</div><div class="rej" title="Escalações recusadas seguidas"><span>Recusas</span>${[0, 1, 2, 3, 4].map(i => `<i class="${i < G.rejects ? "on" : ""}"></i>`).join("")}</div></section>`;
+  return `<section class="season"><div class="ss-club">${crest(C, "lg")}<div><span class="kick">Temporada</span><b>${esc(C.n)}</b><small>${W} ${W === 1 ? "vitória" : "vitórias"} · ${L} ${L === 1 ? "derrota" : "derrotas"}${T ? ` · técnico: ${esc(T.name)}` : ""}</small></div></div>
+    <div class="slots">${slots}</div><div class="rej" title="Escalações vetadas seguidas"><span>Vetos</span>${[0, 1, 2, 3, 4].map(i => `<i class="${i < G.rejects ? "on" : ""}"></i>`).join("")}</div></section>`;
 }
 function roleCard() {
   const m = me(); if (!m || !m.role) return "";
-  const r = m.role, others = S.players.filter(p => p.pid !== MYPID && p.role === "vendido");
-  const C = clubC();
-  const body = r === "vendido" ? `<div class="rc-ic">${maleta()}</div><b>VOCÊ ESTÁ VENDIDO</b><p>A máfia das apostas te pagou para o ${esc(C.n)} perder 3 jogos. Quando for escalado, entregue o jogo sem dar bandeira.</p>${others.length ? `<div class="rc-mates"><span>Seus comparsas</span>${others.map(p => tag(p.pid)).join("")}</div>` : `<div class="rc-mates"><span>Você está sozinho nessa.</span></div>`}`
-    : r === "tecnico" ? `<div class="rc-ic">${ico("olho")}</div><b>VOCÊ É O TÉCNICO</b><p>Você sabe quem foi comprado, mas não pode falar abertamente: se o time for campeão, os vendidos tentam adivinhar quem é o técnico e roubar o título.</p><div class="rc-mates"><span>Os vendidos são</span>${others.map(p => tag(p.pid)).join("")}</div>`
-    : `<div class="rc-ic">${crest(C, "lg")}</div><b>VOCÊ É HONESTO</b><p>Você joga pra ganhar. Ajude o ${esc(C.n)} a vencer 3 jogos e descubra quem está vendido pelo jeito de votar e de escalar.</p>`;
-  return `<div class="rolecard r-${r} ${UI.hideRole ? "hid" : ""}" data-a="hiderole">${body}<em class="small">toque para ${UI.hideRole ? "mostrar" : "esconder"}</em></div>`;
+  const r = m.role, C = clubC(), q = posOf(m), f = funOf(m), others = S.players.filter(p => p.pid !== MYPID && p.role === "vendido");
+  const T = { vendido: ["Comprado", "Faça o " + esc(C.n) + " perder 3 jogos sem ser descoberto. Quando for titular, uma entrega basta.", "VENDIDO"], olheiro: ["Olheiro", "Você sabe quem foi comprado, mas não pode se entregar: se o time for campeão, os vendidos tentam te delatar.", "SIGILOSO"], time: ["Ficha limpa", "Você joga pra ganhar. Ajude o " + esc(C.n) + " a vencer 3 jogos e descubra quem está vendido.", "APROVADO"], tecnico: ["Técnico", "Você escala os titulares de cada jogo. Ninguém comprou você, mas você não sabe quem foi comprado. Se a máfia vencer, você comanda a CPI.", "OFICIAL"] }[r];
+  const photo = r === "tecnico" ? `<span class="ds-apito">${apito()}</span>` : kitSVG(kitIdx(m.av, m.name), String(kitNum(m.av) || (q ? q.num : "")));
+  const crew = r === "vendido" ? (others.length ? `<div class="ds-crew"><span>Seus comparsas:</span>${others.map(p => tag(p.pid)).join("")}</div>` : `<div class="ds-crew"><span>Você está sozinho nessa.</span></div>`) : r === "olheiro" ? `<div class="ds-crew"><span>Os vendidos são:</span>${others.map(p => tag(p.pid)).join("")}</div>` : "";
+  return `<div class="dossie r-${r} ${UI.hideRole ? "hid" : ""}" data-a="hiderole"><span class="ds-clip"></span>
+    <div class="ds-ph">${photo}</div><div class="ds-head"><span class="ds-lnk">ARQUIVO Nº ${String(1000 + (m.name.length * 137) % 9000).padStart(4, "0")} · ${esc(C.s)}</span><span class="ds-lnk">RESULTADO DO SORTEIO:</span><h3>${T[0]}</h3><span class="ds-lnk">${q ? `Posição: ${q.n.toUpperCase()} · ${SETORV[q.s]}` : "À beira do campo"}</span></div>
+    <span class="ds-stamp">${T[2]}</span><p>${T[1]}</p>${crew}
+    ${f ? `<div class="ds-fun"><b>${f.ic} Sua função: ${f.n}</b><small>${f.d}</small></div>` : ""}
+    <em class="ds-hide">toque para ${UI.hideRole ? "mostrar" : "esconder"}</em></div>`;
 }
 function plCard(pid, o) {
-  o = o || {}; const p = pl(pid), G = S.g, cap = G && G.capPid === pid, inTeam = G && G.team.includes(pid);
-  return `<button class="plc ${o.sel ? "sel" : ""} ${o.dim ? "dim" : ""} ${p.role ? "rk-" + p.role : ""}" ${o.a ? `data-a="${o.a}" data-k="${pid}"` : "disabled"} style="--c:${p.color}"><span class="plk">${AV(p)}</span>${cap ? `<i class="arm">C</i>` : ""}<b>${esc(p.name)}</b>${o.extra || ""}${p.role === "vendido" && pid !== MYPID ? `<em class="mk">vendido</em>` : ""}${!online(pid) ? `<small>offline</small>` : ""}</button>`;
+  o = o || {}; const p = pl(pid), q = posOf(p);
+  return `<button class="plc ${o.sel ? "sel" : ""} ${o.dim ? "dim" : ""} ${p.role ? "rk-" + p.role : ""}" ${o.a ? `data-a="${o.a}" data-k="${pid}"` : "disabled"} style="--c:${p.color}"><span class="plk">${AV(p)}</span><b>${esc(p.name)}</b>${q ? `<span class="ppos">${q.k}</span>` : ""}${o.extra || ""}${p.role === "vendido" && pid !== MYPID ? `<em class="mk">vendido</em>` : ""}${!online(pid) ? `<small>offline</small>` : ""}</button>`;
+}
+function powerBox(where) {
+  const m = me(); if (!m || !S.settings.fun || m.role === "tecnico" || m.pos == null) return "";
+  const f = funOf(m), G = S.g; if (!f) return "";
+  if (where === "play" && ((f.k !== "par" && f.k !== "pen") || !G.team.includes(MYPID))) return "";
+  if (where === "meet" && f.k !== "mar" && f.k !== "lei") return "";
+  if (m.used) return `<div class="pwbox used"><b>${f.ic} ${f.n}</b><small>Você já usou a sua função nesta temporada.</small></div>`;
+  if (where === "play") {
+    if ((f.k !== "par" && f.k !== "pen") || !G.team.includes(MYPID)) return "";
+    if (G.pw && G.pw[f.k] === MYPID) return `<div class="pwbox on"><b>${f.ic} ${f.n} ativado</b><small>Ninguém fica sabendo até o fim do jogo.</small></div>`;
+    return `<div class="pwbox"><b>${f.ic} ${f.n}</b><small>${f.d}</small><button class="btn sm gold" data-a="power" data-k="${f.k}">Ativar ${f.n.toLowerCase()}</button></div>`;
+  }
+  if (where === "meet") {
+    const R = G.res[G.res.length - 1];
+    if (f.k === "mar") { const c = R ? R.team.filter(id => id !== MYPID) : []; if (!c.length) return ""; return `<div class="pwbox"><b>${f.ic} ${f.n}</b><small>${f.d}</small><div class="pwpick">${c.map(id => plCard(id, { a: "pmar" })).join("")}</div></div>`; }
+    if (f.k === "lei") { UI.lei = (UI.lei || []).filter(id => S.players.some(p => p.pid === id)); const c = fieldP().filter(p => p.pid !== MYPID); return `<div class="pwbox"><b>${f.ic} ${f.n}</b><small>${f.d}</small><div class="pwpick">${c.map(p => plCard(p.pid, { a: "plei", sel: UI.lei.includes(p.pid) })).join("")}</div><button class="btn sm gold" data-a="pleigo" ${UI.lei.length === 2 ? "" : "disabled"}>Ler o jogo (${UI.lei.length}/2)</button></div>`; }
+  }
+  return "";
+}
+function intelBox() {
+  const m = me(); if (!m || !m.intel || !m.intel.length) return "";
+  return `<div class="intel"><b>🔒 Só você sabe</b>${m.intel.map(x => x.k === "mar" ? `<div>🛡️ Marcação: <b>${esc(pl(x.pid).name)}</b> ${x.v === "entregar" ? `<span class="bad">ENTREGOU</span>` : `<span class="good">jogou pra ganhar</span>`} no jogo ${x.m + 1}.</div>` : `<div>🔎 Leitura de jogo: entre <b>${esc(pl(x.ids[0]).name)}</b> e <b>${esc(pl(x.ids[1]).name)}</b> ${x.v ? `<span class="bad">tem pelo menos um vendido</span>` : `<span class="good">ninguém está vendido</span>`}.</div>`).join("")}<small class="muted">Você pode contar no chat, ou mentir.</small></div>`;
 }
 function mainPanel() {
-  const G = S.g, m = me(), cap = pl(G.capPid), N = sizes()[G.m], O = oppC(G.opps[G.m % G.opps.length]);
+  const G = S.g, m = me(), T = tecP(), N = sizes()[G.m], O = oppC(G.opps[G.m % G.opps.length]);
   const head = (k, h, dl) => `<div class="ahead"><span class="kick">${k}</span><span class="spacer"></span>${dlEl(dl)}</div><h2 class="aph">${h}</h2>`;
+  const nf = fieldP().length;
   if (G.step === "role") return `<div class="card col apanel">${head("Antes do primeiro jogo", "Confira o seu papel", G.dl)}${roleCard()}<div class="row"><button class="btn gold big" data-a="ready" ${m && m.ready ? "disabled" : ""}>${m && m.ready ? "Esperando os outros…" : "Entendi, bora"}</button><span class="small muted">${S.players.filter(p => p.ready).length} de ${S.players.length} prontos</span></div></div>`;
   if (G.step === "pick") {
-    const mine = G.capPid === MYPID; UI.pick = (UI.pick || []).filter(id => S.players.some(p => p.pid === id)).slice(0, N);
-    return `<div class="card col apanel">${head(`Jogo ${G.m + 1} · contra o ${esc(O.n)}`, mine ? `Você é o capitão: escale ${N}` : `${esc(cap.name)} está escalando ${N}`, G.dl)}
+    const mine = amTec(); UI.pick = (UI.pick || []).filter(id => fieldP().some(p => p.pid === id)).slice(0, N);
+    return `<div class="card col apanel">${head(`Jogo ${G.m + 1} · contra o ${esc(O.n)}`, mine ? `Escale ${N} titulares da galera` : `${esc(T ? T.name : "O técnico")} está escalando ${N} titulares`, G.dl)}
       <div class="vs">${crest(clubC(), "md")}<span>×</span>${crest(O, "md")}</div>
-      <div class="plgrid">${S.players.map(p => plCard(p.pid, mine ? { a: "tpick", sel: UI.pick.includes(p.pid) } : {})).join("")}</div>
-      ${mine ? `<div class="row"><button class="btn gold big" data-a="tconfirm" ${UI.pick.length === N ? "" : "disabled"}>Confirmar escalação (${UI.pick.length}/${N})</button><span class="small muted">Você pode se escalar.</span></div>` : `<p class="small muted">Enquanto isso, falem no chat: quem vocês querem em campo?</p>`}</div>`;
+      ${pitchHTML(mine ? UI.pick : [], "pick", mine ? UI.pick : [])}
+      ${mine ? `<div class="row"><button class="btn gold big" data-a="tconfirm" ${UI.pick.length === N ? "" : "disabled"}>Confirmar escalação (${UI.pick.length}/${N})</button><span class="small muted">Toque nos jogadores da galera. As outras vagas ficam com os jogadores do clube.</span></div>` : `<p class="small muted">Cada um joga na sua posição. Falem no chat: quem vocês querem em campo?</p>`}</div>`;
   }
   if (G.step === "vote") {
-    const my = G.votes[MYPID];
+    const my = G.votes[MYPID], voters = fieldP();
     return `<div class="card col apanel">${head(`Jogo ${G.m + 1} · votação no vestiário`, "Vocês aprovam essa escalação?", G.dl)}
-      <p class="small muted">${esc(cap.name)} escalou estes ${G.team.length}. A maioria precisa aprovar. ${G.rejects ? `Já foram <b>${G.rejects}</b> recusa${G.rejects > 1 ? "s" : ""} seguida${G.rejects > 1 ? "s" : ""}: na 5ª, os vendidos ganham.` : ""}</p>
-      <div class="plgrid">${G.team.map(id => plCard(id)).join("")}</div>
-      ${m ? `<div class="row vbtns"><button class="btn big vyes ${my === 1 ? "on" : ""}" data-a="vote" data-k="1">${ico("estrela")} Aprovar</button><button class="btn big vno ${my === 0 ? "on" : ""}" data-a="vote" data-k="0">${ic("x")} Recusar</button></div>` : ""}
-      <div class="voted">${S.players.map(p => `<span class="${G.votes[p.pid] != null ? "ok" : ""}" style="--c:${p.color}"><i class="av">${AV(p)}</i>${esc(p.name)}</span>`).join("")}</div></div>`;
+      <p class="small muted">${esc(T ? T.name : "O técnico")} escalou ${G.team.length} titulares da galera. A maioria do elenco precisa aprovar. ${G.rejects ? `Já foram <b>${G.rejects}</b> veto${G.rejects > 1 ? "s" : ""} seguido${G.rejects > 1 ? "s" : ""}: no 5º, os vendidos ganham.` : ""}</p>
+      ${pitchHTML(G.team, "show")}${benchHTML(G.team)}
+      ${m && m.role !== "tecnico" ? `<div class="vbtn2"><button class="vy ${my === 1 ? "on" : ""}" data-a="vote" data-k="1">👍 Aprovar</button><button class="vn ${my === 0 ? "on" : ""}" data-a="vote" data-k="0">✋ Vetar</button></div>` : `<div class="flash small">O vestiário está votando a sua escalação.</div>`}
+      <div class="voted">${voters.map(p => `<span class="${G.votes[p.pid] != null ? "ok" : ""}" style="--c:${p.color}"><i class="av">${AV(p)}</i>${esc(p.name)}</span>`).join("")}</div></div>`;
   }
   if (G.step === "play") {
     const inT = G.team.includes(MYPID), chose = G.cards[MYPID];
-    return `<div class="card col apanel">${head(`Jogo ${G.m + 1} · contra o ${esc(O.n)}`, inT ? "Como você vai jogar?" : "Os escalados estão decidindo…", G.dl)}
+    return `<div class="card col apanel">${head(`Jogo ${G.m + 1} · contra o ${esc(O.n)}`, inT ? "Como você vai jogar?" : "Os titulares estão decidindo…", G.dl)}
       ${inT ? (chose ? `<div class="flash">Escolha feita. Agora é torcer (ou fingir que torce).</div>` : `<div class="cards2"><button class="pcard2 win" data-a="card" data-k="ganhar"><span>${ico("estadio")}</span><b>Jogar pra ganhar</b><small>Dar o sangue pelo ${esc(clubC().s)}</small></button>
-        <button class="pcard2 lose" data-a="card" data-k="entregar" ${myRole() === "vendido" ? "" : "disabled"}><span>${maleta()}</span><b>Entregar o jogo</b><small>${myRole() === "vendido" ? "Ninguém vai saber que foi você" : "Só quem está vendido pode"}</small></button></div>`) : ""}
+        <button class="pcard2 lose" data-a="card" data-k="entregar" ${myRole() === "vendido" ? "" : "disabled"}><span>${maleta()}</span><b>Entregar o jogo</b><small>${myRole() === "vendido" ? "O lance suspeito só mostra o setor" : "Só quem está vendido pode"}</small></button></div>`) : ""}
+      ${powerBox("play")}
       <div class="plgrid">${G.team.map(id => plCard(id, { extra: G.cards[id] ? `<em class="okm">${ico("estrela")} decidiu</em>` : `<em class="wt">pensando…</em>` })).join("")}</div>
-      ${S.players.length >= 7 && G.m === 3 ? `<p class="small">Neste jogo o time só perde com <b>2 entregas</b>.</p>` : ""}</div>`;
+      ${nField() >= 7 && G.m === 3 ? `<p class="small">Neste jogo o time só perde com <b>2 entregas</b>.</p>` : ""}</div>`;
   }
   if (G.step === "match") return `<div class="card col apanel matchp" id="matchbox">${matchHTML()}</div>`;
   if (G.step === "meeting") {
     const R = G.res[G.res.length - 1], L = G.last;
     return `<div class="card col apanel">${head("Reunião no vestiário", R && R.lost ? "Perdemos. Quem entregou?" : "Vencemos. Mas dá pra confiar em todo mundo?", G.dl)}
-      ${R ? `<div class="sumula"><div class="su-res ${R.lost ? "l" : "w"}">${crest(clubC(), "md")}<b class="num">${R.gf} × ${R.ga}</b>${crest(oppC(R.opp), "md")}</div><div class="su-sus">${R.ent ? `<b>${R.ent}</b> ${R.ent === 1 ? "entrega" : "entregas"} na escalação` : "Nenhuma entrega: todo mundo jogou pra ganhar"}</div>
-        <div class="su-team"><span class="small muted">Em campo:</span>${R.team.map(id => tag(id)).join("")}</div></div>` : ""}
-      ${L ? `<div class="votes"><span class="small muted">Como cada um votou na escalação de ${esc(pl(L.cap).name)}:</span><div class="vlist">${S.players.map(p => `<span class="${L.votes[p.pid] === 1 ? "y" : "n"}">${tag(p.pid)}<b>${L.votes[p.pid] === 1 ? "aprovou" : "recusou"}</b></span>`).join("")}</div></div>` : ""}
-      <div class="row"><button class="btn gold big" data-a="ready" ${m && m.ready ? "disabled" : ""}>${m && m.ready ? "Esperando os outros…" : "Pronto pro próximo jogo"}</button><span class="small muted">${S.players.filter(p => p.ready).length} de ${S.players.length} prontos · próximo capitão: ${esc(pl(G.order[(G.cap) % G.order.length]).name)}</span></div></div>`;
+      ${R ? `<div class="sumula"><div class="tvres ${R.lost ? "l" : "w"}"><span>${esc(clubC().s)}</span><b class="num">${R.gf} × ${R.ga}</b><span class="o">${esc(oppC(R.opp).s)}</span><i>${R.lost ? "DERROTA" : "VITÓRIA"}</i></div>
+        <div class="su-sus">${R.ent ? `🚨 <b>${R.ent}</b> ${R.ent === 1 ? "lance suspeito" : "lances suspeitos"}: <b>${[...new Set(R.sets)].map(s => SETORV[s]).join(", ")}</b>` : "Nenhum lance suspeito: todo mundo jogou pra ganhar"}${R.saved ? " · 🧤 o paredão salvou uma entrega" : ""}${R.pen != null ? ` · ⚡ pênalti decisivo ${R.pen ? "convertido" : "perdido"}` : ""}</div>
+        <div class="su-team"><span class="small muted">Titulares:</span>${R.team.map(id => tag(id, `<em class="bpos">${posOf(pl(id)) ? posOf(pl(id)).k : ""}</em>`)).join("")}</div></div>` : ""}
+      ${L ? `<div class="votes"><span class="small muted">Como cada um votou na escalação:</span><div class="vflip">${fieldP().map((p, i) => `<div class="vf ${L.votes[p.pid] === 1 ? "y" : "n"}" style="--d:${i * 90}ms"><i class="av">${AV(p)}</i><b>${esc(p.name)}</b><em>${L.votes[p.pid] === 1 ? "APROVOU" : "VETOU"}</em></div>`).join("")}</div></div>` : ""}
+      ${powerBox("meet")}${intelBox()}
+      <div class="row"><button class="btn gold big" data-a="ready" ${m && m.ready ? "disabled" : ""}>${m && m.ready ? "Esperando os outros…" : "Pronto pro próximo jogo"}</button><span class="small muted">${S.players.filter(p => p.ready).length} de ${S.players.length} prontos</span></div></div>`;
   }
   if (G.step === "delacao") {
     const amBad = myRole() === "vendido";
-    return `<div class="card col apanel">${head("O time foi campeão… será?", amBad ? "Última chance: delate o técnico" : "Os vendidos estão escolhendo quem delatar", G.dl)}
-      <p>${amBad ? "Se vocês acertarem quem é o técnico, o título é anulado e a máfia vence. Combinem no chat (só um de vocês precisa apertar)." : "Se eles acertarem quem é o técnico, o título é anulado. Técnico: segura a emoção."}</p>
-      ${amBad ? `<div class="plgrid">${S.players.filter(p => p.role !== "vendido").map(p => plCard(p.pid, { a: "delata" })).join("")}</div>` : ""}</div>`;
+    return `<div class="card col apanel">${head("O time foi campeão… será?", amBad ? "Última chance: delate o olheiro" : "Os vendidos estão escolhendo quem delatar", G.dl)}
+      <p>${amBad ? "Se vocês acertarem quem é o olheiro, o título é anulado e a máfia vence. Combinem no chat (só um de vocês precisa apertar)." : "Se eles acertarem quem é o olheiro, o título é anulado. Olheiro: segura a emoção."}</p>
+      ${amBad ? `<div class="plgrid">${S.players.filter(p => p.role !== "vendido" && p.role !== "tecnico").map(p => plCard(p.pid, { a: "delata" })).join("")}</div>` : ""}</div>`;
+  }
+  if (G.step === "cpi") {
+    const mine = amTec(), nb = nBad(); UI.cpi = (UI.cpi || []).filter(id => fieldP().some(p => p.pid === id)).slice(0, nb);
+    return `<div class="card col apanel cpip">${head("CPI das apostas", mine ? `Aponte os ${nb} vendido${nb > 1 ? "s" : ""}` : `${esc(T ? T.name : "O técnico")} comanda a CPI`, G.dl)}
+      <p>${esc(G.cpiWhy || "")}. ${mine ? `Se você acertar <b>todos</b> os vendidos, a CPI vira o placar e o time vence.` : `Se o técnico acertar todos os vendidos, o time vira o placar. Ajudem no chat (ou atrapalhem).`}</p>
+      ${mine ? `<div class="plgrid">${fieldP().map(p => plCard(p.pid, { a: "cpipick", sel: UI.cpi.includes(p.pid) })).join("")}</div><button class="btn gold big" data-a="cpigo" ${UI.cpi.length === nb ? "" : "disabled"}>Fechar a CPI (${UI.cpi.length}/${nb})</button>` : ""}</div>`;
   }
   return "";
 }
 function minuteNow(M) { return Math.max(0, Math.min(90, Math.floor((now() - M.t - 1200) / 150))); }
+function evTxt(e) { return e.sus ? `${SETORV[e.set] || ""} · LANCE SUSPEITO` : e.k === "def" ? `defesa de ${esc(e.who)}` : e.who ? `${e.k === "pen" ? "pênalti de" : "gol de"} ${esc(e.who)} (${e.pos})` : ""; }
 function matchHTML() {
   const M = S.g.match; if (!M) return ""; const C = clubC(), O = oppC(M.opp), mn = minuteNow(M), done = mn >= 90;
   const evs = M.ev.filter(e => done || e.m <= mn); const sc = evs.length ? evs[evs.length - 1].sc : [0, 0];
@@ -1642,8 +1864,8 @@ function matchHTML() {
     <div class="tvbar"><span class="live">${done ? "ENCERRADO" : "● AO VIVO"}</span><span>Campeonato da Resenha</span></div>
     <div class="sb" style="--ca:${C.a};--cd:${O.a}"><div class="st">${crest(C, "xl")}<b>${esc(C.n)}</b></div><div class="sc"><b class="num">${sc[0]}</b><span>:</span><b class="num">${sc[1]}</b><em class="num ${done ? "end" : ""}">${done ? "FIM" : mn + "'"}</em></div><div class="st">${crest(O, "xl")}<b>${esc(O.n)}</b></div></div>
     <div class="mbar"><i style="width:${Math.min(100, mn / 90 * 100)}%"></i></div>
-    <div class="evs">${evs.slice().reverse().map(e => `<div class="ev ${e.sus ? "sus" : ""} s${e.s} ${!done && mn - e.m < 3 ? "nw" : ""}"><span class="num">${e.m}'</span><i>${e.sus ? "🚨" : e.k === "gol" ? "⚽" : "•"}</i><b>${esc(e.txt)}</b><small>${e.sus ? "LANCE SUSPEITO" : e.who ? "gol de " + esc(e.who) : ""}</small></div>`).join("") || `<div class="muted small">Bola rolando…</div>`}</div>
-    ${done ? `<div class="mres ${M.lost ? "d" : "a"}">${M.lost ? `Derrota. ${M.ent} ${M.ent === 1 ? "entrega" : "entregas"} na escalação.` : M.ent ? `Vitória, apesar de ${M.ent} entrega${M.ent > 1 ? "s" : ""}!` : "Vitória limpa: ninguém entregou."}</div>` : ""}`;
+    <div class="evs">${evs.slice().reverse().map(e => `<div class="ev ${e.sus ? "sus" : ""} s${e.s} ${!done && mn - e.m < 3 ? "nw" : ""}"><span class="num">${e.m}'</span><i>${e.k === "def" ? "🧤" : e.k === "pen" ? (e.miss ? "❌" : "⚡") : e.sus ? "🚨" : e.k === "gol" ? "⚽" : "•"}</i><b>${esc(e.txt)}</b><small>${evTxt(e)}</small></div>`).join("") || `<div class="muted small">Bola rolando…</div>`}</div>
+    ${done ? `<div class="mres ${M.lost ? "d" : "a"}">${M.lost ? `Derrota. ${M.ent} ${M.ent === 1 ? "entrega" : "entregas"} entre os titulares.` : M.ent ? `Vitória, apesar de ${M.ent} entrega${M.ent > 1 ? "s" : ""}!` : "Vitória limpa: ninguém entregou."}</div>` : ""}`;
 }
 let lastMin = -1;
 function liveMatch() {
@@ -1652,21 +1874,22 @@ function liveMatch() {
   const M = S.g.match, mn = minuteNow(M);
   if (mn !== lastMin) {
     const nw = M.ev.filter(e => e.m > lastMin && e.m <= mn), C = clubC(), O = oppC(M.opp);
-    if (nw.length <= 2) nw.forEach(e => { if (typeof tvLower === "function") tvLower({ k: e.k === "gol" ? "goal" : "", tag: e.sus ? "🚨" : "GOL", min: e.m + "'", txt: e.sus ? "Lance suspeito: " + e.txt : e.s ? "Gol do " + O.n : "Gol de " + e.who, sub: `${C.s} ${e.sc[0]} x ${e.sc[1]} ${O.s}`, c: e.sus ? "#ff3b4a" : e.s ? O.a : C.a }); if (e.k === "gol" && !e.s) { SFX.goal(); if (typeof tvReplay === "function") setTimeout(() => tvReplay({ right: true, c: C.a, c2: O.a, who: "Gol de " + e.who, sub: `${C.s} ${e.sc[0]} x ${e.sc[1]} ${O.s}` }), 700); } else if (e.sus) SFX.bad(); });
+    if (nw.length <= 2) nw.forEach(e => { const goal = (e.k === "gol" || (e.k === "pen" && !e.miss)); if (typeof tvLower === "function") tvLower({ k: goal ? "goal" : "", tag: e.sus ? "🚨" : e.k === "def" ? "🧤" : e.k === "pen" ? "⚡" : "GOL", min: e.m + "'", txt: e.sus ? "Lance suspeito na " + (SETORV[e.set] || "").toLowerCase() : e.s ? "Gol do " + O.n : e.k === "def" ? "Defesa milagrosa de " + e.who : (e.miss ? "Pênalti perdido por " : "Gol de ") + e.who, sub: `${C.s} ${e.sc[0]} x ${e.sc[1]} ${O.s}`, c: e.sus ? "#ff3b4a" : e.s ? O.a : C.a }); if (goal && !e.s) { SFX.goal(); if (typeof tvReplay === "function") setTimeout(() => tvReplay({ right: true, c: C.a, c2: O.a, who: "Gol de " + e.who, sub: `${C.s} ${e.sc[0]} x ${e.sc[1]} ${O.s}` }), 700); } else if (e.sus) SFX.bad(); });
     if (lastMin < 0 && mn < 3) SFX.whistle(); if (mn >= 90 && lastMin < 90) { SFX.whistle(); if (!M.lost) confetti(60); }
     lastMin = mn;
   }
 }
 setInterval(liveMatch, 200);
 function sidePanel() {
-  const G = S.g;
-  return `<div class="card col"><h3>O elenco</h3><div class="plist2">${S.players.map(p => `<div class="pl2 ${p.role ? "rk-" + p.role : ""}" style="--c:${p.color}"><i class="av">${AV(p)}</i><b>${esc(p.name)}</b>${G.capPid === p.pid ? `<i class="arm">C</i>` : ""}${p.pid === MYPID ? `<span class="pill you">você</span>` : ""}${p.role === "vendido" && p.pid !== MYPID ? `<span class="pill bad">vendido</span>` : ""}</div>`).join("")}</div>
-    <span class="small muted">${nBad()} ${nBad() === 1 ? "vendido" : "vendidos"} no elenco${S.settings.tec ? " · 1 técnico" : ""}</span></div>`;
+  const T = tecP();
+  return `<div class="card col"><h3>O elenco</h3><div class="plist2">${T ? `<div class="pl2 rk-tecnico" style="--c:${T.color}"><i class="av">${AV(T)}</i><b>${esc(T.name)}</b><span class="pill tec">técnico</span>${T.pid === MYPID ? `<span class="pill you">você</span>` : ""}</div>` : ""}
+    ${fieldP().slice().sort((a, b) => (a.pos == null ? 99 : a.pos) - (b.pos == null ? 99 : b.pos)).map(p => { const q = posOf(p); return `<div class="pl2 ${p.role ? "rk-" + p.role : ""}" style="--c:${p.color}"><i class="av">${AV(p)}</i><b>${esc(p.name)}</b>${p.pid === MYPID ? `<span class="pill you">você</span>` : ""}${p.role === "vendido" && p.pid !== MYPID ? `<span class="pill bad">vendido</span>` : ""}${q ? `<span class="ppos">${q.k}</span>` : ""}</div>`; }).join("")}</div>
+    <span class="small muted">${nBad()} ${nBad() === 1 ? "vendido" : "vendidos"} no elenco${S.settings.olh ? " · 1 olheiro" : ""}${S.settings.fun ? " · funções ligadas" : ""}</span></div>`;
 }
 function logBox() { return `<div class="card col"><h3>Súmula</h3><div class="log">${S.log.slice(-12).reverse().map(l => `<div>${esc(l.txt)}</div>`).join("")}</div></div>`; }
 function gameView() {
   const mob = isMobile(), host = isHost() ? `<div class="row"><button class="btn sm ghost" data-a="endgame">${UI.endAsk ? "Encerrar mesmo?" : "Encerrar temporada"}</button></div>` : "";
-  const mini = S.g.step !== "role" && me() && me().role ? `<div class="minirole r-${me().role}" data-a="peek">${me().role === "vendido" ? maleta() : me().role === "tecnico" ? ico("olho") : crest(clubC(), "sm")}<span>${UI.peek ? ROLE[me().role].n : "Toque para ver seu papel"}</span></div>` : "";
+  const r = me() && me().role, mini = S.g.step !== "role" && r ? `<div class="minirole r-${r}" data-a="peek">${r === "vendido" ? maleta() : r === "olheiro" ? ico("olho") : r === "tecnico" ? apito() : crest(clubC(), "sm")}<span>${UI.peek ? ROLE[r].n + (posOf(me()) ? " · " + posOf(me()).n : "") : "Toque para ver seu papel"}</span></div>` : "";
   if (mob) {
     const tabs = `<nav class="bnav">${[["jogo", "Jogo", "estadio"], ["elenco", "Elenco", "grupo"], ["chat", "Resenha", "balao"]].map(([k, n, i]) => `<button class="${UI.tab === k ? "on" : ""}" data-a="tab" data-k="${k}">${ico(i)}<span>${n}</span></button>`).join("")}</nav>`;
     return tabs + seasonBar() + (UI.tab === "elenco" ? sidePanel() + logBox() + host : UI.tab === "chat" ? chatBox() : mini + mainPanel());
@@ -1678,21 +1901,24 @@ function gameView() {
 function finalView() {
   const w = S.win, C = clubC(), bad = w.side === "vendidos", none = w.side === "ninguem";
   const head = bad ? `<div class="champtf">${trofeu3d({ html: maleta(), c: "#ff3b4a" })}</div><span class="kick">A máfia venceu</span><h1>Jogo comprado</h1>` : none ? `<span class="kick">Temporada encerrada</span><h1>Sem campeão</h1>` : `<div class="champtf">${trofeu3d({ img: crestImg(C), c: C.a })}</div><span class="kick">Campeão da temporada</span><h1>${esc(C.n)}</h1>`;
+  const G = S.g;
   return `<section class="champ2 ${bad ? "mafia" : ""}" style="--c:${bad ? "#ff3b4a" : C.a}">${head}<p>${esc(w.reason)}</p></section>
-  <div class="card col"><h3>Quem era quem</h3><div class="reveal">${w.rank.map(r => { const p = pl(r.pid); return `<div class="rv r-${r.role} ${r.won ? "won" : ""}" style="--c:${p.color}"><span class="plk">${AV(p)}</span><b>${esc(p.name)}</b><em>${ROLE[r.role] ? ROLE[r.role].n : ""}</em>${r.won ? `<small>venceu</small>` : ""}</div>`; }).join("")}</div></div>
-  ${S.g ? `<div class="card col"><h3>A temporada</h3><div class="seasonres">${S.g.res.map(R => `<div class="sr ${R.lost ? "l" : "w"}"><span>Jogo ${R.m + 1}</span>${crest(oppC(R.opp), "sm")}<b class="num">${R.gf} × ${R.ga}</b><small>${R.ent ? R.ent + " entrega" + (R.ent > 1 ? "s" : "") : "limpo"}</small><div class="sr-t">${R.team.map(id => `<i class="av" title="${esc(pl(id).name)}">${AV(pl(id))}</i>`).join("")}</div></div>`).join("")}</div></div>` : ""}
+  <div class="card col"><h3>Quem era quem</h3><div class="reveal">${w.rank.map(r => { const p = pl(r.pid), q = r.pos != null ? POSV[r.pos] : null; return `<div class="rv r-${r.role} ${r.won ? "won" : ""}" style="--c:${p.color}"><span class="plk">${AV(p)}</span><b>${esc(p.name)}</b><em>${ROLE[r.role] ? ROLE[r.role].n : ""}${q ? " · " + q.k : ""}</em>${r.won ? `<small>venceu</small>` : ""}</div>`; }).join("")}</div>
+    ${G && G.cpi ? `<p class="small">CPI: o técnico apontou ${G.cpi.ids.map(id => esc(pl(id).name)).join(", ")} e acertou ${G.cpi.hit}.</p>` : ""}</div>
+  ${G ? `<div class="card col"><h3>A temporada</h3><div class="seasonres">${G.res.map(R => `<div class="sr ${R.lost ? "l" : "w"}"><span>Jogo ${R.m + 1}</span>${crest(oppC(R.opp), "sm")}<b class="num">${R.gf} × ${R.ga}</b><small>${R.ent ? R.ent + " entrega" + (R.ent > 1 ? "s" : "") : "limpo"}</small><div class="sr-t">${R.team.map(id => `<i class="av" title="${esc(pl(id).name)}">${AV(pl(id))}</i>`).join("")}</div></div>`).join("")}</div></div>` : ""}
   ${endBar()}`;
 }
 
 /* ---------- regras ---------- */
 function rulesModal() {
   return `<div class="modal" data-a="rulesclose"><div class="mbox rules" data-stop="1"><button class="btn sm ghost mx" data-a="rulesclose">${ic("x")}</button><span class="kick">Regras</span><h2>Jogo Comprado</h2>
-    <p>De 4 a 10 jogadores, todos no mesmo time. No começo cada um recebe um papel em segredo: a maioria é <b>honesta</b>, mas alguns estão <b>vendidos</b> para a máfia das apostas (1 vendido com 4 jogadores, 2 com 5 ou 6, 3 com 7 a 9, 4 com 10). Os vendidos sabem quem são os comparsas.</p>
-    <h4>O jogo</h4><p>A temporada tem até 5 jogos. Em cada um, o <b>capitão</b> da vez (roda entre todos) escala alguns jogadores. Todo mundo vota para aprovar ou recusar a escalação, e os votos ficam à mostra. Se a maioria recusar, o próximo capitão escala. Com <b>5 recusas seguidas</b>, o vestiário racha e os vendidos ganham.</p>
-    <h4>Ganhar ou entregar</h4><p>Com a escalação aprovada, cada escalado escolhe em segredo: <b>jogar pra ganhar</b> ou <b>entregar o jogo</b> (só os vendidos podem entregar). Uma entrega basta para perder, e ninguém sabe de quem foi: só aparece quantas entregas houve. Com 7 jogadores ou mais, o 4º jogo só é perdido com 2 entregas.</p>
-    <h4>Reunião no vestiário</h4><p>Depois de cada jogo vem a súmula, quem estava em campo e como cada um votou. É hora de discutir no chat e desconfiar.</p>
-    <h4>Como vencer</h4><p>O time é campeão com <b>3 vitórias</b>. Os vendidos vencem com <b>3 derrotas</b> ou com 5 recusas seguidas.</p>
-    <h4>Técnico e delação</h4><p>Com a opção ligada, um jogador honesto é o <b>técnico</b> e sabe quem são os vendidos. Se o time for campeão, os vendidos têm uma última chance: apontar quem é o técnico. Se acertarem, o título é anulado e a máfia vence.</p></div></div>`;
+    <p>De 4 a 10 jogadores. No começo, um é sorteado como <b>técnico</b> (todo mundo sabe quem é, e ele nunca é vendido). Os outros entram em campo e recebem uma <b>posição</b> num time de 11 (4-3-3) e um papel secreto: a maioria tem <b>ficha limpa</b>, mas alguns estão <b>vendidos</b> para a máfia das apostas (1 vendido com 4 ou 5 jogadores, 2 com 6 ou 7, 3 com 8 a 10). Os vendidos sabem quem são os comparsas.</p>
+    <h4>A escalação</h4><p>A temporada tem até 5 jogos. Em cada um, o técnico escolhe quais jogadores da galera são <b>titulares</b>; cada um joga na sua posição e as outras vagas dos 11 ficam com os jogadores do clube. O elenco vota para aprovar ou vetar, e os votos ficam à mostra. Se a maioria vetar, o técnico escala de novo. Com <b>5 vetos seguidos</b>, o elenco racha e os vendidos ganham.</p>
+    <h4>Ganhar ou entregar</h4><p>Com a escalação aprovada, cada titular escolhe em segredo: <b>jogar pra ganhar</b> ou <b>entregar o jogo</b> (só os vendidos podem entregar). Uma entrega basta para perder. Ninguém sabe de quem foi: o lance suspeito só mostra o <b>setor</b> (gol, defesa, meio-campo ou ataque). Com 8 ou mais jogadores na sala, o 4º jogo só é perdido com 2 entregas.</p>
+    <h4>Funções das posições</h4><p>Com a opção ligada, cada setor tem um poder para usar uma vez na temporada. 🧤 <b>Paredão</b> (goleiro titular): anula a primeira entrega do jogo. 🛡️ <b>Marcação</b> (defesa): na reunião, vê em segredo se alguém do último jogo entregou. 🔎 <b>Leitura de jogo</b> (meio): descobre em segredo se tem vendido entre duas pessoas. ⚡ <b>Pênalti decisivo</b> (ataque titular): se o time perder por uma entrega só, cobra um pênalti com 50% de chance de virar. Os vendidos também têm funções, e podem mentir sobre o que viram.</p>
+    <h4>Como vencer</h4><p>O time é campeão com <b>3 vitórias</b>. Os vendidos vencem com <b>3 derrotas</b> ou com 5 vetos seguidos.</p>
+    <h4>Olheiro e delação</h4><p>Com a opção ligada, um jogador de ficha limpa é o <b>olheiro</b> e sabe quem são os vendidos. Se o time for campeão, os vendidos têm uma última chance: apontar quem é o olheiro. Se acertarem, o título é anulado.</p>
+    <h4>CPI das apostas</h4><p>Com a opção ligada, se a máfia vencer, o técnico abre a CPI e aponta quem ele acha que está vendido. Se acertar <b>todos</b>, o time vira o placar.</p></div></div>`;
 }
 
 /* logo completo do jogo, usado na capa */
@@ -1832,6 +2058,135 @@ function kitPicker(cur, name) {
   const all = AVKITS.map((_, i) => i);
   return `<div class="kitg"><span class="kitl">🇧🇷 Brasil</span><div class="kits">${all.slice(0, AVKITS_BR).map(b).join("")}</div><span class="kitl">🇪🇺 Europa</span><div class="kits">${all.slice(AVKITS_BR).map(b).join("")}</div>${k >= 0 ? `<span class="kitsel">Você vai jogar com a camisa do <b>${AVKITS[k][4]}</b></span>` : ""}</div>`;
 }
+/* ==== KIT3: camisas v2 ==== */
+/* ---------- camisas v4: ilustração chapada (traço fino, gola e punho de outra cor, escudo do clube no peito, número no lugar do patrocínio) ---------- */
+// modelos clássicos de cada clube; o desenho é o mesmo para todos os jogos
+(function () {
+  const S = (club, pat, c1, c2, c3, o) => { let r = AVKITS.find(x => x[4] === club); if (!r) { r = [pat, c1, c2, c3 || "", club, {}]; AVKITS.push(r); } r[0] = pat; r[1] = c1; r[2] = c2; r[3] = c3 || ""; r[5] = o || {}; };
+  // Brasil
+  S("Flamengo", "h", "#d0101b", "#141414", "", { n: 4, sh: "#141414", co: "#141414", cf: "#d0101b", id: 614 });
+  S("Corinthians", "pn", "#151515", "#ffffff", "", { co: "#ffffff", cf: "#ffffff", id: 199, gola: "c" });
+  S("Palmeiras", "p", "#0b6b3a", "#ffffff", "", { co: "#ffffff", cf: "#ffffff", id: 1023, gola: "v" });
+  S("São Paulo", "b", "#ffffff", "#e30613", "#151515", { co: "#e30613", cf: "#e30613", id: 585, gola: "c" });
+  S("Santos", "p", "#ffffff", "#151515", "", { co: "#151515", cf: "#151515", id: 221, gola: "p" });
+  S("Vasco", "s", "#151515", "#ffffff", "", { co: "#ffffff", cf: "#151515", id: 978, gola: "c" });
+  S("Fluminense", "t", "#7a1430", "#0b6b3a", "#ffffff", { n: 9, co: "#ffffff", cf: "#ffffff", id: 2462, gola: "v" });
+  S("Botafogo", "v", "#151515", "#ffffff", "", { n: 9, sl: "#151515", co: "#151515", cf: "#ffffff", st: 1, id: 537, gola: "c" });
+  S("Grêmio", "t", "#3aa0dd", "#151515", "#ffffff", { n: 9, sl: "#151515", co: "#3aa0dd", cf: "#3aa0dd", id: 210, gola: "c" });
+  S("Internacional", "p", "#d71920", "#ffffff", "", { co: "#ffffff", cf: "#ffffff", sd: "#ffffff", id: 6600, gola: "c" });
+  S("Atlético-MG", "v", "#ffffff", "#151515", "", { n: 9, co: "#151515", cf: "#151515", id: 330, gola: "c" });
+  S("Cruzeiro", "p", "#1546c2", "#ffffff", "", { co: "#ffffff", cf: "#ffffff", st: 5, id: 609, gola: "c" });
+  S("Bahia", "sr", "#ffffff", "#e30613", "#1747a6", { co: "#14707a", cf: "#14707a", id: 10010, gola: "c" });
+  S("Fortaleza", "h3", "#d0101b", "#1b3f94", "#ffffff", { n: 3, co: "#1b3f94", cf: "#1b3f94", id: 10870, gola: "c" });
+  S("Sport", "h", "#d71920", "#151515", "", { n: 6, co: "#f2c400", cf: "#151515", id: 8718, gola: "v" });
+  S("Athletico-PR", "v", "#d0101b", "#151515", "", { n: 11, co: "#151515", cf: "#151515", id: 679, gola: "c" });
+  S("Ceará", "v", "#151515", "#ffffff", "", { n: 13, co: "#ffffff", cf: "#151515", id: 2029, gola: "c" });
+  S("Vitória", "h", "#d0101b", "#151515", "", { n: 2, co: "#151515", cf: "#151515", id: 2125, gola: "v" });
+  // Europa
+  S("Real Madrid", "p", "#ffffff", "#e8c400", "", { co: "#1d3c8f", cf: "#e8c400", sd: "#e8c400", id: 418, gola: "p", eu: 1 });
+  S("Barcelona", "v", "#a50044", "#004d98", "", { n: 7, co: "#f2c400", cf: "#004d98", id: 131, gola: "c", eu: 1 });
+  S("Manchester City", "p", "#6cabdd", "#ffffff", "", { co: "#1c2c5b", cf: "#1c2c5b", id: 281, gola: "c", eu: 1 });
+  S("Liverpool", "p", "#c8102e", "#ffffff", "", { co: "#c8102e", cf: "#f2c400", tn: 1, id: 31, gola: "c", eu: 1 });
+  S("Manchester United", "p", "#da291c", "#151515", "", { co: "#151515", cf: "#ffffff", sh: "#151515", id: 985, gola: "p", eu: 1 });
+  S("Arsenal", "m", "#ef0107", "#ffffff", "", { co: "#ffffff", cf: "#ef0107", id: 11, gola: "c", eu: 1 });
+  S("Chelsea", "p", "#034694", "#ffffff", "", { co: "#ffffff", cf: "#ffffff", id: 631, gola: "v", eu: 1 });
+  S("Bayern", "pn", "#dc052d", "#ffffff", "", { co: "#0066b2", cf: "#0066b2", id: 27, gola: "c", eu: 1 });
+  S("PSG", "c", "#0a1d4a", "#d0101b", "#ffffff", { co: "#d0101b", cf: "#0a1d4a", id: 583, gola: "c", eu: 1 });
+  S("Juventus", "v", "#ffffff", "#151515", "", { n: 9, co: "#c9a227", cf: "#151515", id: 506, gola: "v", eu: 1 });
+  S("Milan", "v", "#d0101b", "#151515", "", { n: 7, co: "#151515", cf: "#151515", id: 5, gola: "c", eu: 1 });
+  S("Inter de Milão", "v", "#0a4aa6", "#151515", "", { n: 7, co: "#151515", cf: "#0a4aa6", id: 46, gola: "v", eu: 1 });
+  S("Borussia Dortmund", "p", "#fde100", "#151515", "", { co: "#151515", cf: "#151515", sh: "#151515", id: 16, gola: "v", eu: 1 });
+  S("Atlético de Madrid", "v", "#d0101b", "#ffffff", "", { n: 7, sl: "#d0101b", co: "#1d3c8f", cf: "#1d3c8f", id: 13, gola: "c", eu: 1 });
+  S("Benfica", "p", "#e30613", "#ffffff", "", { co: "#ffffff", cf: "#ffffff", id: 294, gola: "p", eu: 1 });
+  S("Porto", "v", "#ffffff", "#1d4fa8", "", { n: 7, co: "#1d4fa8", cf: "#1d4fa8", id: 720, gola: "c", eu: 1 });
+  // novos da Série A 2026 (entram no fim para não mudar a camisa de quem já escolheu)
+  S("Bragantino", "p", "#ffffff", "#d0101b", "", { co: "#d0101b", cf: "#d0101b", hb: "#d0101b", id: 8793, gola: "c" });
+  S("Coritiba", "h", "#ffffff", "#0b6b3a", "", { n: 3, co: "#0b6b3a", cf: "#0b6b3a", id: 776, gola: "c" });
+  S("Mirassol", "p", "#f7d117", "#0b6b3a", "", { co: "#0b6b3a", cf: "#0b6b3a", id: 3876, gola: "p" });
+  S("Remo", "p", "#12234d", "#ffffff", "", { co: "#ffffff", cf: "#ffffff", tn: 1, id: 10997, gola: "p" });
+  S("Chapecoense", "v", "#0b6b3a", "#ffffff", "", { n: 7, co: "#0b6b3a", cf: "#c98a2b", id: 17776, gola: "v" });
+})();
+const KIT_ORDER = (() => { const br = [], eu = []; AVKITS.forEach((k, i) => ((k[5] || {}).eu ? eu : br).push(i)); return [br, eu]; })();
+function kitLum(h) { h = String(h || "#000").replace("#", ""); if (h.length === 3) h = h.split("").map(c => c + c).join(""); const n = parseInt(h, 16); return (0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255; }
+function kitDark(h, f) { h = String(h || "#000").replace("#", ""); if (h.length === 3) h = h.split("").map(c => c + c).join(""); const n = parseInt(h, 16), m = x => Math.max(0, Math.min(255, Math.round(x * f))); return `rgb(${m(n >> 16 & 255)},${m(n >> 8 & 255)},${m(n & 255)})`; }
+function kitSVG(k, txt, opt) {
+  opt = opt || {}; if (typeof k === "string") k = kitIdx(k);
+  const K = Array.isArray(k) ? k : (AVKITS[k] || AVKITS[0]), [pat, c1, c2, c3x, club, o0] = K, o = o0 || {}, c3 = c3x || c2;
+  const id = "k4" + (kitSVG.n = (kitSVG.n || 0) + 1), back = !!opt.back, gola = back ? "b" : (o.gola || "c"), coC = o.co || c2, cfC = o.cf || coC;
+  const INK = "#232129";
+  // corte da ilustração: ombro largo, manga curta inclinada, corpo reto com a barra levemente curva
+  const BODY = "M37 10 L26 13.4 L24.6 35 L25 91 Q50 94.2 75 91 L75.4 35 L74 13.4 L63 10 Q50 13 37 10 Z";
+  const SLL = "M26 13.4 L15.5 18.6 L6.6 33.4 L19.4 40.4 L24.6 35 Z", SLR = "M74 13.4 L84.5 18.6 L93.4 33.4 L80.6 40.4 L75.4 35 Z";
+  const CUFF = "M6.6 33.4 L19.4 40.4 L20.9 38.8 L8.3 31.9 Z M93.4 33.4 L80.6 40.4 L79.1 38.8 L91.7 31.9 Z";
+  const X0 = 24, W = 52;
+  let d = "";
+  const n = o.n || 5, sw = W / n;
+  if (pat === "v" || pat === "vt") for (let i = 0; i < n; i++) if (i % 2 === 1) { const w = pat === "vt" ? sw * 0.38 : sw; d += `<rect x="${(X0 + i * sw + (pat === "vt" ? (sw - w) / 2 : 0)).toFixed(2)}" y="0" width="${w.toFixed(2)}" height="100" fill="${c3x && i % 4 === 3 ? c3 : c2}"/>`; }
+  if (pat === "pn") for (let x = X0 + 2.2; x < X0 + W; x += 4.4) d += `<rect x="${x.toFixed(2)}" y="0" width=".8" height="100" fill="${c2}"/>`;
+  if (pat === "t") { const tw = W / n; for (let i = 0; i < n; i++) { d += `<rect x="${(X0 + i * tw).toFixed(2)}" y="0" width="${(tw + .05).toFixed(2)}" height="100" fill="${i % 2 ? c2 : c1}"/>`; if (i) d += `<rect x="${(X0 + i * tw - .55).toFixed(2)}" y="0" width="1.1" height="100" fill="${c3}"/>`; } }
+  if (pat === "h") { const hh = 80 / (n * 2 - 1); for (let i = 0; i < n * 2 - 1; i++) if (i % 2 === 1) d += `<rect x="0" y="${(13 + i * hh).toFixed(2)}" width="100" height="${(hh + .05).toFixed(2)}" fill="${c3x && i % 4 === 3 ? c3 : c2}"/>`; }
+  if (pat === "h3") { const cs = [c1, c3, c2], hh = 80 / (n * 3); for (let i = 0; i < n * 3; i++) d += `<rect x="0" y="${(13 + i * hh).toFixed(2)}" width="100" height="${(hh + .05).toFixed(2)}" fill="${cs[i % 3]}"/>`; }
+  if (pat === "s") d = `<path d="${back ? "M76 13 L62 9 L22 95 L38 95 Z" : "M24 19 L36 9 L78 92 L62 92 Z"}" fill="${c2}"/>`;
+  if (pat === "sr") d = `<path d="${back ? "M22 30 L30 22 L80 92 L70 96 Z" : "M78 26 L70 18 L22 86 L28 94 Z"}" fill="${c3}"/><path d="${back ? "M22 37 L22 30 L70 96 L62 96 Z" : "M78 33 L78 26 L28 94 L35 94 Z"}" fill="#ffffff"/><path d="${back ? "M22 44 L22 37 L62 96 L54 96 Z" : "M78 40 L78 33 L35 94 L42 94 Z"}" fill="${c2}"/>`;
+  if (pat === "c") d = `<rect x="41" y="0" width="18" height="100" fill="${c2}"/>${c3x ? `<rect x="38.6" y="0" width="2.4" height="100" fill="${c3}"/><rect x="59" y="0" width="2.4" height="100" fill="${c3}"/>` : ""}`;
+  if (pat === "b") d = c3x ? `<rect x="0" y="40" width="100" height="6" fill="${c2}"/><rect x="0" y="46" width="100" height="3" fill="${c1}"/><rect x="0" y="49" width="100" height="6" fill="${c3}"/>` : `<rect x="0" y="40" width="100" height="14" fill="${c2}"/>`;
+  if (pat === "x2") d = `<rect x="0" y="12" width="100" height="15" fill="${c2}"/><rect x="0" y="52" width="100" height="15" fill="${c2}"/>`;
+  if (o.tn) for (let x = X0 + 3; x < X0 + W; x += 6) d += `<rect x="${x.toFixed(1)}" y="0" width="2.6" height="100" fill="#000" opacity=".07"/>`;
+  if (o.hb) d += `<path d="M25 84 Q50 87 75 84 L75 96 L25 96 Z" fill="${o.hb}"/>`;
+  if (o.sd) d += `<path d="M24.6 35 L25 91 L28 91.4 L27.8 35 Z M75.4 35 L75 91 L72 91.4 L72.2 35 Z" fill="${o.sd}"/>`;
+  const slc = o.sl || (pat === "m" ? c2 : c1);
+  const slPat = ["h", "v", "vt", "t", "h3", "pn"].includes(pat) && !o.sl ? `<g clip-path="url(#${id}s)">${d}</g>` : "";
+  const yoke = o.sh ? `<path d="M37 10 L26 13.4 L25.4 22 Q50 19.6 74.6 22 L74 13.4 L63 10 Q50 13 37 10 Z" fill="${o.sh}"/><path d="${SLL} ${SLR}" fill="${o.sh}"/>` : "";
+  // gola: careca (c), em V (v), polo (p) ou vista de costas (b)
+  const inner = kitDark(c1, kitLum(c1) > .6 ? .82 : .62);
+  let col;
+  if (gola === "b") col = `<path d="M37 10 Q50 12.4 63 10 L61.6 8.2 Q50 10.4 38.4 8.2 Z" fill="${coC}" stroke="${INK}" stroke-width=".7"/>`;
+  else if (gola === "v") col = `<path d="M37 10 Q50 7 63 10 L50 22.5 Z" fill="${inner}"/><path d="M37 10 L50 22.5 L63 10 L60 9.6 L50 19 L40 9.6 Z" fill="${coC}" stroke="${INK}" stroke-width=".7" stroke-linejoin="round"/>`;
+  else if (gola === "p") col = `<path d="M37 10 Q50 7 63 10 Q50 15 37 10 Z" fill="${inner}"/><path d="M47.6 13 h4.8 v8 h-4.8 z" fill="${coC}" stroke="${INK}" stroke-width=".6"/><circle cx="50" cy="16" r=".7" fill="${c1}"/><circle cx="50" cy="19" r=".7" fill="${c1}"/><path d="M37 10 L46 17 L50 13.6 L40.6 7.2 Z M63 10 L54 17 L50 13.6 L59.4 7.2 Z" fill="${coC}" stroke="${INK}" stroke-width=".7" stroke-linejoin="round"/>`;
+  else col = `<path d="M37 10 Q50 7 63 10 Q50 15.6 37 10 Z" fill="${inner}"/><path d="M37 10 Q50 15.6 63 10 L61 9.4 Q50 13.6 39 9.4 Z" fill="${coC}" stroke="${INK}" stroke-width=".7" stroke-linejoin="round"/>`;
+  const stars = !back && o.st ? Array.from({ length: o.st }, (_, i) => { const x = o.st > 1 ? 57 + (i - 2) * 2.6 : 62.5, y = o.st > 1 ? 20.5 - (2 - Math.abs(i - 2)) * 0.6 : 19.8; return `<path transform="translate(${x} ${y}) scale(.36)" d="M0 -4l1.2 2.5 2.7.4-2 1.9.5 2.7L0 2.2-2.4 3.5l.5-2.7-2-1.9 2.7-.4z" fill="${kitLum(c1) > .6 ? "#e2b007" : "#ffffff"}"/>`; }).join("") : "";
+  // escudo: desenho simples por baixo e o escudo de verdade por cima (se a imagem não carregar, fica o desenho)
+  const bd = o.bd || [coC, c1];
+  const crest = !back ? `<g transform="translate(58.6 ${o.st > 1 ? 22.6 : 22})"><path d="M0 0 h7.4 v4.2 q0 3.9 -3.7 5.8 q-3.7 -1.9 -3.7 -5.8 z" fill="${bd[0]}" stroke="${INK}" stroke-width=".6"/>${o.id && !opt.noimg ? `<image href="https://tmssl.akamaized.net/images/wappen/head/${o.id}.png" x="-.6" y="-.6" width="8.6" height="10.6" preserveAspectRatio="xMidYMid meet"/>` : ""}</g>` : "";
+  // número: no lugar do patrocínio (frente) ou grande nas costas, com nome em cima
+  const busy = !["p", "m"].includes(pat), mid = pat === "c" ? c2 : c1, lt = !busy && kitLum(mid) > 0.58, tc = lt ? "#18161c" : "#ffffff", ts = lt ? "rgba(255,255,255,.9)" : "#141217", tsw = busy ? 2.8 : 1.8;
+  const s = String(txt == null ? "" : txt).replace(/[<&]/g, "");
+  let t = "";
+  if (back) {
+    const nm = String(opt.name || "").toUpperCase().replace(/[<&]/g, "").slice(0, 12);
+    t = `${nm ? `<text x="50" y="29" text-anchor="middle" font-family="Archivo, Inter, sans-serif" font-weight="800" font-size="${nm.length > 8 ? 6 : 7.2}" letter-spacing=".5" fill="${tc}" stroke="${ts}" stroke-width="${busy ? 2 : 1.2}" paint-order="stroke">${nm}</text>` : ""}<text x="50" y="69" text-anchor="middle" font-family="'Archivo Black', Archivo, Inter, sans-serif" font-weight="900" font-size="${s.length > 1 ? 30 : 34}" fill="${tc}" stroke="${ts}" stroke-width="${tsw + .6}" paint-order="stroke" stroke-linejoin="round">${s}</text>`;
+  } else if (s) t = `<text x="50" y="${gola === "v" ? 57 : 55}" text-anchor="middle" font-family="'Archivo Black', Archivo, Inter, sans-serif" font-weight="900" font-style="italic" font-size="${s.length > 1 ? 23 : 26}" fill="${tc}" stroke="${ts}" stroke-width="${tsw}" paint-order="stroke" stroke-linejoin="round">${s}</text>`;
+  return `<svg class="kit kit4" viewBox="2 2 96 96" aria-hidden="true"><defs><clipPath id="${id}"><path d="${BODY}"/></clipPath><clipPath id="${id}s"><path d="${SLL} ${SLR}"/></clipPath><clipPath id="${id}a"><path d="${BODY} ${SLL} ${SLR}"/></clipPath></defs>
+  <path d="M37 10 L26 13.4 L15.5 18.6 L6.6 33.4 L19.4 40.4 L24.6 35 L25 91 Q50 94.2 75 91 L75.4 35 L80.6 40.4 L93.4 33.4 L84.5 18.6 L74 13.4 L63 10 Q50 7 37 10 Z" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="${SLL} ${SLR}" fill="${slc}"/>${slPat}
+  <path d="${BODY}" fill="${c1}"/><g clip-path="url(#${id})">${d}</g>${yoke}
+  <path d="${CUFF}" fill="${cfC}"/>
+  <g clip-path="url(#${id}a)" fill="#000"><path d="M24 14 L24 92 L31 92 Q28 60 30 36 Z" opacity=".1"/><path d="M76 14 L76 92 L70 92 Q73 60 71 36 Z" opacity=".07"/><path d="M25 14 Q50 20 75 14 L75 18 Q50 23 25 18 Z" opacity=".05"/><path d="M19.4 40.4 L24.6 35 L24.6 40 Z M80.6 40.4 L75.4 35 L75.4 40 Z" opacity=".18"/></g>
+  <path d="M24.6 35 L26 13.4 M75.4 35 L74 13.4" stroke="${INK}" stroke-width=".5" opacity=".55" fill="none"/>
+  ${col}${stars}${crest}${t}
+  <path d="M37 10 L26 13.4 L15.5 18.6 L6.6 33.4 L19.4 40.4 L24.6 35 L25 91 Q50 94.2 75 91 L75.4 35 L80.6 40.4 L93.4 33.4 L84.5 18.6 L74 13.4 L63 10" fill="none" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round"/></svg>`;
+}
+function kitIdx(av, name) { const m = /^k(\d+)/.exec(av || ""); if (m && AVKITS[+m[1]]) return +m[1]; let h = 0; for (const c of String(name || av || "?")) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % AVKITS.length; }
+function kitNum(av) { const m = /\.(\d{1,2})$/.exec(av || ""); return m ? Math.max(1, Math.min(99, +m[1])) : 0; }
+function AV(p) { if (!p) return kitSVG(0, "?"); const n = kitNum(p.av); return kitSVG(kitIdx(p.av, p.name), n ? String(n) : kitIni(p.name)); }
+const KSHORT2 = Object.assign({}, typeof KSHORT !== "undefined" ? KSHORT : {}, { "Chapecoense": "Chape" });
+/* seletor de camisa: armário com a camisa de costas (nome e número) + abas Brasil e Europa */
+function kitPicker(cur, name) {
+  const has = /^k\d+/.test(cur || ""), k = has ? kitIdx(cur, name) : -1, num = kitNum(cur) || 10, kk = k >= 0 ? k : 0;
+  const tab = window.KIT_TAB != null ? window.KIT_TAB : (k >= 0 && (AVKITS[k][5] || {}).eu ? 1 : 0);
+  const v = (i, n) => `k${i}.${n}`;
+  const b = i => `<button type="button" class="${i === k ? "on" : ""}" data-a="av" data-k="${v(i, num)}" title="${AVKITS[i][4]}" aria-label="Camisa do ${AVKITS[i][4]}">${kitSVG(i, String(num))}<small>${KSHORT2[AVKITS[i][4]] || AVKITS[i][4]}</small></button>`;
+  const nm = String(name || "").trim();
+  return `<div class="kitg2" data-tab="${tab}">
+    <div class="kg-locker"><span class="kg-spot"></span><span class="kg-hook"></span><div class="kitbk" data-k="${kk}" data-n="${num}">${kitSVG(kk, String(num), { back: 1, name: nm || "SEU NOME" })}</div>
+      <div class="kg-num"><span>Número</span><button type="button" data-a="av" data-k="${v(kk, num > 1 ? num - 1 : 99)}" aria-label="Diminuir número">−</button><b>${num}</b><button type="button" data-a="av" data-k="${v(kk, num < 99 ? num + 1 : 1)}" aria-label="Aumentar número">+</button></div></div>
+    <div class="kg-pick"><div class="kg-tabs"><button type="button" class="t0" onclick="window.KIT_TAB=0;this.closest('.kitg2').dataset.tab=0">🇧🇷 Brasil</button><button type="button" class="t1" onclick="window.KIT_TAB=1;this.closest('.kitg2').dataset.tab=1">🇪🇺 Europa</button></div>
+      <div class="kits kg0">${KIT_ORDER[0].map(b).join("")}</div><div class="kits kg1">${KIT_ORDER[1].map(b).join("")}</div>
+      ${k >= 0 ? `<span class="kitsel">Camisa do <b>${AVKITS[k][4]}</b> · número <b>${num}</b></span>` : `<span class="kitsel">Escolha a camisa que você vai usar.</span>`}</div></div>`;
+}
+if (!window.__kitNm) { window.__kitNm = 1; document.addEventListener("input", e => { if (!e.target || e.target.id !== "nm") return; const bk = document.querySelector(".kitbk"); if (bk) bk.innerHTML = kitSVG(+bk.dataset.k, bk.dataset.n, { back: 1, name: e.target.value.trim() || "SEU NOME" }); }); }
+
+/* ==== /KIT3 ==== */
 
 /* ---------- troca a tela sem derrubar o campo em que a pessoa está digitando ---------- */
 function setApp(html, root) {
@@ -1976,12 +2331,13 @@ function effects(prev) {
   if (!S || !prev) return;
   if (S.phase === "final" && prev.phase !== "final") { setTimeout(() => { if (S.win && ((S.win.side === "vendidos") === (myRole() === "vendido"))) { SFX.win(); confetti(150); } else SFX.bad(); }, 300); return; }
   const G = S.g, PG = prev.g; if (!G || !PG) return;
-  if (G.step === "pick" && G.capPid === MYPID && (PG.step !== "pick" || PG.capPid !== MYPID)) { SFX.turn(); UI.pick = []; if (isMobile()) { UI.tab = "jogo"; render(); } }
+  if (G.step === "pick" && PG.step !== "pick" && amTec()) { SFX.turn(); UI.pick = []; if (isMobile()) { UI.tab = "jogo"; render(); } }
+  if (G.step === "cpi" && PG.step !== "cpi") { SFX.bad(); banner("🏛️ O técnico abriu a CPI das apostas!", "bad"); }
   if (G.step === "play" && PG.step !== "play" && G.team.includes(MYPID)) { SFX.turn(); if (isMobile()) { UI.tab = "jogo"; render(); } }
   if (G.step === "vote" && PG.step !== "vote") SFX.tick();
   (S.fxl || []).filter(f => f.id > UI.fxSeen).forEach(f => {
     UI.fxSeen = Math.max(UI.fxSeen, f.id);
-    if (f.k === "vote") banner(f.ok ? `✅ Escalação aprovada (${f.yes} a ${f.no})` : `❌ Escalação recusada (${f.yes} a ${f.no})`, f.ok ? "gold" : "bad");
+    if (f.k === "vote") banner(f.ok ? `✅ Escalação aprovada (${f.yes} a ${f.no})` : `❌ Escalação vetada (${f.yes} a ${f.no})`, f.ok ? "gold" : "bad");
   });
 }
 
@@ -2026,6 +2382,12 @@ document.addEventListener("click", e => {
     case "vote": SFX.tick(); return act({ t: "vote", v: k === "1" ? 1 : 0 });
     case "card": if (k === "entregar") buzz([40, 30, 40]); return act({ t: "card", v: k });
     case "skip": return act({ t: "skip" });
+    case "power": SFX.tick(); return act({ t: "power", k });
+    case "pmar": if (UI.marAsk !== k) { UI.marAsk = k; toast("Toque de novo em " + pl(k).name + " para marcar"); return; } UI.marAsk = null; return act({ t: "power", k: "mar", pid: k });
+    case "plei": { UI.lei = UI.lei || []; const i = UI.lei.indexOf(k); if (i >= 0) UI.lei.splice(i, 1); else { UI.lei.push(k); if (UI.lei.length > 2) UI.lei.shift(); } SFX.tick(); return r(); }
+    case "pleigo": { const ids = (UI.lei || []).slice(); UI.lei = []; return act({ t: "power", k: "lei", ids }); }
+    case "cpipick": { const nb = nBad(); UI.cpi = UI.cpi || []; const i = UI.cpi.indexOf(k); if (i >= 0) UI.cpi.splice(i, 1); else { UI.cpi.push(k); if (UI.cpi.length > nb) UI.cpi.shift(); } SFX.tick(); return r(); }
+    case "cpigo": { const ids = (UI.cpi || []).slice(); UI.cpi = []; return act({ t: "cpi", ids }); }
     case "delata": if (UI.delAsk !== k) { UI.delAsk = k; toast("Toque de novo em " + pl(k).name + " para delatar"); return; } UI.delAsk = null; return act({ t: "delata", pid: k });
   }
 }, true);
@@ -2035,7 +2397,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape") { UI.rules = false; UI.qr = false; render(); }
 });
 (function boot() {
-  if (!/^k\d+$/.test(store("jc_av") || "")) store("jc_av", "k" + Math.floor(Math.random() * AVKITS.length));
+  if (!/^k\d+/.test(store("jc_av") || "")) store("jc_av", "k" + Math.floor(Math.random() * AVKITS.length) + "." + (1 + Math.floor(Math.random() * 11)));
   const q = new URLSearchParams(location.search).get("sala");
   if (q && /^[A-Za-z]{4}$/.test(q)) { UI.invite = q.toUpperCase(); if (UI.name) srvConnect(UI.invite, false); }
   render();
@@ -2141,12 +2503,14 @@ document.addEventListener("click", e => {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
 })();
 /* ==== SHOWG: ganchos do jogo para o SHOW ==== */
-function revealKey() { const G = S && S.g; if (!G || S.phase !== "game") return ""; return G.step === "match" ? "m" + G.m : G.step === "role" ? "r" : ""; }
+function revealKey() { const G = S && S.g; if (!G || S.phase !== "game") return ""; return G.step === "match" ? "m" + G.m : G.step === "role" ? "r" : G.step === "cpi" ? "c" : ""; }
 function vezTxt() {
   const G = S && S.g; if (!G || S.phase !== "game") return null;
   const V = (pid, txt) => { const p = pl(pid); return p && pid !== MYPID ? { who: p.name, txt, av: AV(p), c: p.color, dl: G.dl } : null; };
-  if (G.step === "pick") return V(G.capPid, "está escalando o time");
-  if (G.step === "play" && !G.team.includes(MYPID)) return { who: "Os escalados", txt: "estão decidindo se jogam ou entregam", c: "#ff3b4a", dl: G.dl };
+  const T = tecP();
+  if (G.step === "pick") return T ? V(T.pid, "está escalando o time") : null;
+  if (G.step === "cpi") return T ? V(T.pid, "comanda a CPI das apostas") : null;
+  if (G.step === "play" && !G.team.includes(MYPID)) return { who: "Os titulares", txt: "estão decidindo se jogam ou entregam", c: "#ff3b4a", dl: G.dl };
   if (G.step === "delacao" && myRole() !== "vendido") return { who: "Os vendidos", txt: "estão escolhendo quem delatar", c: "#ff3b4a", dl: G.dl };
   return null;
 }
@@ -2154,7 +2518,21 @@ function trofeuDe() { const w = S.win; if (!w) return {}; return w.side === "ven
 function shareData() {
   const w = S.win; if (!w) return null; const bad = w.side === "vendidos";
   return { logo: MARCA, title: "Jogo Comprado", file: "jogo-comprado-resultado", winner: { name: bad ? "A máfia venceu" : w.side === "ninguem" ? "Sem campeão" : clubC().n + " campeão", av: bad ? maleta() : AV(pl(w.rank[0].pid)) }, reason: w.reason, unit: "quem era quem",
-    rows: w.rank.map(r => { const p = pl(r.pid); return { name: p.name, v: r.won ? 1 : 0.15, label: ROLE[r.role] ? ROLE[r.role].n : "", color: r.role === "vendido" ? "#ff3b4a" : r.role === "tecnico" ? "#3fa9f5" : "#2fd16a", av: AV(p) }; }) };
+    rows: w.rank.map(r => { const p = pl(r.pid); return { name: p.name, v: r.won ? 1 : 0.15, label: ROLE[r.role] ? ROLE[r.role].n : "", color: r.role === "vendido" ? "#ff3b4a" : r.role === "olheiro" ? "#3fa9f5" : r.role === "tecnico" ? "#f7c948" : "#2fd16a", av: AV(p) }; }) };
+}
+// prêmios do Jogo Comprado: no fim todo mundo vê as cartas de cada jogo e o histórico de votos
+function awardsData() {
+  const G = S.g; if (!G || !G.res) return []; const out = [], role = id => (pl(id) || {}).role, cnt = {};
+  const add = (k, id, n) => { cnt[k] = cnt[k] || {}; cnt[k][id] = (cnt[k][id] || 0) + (n || 1); };
+  G.res.forEach(R => { R.team.forEach(id => { add(R.lost ? "lost" : "won", id); if (R.cards && R.cards[id] === "entregar") add("ent", id); }); });
+  (G.vh || []).forEach(V => { const bad = V.team.some(id => role(id) === "vendido"); Object.entries(V.votes).forEach(([id, v]) => { if (v === 0) { add("veto", id); if (bad && role(id) !== "vendido") add("eagle", id); } }); });
+  const top = (k, f) => Object.entries(cnt[k] || {}).filter(([id]) => !f || f(id)).sort((a, b) => b[1] - a[1])[0];
+  let x = top("ent"); if (x) out.push({ ic: "🎭", t: "Ator do ano", pid: x[0], why: `entregou ${x[1]} ${x[1] === 1 ? "jogo" : "jogos"} na cara de todo mundo` });
+  x = top("eagle"); if (x) out.push({ ic: "🦅", t: "Olho de águia", pid: x[0], why: `vetou ${x[1]} ${x[1] === 1 ? "escalação" : "escalações"} que tinha vendido` });
+  x = top("veto"); if (x && x[1] >= 2) out.push({ ic: "🕵️", t: "Mais desconfiado", pid: x[0], why: `vetou ${x[1]} escalações` });
+  x = top("won", id => role(id) !== "vendido"); if (x) out.push({ ic: "🍀", t: "Pé-quente", pid: x[0], why: `titular em ${x[1]} ${x[1] === 1 ? "vitória" : "vitórias"}` });
+  x = top("lost", id => role(id) !== "vendido"); if (x && x[1] >= 2) out.push({ ic: "🧊", t: "Pé-frio", pid: x[0], why: `honesto, mas titular em ${x[1]} derrotas` });
+  return out;
 }
 /* ==== /SHOWG ==== */
 /* ==== SHOW: suspense antes das revelações, "vez de fulano", placar de TV e troféu 3D ==== */
@@ -2313,9 +2691,32 @@ function fitFS() {
 setInterval(fitFS, 400); window.addEventListener("resize", fitFS);
 
 /* ---- fim de jogo: revanche com um toque + imagem do resultado para compartilhar ---- */
+/* prêmios de fim de jogo: além do campeão, quem marcou a partida */
+function awFromTL(tl, o) {
+  o = o || {}; if (!tl || tl.length < 3 || typeof S === "undefined" || !S) return [];
+  const P = S.players.filter(p => tl.some(r => r[p.pid] != null)); if (P.length < 2) return [];
+  const f = o.fmt || (v => String(v)), xl = o.xl || "rodada", out = [], val = (r, id) => r[id] == null ? 0 : r[id];
+  const rankAt = r => P.slice().sort((a, b) => val(r, b.pid) - val(r, a.pid)).map(p => p.pid);
+  const lead = {}, last = {}; tl.forEach(r => { const rk = rankAt(r), top = val(r, rk[0]), bot = val(r, rk[rk.length - 1]); if (rk.length > 1 && top !== val(r, rk[1])) lead[rk[0]] = (lead[rk[0]] || 0) + 1; if (P.length >= 3 && bot !== val(r, rk[rk.length - 2])) last[rk[rk.length - 1]] = (last[rk[rk.length - 1]] || 0) + 1; });
+  const best = m => Object.entries(m).sort((a, b) => b[1] - a[1])[0];
+  const L = best(lead); if (L) out.push({ ic: "👑", t: "Dono da liderança", pid: L[0], why: `liderou em ${L[1]} de ${tl.length} momentos` });
+  let up = null, dn = null; for (let i = 1; i < tl.length; i++) P.forEach(p => { const d = val(tl[i], p.pid) - val(tl[i - 1], p.pid); if (!up || d > up.d) up = { pid: p.pid, d, i }; if (!dn || d < dn.d) dn = { pid: p.pid, d, i }; });
+  if (up && up.d > 0) out.push({ ic: "🚀", t: "Arrancada", pid: up.pid, why: `+${f(up.d)} numa ${xl} só` });
+  if (dn && dn.d < 0) out.push({ ic: "🎢", t: "Montanha-russa", pid: dn.pid, why: `perdeu ${f(-dn.d)} numa ${xl} só` });
+  const mid = rankAt(tl[Math.floor(tl.length / 2)]), end = rankAt(tl[tl.length - 1]); let vir = null; P.forEach(p => { const g = mid.indexOf(p.pid) - end.indexOf(p.pid); if (g >= 2 && (!vir || g > vir.g)) vir = { pid: p.pid, g }; });
+  if (vir) out.push({ ic: "🔁", t: "Rei da virada", pid: vir.pid, why: `subiu ${vir.g} posições da metade pro fim` });
+  const F = best(last); if (F && F[1] >= 2) out.push({ ic: "🧊", t: "Pé-frio", pid: F[0], why: `ficou em último em ${F[1]} momentos` });
+  return out;
+}
+function awBox(list) {
+  if (!list || !list.length || typeof S === "undefined" || !S) return "";
+  const pl2 = id => S.players.find(p => p.pid === id);
+  return `<div class="card col awards"><h3>Prêmios da partida</h3><div class="awg">${list.filter(a => pl2(a.pid)).slice(0, 6).map((a, i) => { const p = pl2(a.pid); return `<div class="aw" style="--c:${p.color};--d:${i * 120}ms"><span class="aw-ic">${a.ic}</span><b class="aw-t">${esc(a.t)}</b><span class="aw-p">${typeof AV === "function" ? `<i class="av">${AV(p)}</i>` : ""}${esc(p.name)}</span><small>${esc(a.why)}</small></div>`; }).join("")}</div></div>`;
+}
 function endBar(o) {
   o = o || {}; const h = typeof isHost === "function" && isHost();
-  return `<div class="endbar2">${h ? `<button class="btn gold big" data-a="rematch">${typeof ico === "function" ? ico("setas") : ""} Revanche</button><button class="btn" data-a="again">${esc(o.again || "Mudar as configurações")}</button>` : `<button class="btn gold big" data-a="askrematch">Pedir revanche</button><span class="small muted">o anfitrião começa com um toque</span>`}<button class="btn" data-a="sharecard">${typeof ico === "function" ? ico("balao") : ""} Compartilhar o resultado</button></div>`;
+  let aw = ""; try { aw = typeof awardsData === "function" ? awBox(awardsData()) : ""; } catch (e) { }
+  return aw + `<div class="endbar2">${h ? `<button class="btn gold big" data-a="rematch">${typeof ico === "function" ? ico("setas") : ""} Revanche</button><button class="btn" data-a="again">${esc(o.again || "Mudar as configurações")}</button>` : `<button class="btn gold big" data-a="askrematch">Pedir revanche</button><span class="small muted">o anfitrião começa com um toque</span>`}<button class="btn" data-a="sharecard">${typeof ico === "function" ? ico("balao") : ""} Compartilhar o resultado</button></div>`;
 }
 document.addEventListener("click", e => {
   const b = e.target.closest && e.target.closest('[data-a="rematch"],[data-a="askrematch"],[data-a="sharecard"],[data-a="sharedl"],[data-a="sharego"],[data-a="shareclose"]'); if (!b) return;
