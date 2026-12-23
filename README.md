@@ -26,3 +26,5 @@ Clube da turma, técnico e delação, tempo para escalar (60 s, 90 s ou 2 min) e
 
 ## Extras
 Modo claro e escuro, modo streamer (esconde o código da sala e o seu papel), QR code para entrar, revanche com um toque e imagem do resultado para compartilhar.
+
+Feito para jogar com a turma.
