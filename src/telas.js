@@ -19,9 +19,9 @@ function myRole() { const m = me(); return m && m.role; }
 function tecP() { return S && S.players.find(p => p.role === "tecnico"); }
 function amTec() { const t = tecP(); return !!t && t.pid === MYPID; }
 function fieldP() { return S.players.filter(p => p.role !== "tecnico"); }
-function nField() { return Math.min(9, Math.max(3, (S.g ? fieldP().length : S.players.length - 1))); }
-function sizes() { return ({ 3: [2, 2, 2, 2, 2], 4: [2, 3, 2, 3, 3], 5: [2, 3, 2, 3, 3], 6: [2, 3, 4, 3, 4], 7: [2, 3, 3, 4, 4], 8: [3, 4, 4, 5, 5], 9: [3, 4, 4, 5, 5] })[nField()]; }
-function nBad() { return ({ 3: 1, 4: 1, 5: 2, 6: 2, 7: 3, 8: 3, 9: 3 })[nField()]; }
+function nField() { return Math.min(10, Math.max(3, (S.g ? fieldP().length : S.players.length - 1))); }
+function sizes() { return ({ 3: [2, 2, 2, 2, 2], 4: [2, 3, 2, 3, 3], 5: [2, 3, 2, 3, 3], 6: [2, 3, 4, 3, 4], 7: [2, 3, 3, 4, 4], 8: [3, 4, 4, 5, 5], 9: [3, 4, 4, 5, 5], 10: [3, 4, 5, 5, 6] })[nField()]; }
+function nBad() { const n = Math.min(15, Math.max(3, S.g ? fieldP().length : S.players.length - 1)); return ({ 3: 1, 4: 1, 5: 2, 6: 2, 7: 3, 8: 3, 9: 3, 10: 4, 11: 4 })[n] || 5; }
 function posOf(p) { return p && p.pos != null ? POSV[p.pos] : null; }
 function funOf(p) { const q = posOf(p); return q && S.settings.fun ? FUNV[q.s] : null; }
 function teamKit() { const C = clubC(), i = AVKITS.findIndex(k => k[4] === C.n); return i >= 0 ? i : ["p", C.a, C.b, "", C.n, { co: C.b }]; }
@@ -41,7 +41,7 @@ function heroArt() {
 }
 function homeView() {
   if (UI.invite && !NET.code) return inviteView();
-  return `<section class="hero7"><div class="hcol"><div class="hlogo">${MARCA}</div><span class="kick">De 4 a 10 jogadores · online</span>
+  return `<section class="hero7"><div class="hcol"><div class="hlogo">${MARCA}</div><span class="kick">De 4 a 16 jogadores · online</span>
     <h1>Tem gente vendida<br><em>no seu time.</em></h1>
     <p>Todo mundo joga no mesmo time, mas alguns foram comprados pela máfia das apostas. O técnico escala, o vestiário aprova e os titulares decidem em segredo: <b>jogar pra ganhar ou entregar o jogo</b>. Descubra quem está vendido antes de a temporada acabar.</p>
     <div class="row hcta"><a class="btn gold big" href="#jogar">Jogar agora</a><button class="btn big" data-a="rules">Como funciona</button></div></div>
@@ -49,7 +49,7 @@ function homeView() {
   <div class="steps4">${[["📋", "O técnico escala", "Cada um tem uma posição num time de 11. O técnico escolhe quem da galera é titular; o resto do time é do clube."], ["🗳️", "O vestiário vota", "Todos aprovam ou vetam a escalação, e o voto de cada um fica à mostra. 5 vetos seguidos e o elenco racha."], ["💼", "Ganhar ou entregar", "Os titulares escolhem em segredo. Uma entrega basta pra perder, e o lance suspeito só diz de que setor veio."], ["🕵️", "Olheiro, delação e CPI", "O olheiro sabe quem foi comprado. Se o time for campeão, os vendidos tentam delatá-lo; se a máfia vencer, o técnico abre a CPI."]].map(([i, t, d], k) => `<div class="st4"><span class="st-n">0${k + 1}</span><span class="st-ic">${i}</span><b>${t}</b><span>${d}</span></div>`).join("")}</div>
   ${UI.invite ? `<div class="flash invite" style="margin-top:18px">${ico("casa")} Você foi convidado para a sala <b>${codeTxt(UI.invite)}</b>. Coloque seu nome e clique em <b>Entrar</b>.</div>` : ""}
   <div class="card col play" id="jogar" style="margin-top:22px">
-    <div class="row"><span class="pi">${ico("grupo")}</span><div><h3>Jogar online</h3><span class="muted small">Crie uma sala e mande o link. De 4 a 10 pessoas, cada uma no seu celular.</span></div></div>
+    <div class="row"><span class="pi">${ico("grupo")}</span><div><h3>Jogar online</h3><span class="muted small">Crie uma sala e mande o link. De 4 a 16 pessoas, cada uma no seu celular.</span></div></div>
     <label class="f" for="nm">Seu nome<input type="text" id="nm" maxlength="16" value="${esc(UI.name)}" placeholder="Ex.: Igão" autocomplete="off"></label>
     <div class="f">Sua camisa${kitPicker(store("jc_av"), UI.name)}</div>
     ${window.CG_SERVER ? `<div class="row"><button class="btn gold big" data-a="create">Criar sala</button><span class="muted small">ou</span><input type="${UI.streamer ? "password" : "text"}" id="code" maxlength="4" placeholder="Código" value="${esc(UI.invite)}" style="max-width:130px;text-transform:uppercase" autocomplete="off"><button class="btn big" data-a="join">Entrar</button></div>
@@ -75,7 +75,7 @@ function lobbyView() {
       <div class="lineups">${[4, 5, 6, 7, 8, 9, 10].map(k => `<span class="${Math.min(10, Math.max(4, n)) === k ? "on" : ""}"><b>${k}</b> jogadores · técnico + ${k - 1} em campo · ${NB[k - 1]} ${NB[k - 1] === 1 ? "vendido" : "vendidos"}</span>`).join("")}</div>
     </div>
   </div><div class="col">
-    <div class="card col"><div class="row"><h3>Na sala</h3><span class="spacer"></span><span class="pill">${n}/10</span></div>
+    <div class="card col"><div class="row"><h3>Na sala</h3><span class="spacer"></span><span class="pill">${n}/16</span></div>
       <div class="people">${S.players.map(p => `<div class="person" style="--c:${p.color}"><i class="av">${AV(p)}</i><b>${esc(p.name)}</b>${p.pid === S.hostPid ? `<span class="pill">anfitrião</span>` : ""}${p.pid === MYPID ? `<span class="pill you">você</span>` : h && p.pid !== MYPID ? `<button class="btn sm ghost" data-a="kick" data-k="${p.pid}">${ic("x")}</button>` : ""}</div>`).join("")}</div>
       ${me() ? `<div class="row"><input type="text" id="rn" maxlength="16" value="${esc(me().name)}" style="flex:1"><button class="btn sm" data-a="rename">Trocar nome</button></div>` : ""}
       ${h ? `<button class="btn gold big" data-a="start" ${n >= 4 ? "" : "disabled"}>${n >= 4 ? "Começar a temporada" : `Precisa de pelo menos 4 jogadores (faltam ${4 - n})`}</button>` : `<div class="flash small">Esperando o anfitrião começar.</div>`}
@@ -88,9 +88,14 @@ function lobbyView() {
 // mode: "pick" (técnico escolhe), "show" (titulares + clube)
 function pitchHTML(team, mode, sel) {
   const G = S.g, tk = teamKit(), inTeam = id => team.includes(id), picked = sel || [];
-  const humans = {}; fieldP().forEach(p => { if (p.pos != null) humans[p.pos] = p; });
+  const humans = {}; fieldP().forEach(p => { if (p.pos != null) (humans[p.pos] = humans[p.pos] || []).push(p); });
   const tok = (p, i) => {
-    const q = POSV[i], h = humans[i];
+    const q0 = POSV[i], H = humans[i] || [];
+    if (mode === "pick" && H.length > 1) return H.map((h, k) => one(h, Object.assign({}, q0, { x: q0.x + (k - (H.length - 1) / 2) * 13 }), true)).join("");
+    const h = mode === "pick" ? H[0] : H.find(x => inTeam(x.pid));
+    return one(h, q0, false, i);
+  };
+  const one = (h, q, dup, i) => {
     if (h && (mode === "pick" || inTeam(h.pid))) {
       const on = mode === "pick" ? picked.includes(h.pid) : true, mine = h.pid === MYPID;
       return `<button class="ptk hum ${on ? "on" : "off"} ${mine ? "me" : ""} ${h.role === "vendido" && h.pid !== MYPID ? "bad" : ""}" style="left:${q.x}%;top:${q.y}%;--c:${h.color}" ${mode === "pick" ? `data-a="tpick" data-k="${h.pid}"` : "disabled"}><span class="p11k">${AV(h)}</span><b class="hn">${esc(h.name)}</b><em>${q.k}</em></button>`;
@@ -262,7 +267,7 @@ function finalView() {
 /* ---------- regras ---------- */
 function rulesModal() {
   return `<div class="modal" data-a="rulesclose"><div class="mbox rules" data-stop="1"><button class="btn sm ghost mx" data-a="rulesclose">${ic("x")}</button><span class="kick">Regras</span><h2>Jogo Comprado</h2>
-    <p>De 4 a 10 jogadores. No começo, um é sorteado como <b>técnico</b> (todo mundo sabe quem é, e ele nunca é vendido). Os outros entram em campo e recebem uma <b>posição</b> num time de 11 (4-3-3) e um papel secreto: a maioria tem <b>ficha limpa</b>, mas alguns estão <b>vendidos</b> para a máfia das apostas (1 vendido com 4 ou 5 jogadores, 2 com 6 ou 7, 3 com 8 a 10). Os vendidos sabem quem são os comparsas.</p>
+    <p>De 4 a 16 jogadores. No começo, um é sorteado como <b>técnico</b> (todo mundo sabe quem é, e ele nunca é vendido). Os outros entram em campo e recebem uma <b>posição</b> num time de 11 (4-3-3) e um papel secreto: a maioria tem <b>ficha limpa</b>, mas alguns estão <b>vendidos</b> para a máfia das apostas (1 vendido com 4 ou 5 jogadores, 2 com 6 ou 7, 3 com 8 a 10, 4 com 11 ou 12, 5 com 13 a 16). Com mais de 12 na sala, alguns dividem a mesma posição e o técnico escolhe qual dos dois entra. Os vendidos sabem quem são os comparsas.</p>
     <h4>A escalação</h4><p>A temporada tem até 5 jogos. Em cada um, o técnico escolhe quais jogadores da galera são <b>titulares</b>; cada um joga na sua posição e as outras vagas dos 11 ficam com os jogadores do clube. O elenco vota para aprovar ou vetar, e os votos ficam à mostra. Se a maioria vetar, o técnico escala de novo. Com <b>5 vetos seguidos</b>, o elenco racha e os vendidos ganham.</p>
     <h4>Ganhar ou entregar</h4><p>Com a escalação aprovada, cada titular escolhe em segredo: <b>jogar pra ganhar</b> ou <b>entregar o jogo</b> (só os vendidos podem entregar). Uma entrega basta para perder. Ninguém sabe de quem foi: o lance suspeito só mostra o <b>setor</b> (gol, defesa, meio-campo ou ataque). Com 8 ou mais jogadores na sala, o 4º jogo só é perdido com 2 entregas.</p>
     <h4>Funções das posições</h4><p>Com a opção ligada, cada setor tem um poder para usar uma vez na temporada. 🧤 <b>Paredão</b> (goleiro titular): anula a primeira entrega do jogo. 🛡️ <b>Marcação</b> (defesa): na reunião, vê em segredo se alguém do último jogo entregou. 🔎 <b>Leitura de jogo</b> (meio): descobre em segredo se tem vendido entre duas pessoas. ⚡ <b>Pênalti decisivo</b> (ataque titular): se o time perder por uma entrega só, cobra um pênalti com 50% de chance de virar. Os vendidos também têm funções, e podem mentir sobre o que viram.</p>

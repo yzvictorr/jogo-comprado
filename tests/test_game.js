@@ -3,13 +3,13 @@ Object.assign(global, require("../src/dados.js"));
 const E = require("../src/engine.js");
 const st = { games: 0, side: {}, reasons: {}, leaks: 0, matches: 0, powers: {}, saved: 0, pens: 0, cpi: 0 };
 for (let g = 0; g < 400; g++) {
-  const n = 4 + g % 7, S = E.newGame("TEST", "p0", "Ana");
+  const n = 4 + g % 13, S = E.newGame("TEST", "p0", "Ana");
   for (let i = 1; i < n; i++) E.applyAction(S, { t: "join", name: "J" + i }, "p" + i, 0);
   E.applyAction(S, { t: "set", k: "olh", v: g % 2 }, "p0", 0);
   E.applyAction(S, { t: "set", k: "cpi", v: g % 3 ? 1 : 0 }, "p0", 0);
   if (!E.applyAction(S, { t: "start" }, "p0", 0)) throw "nao comecou";
   const tec = S.players.find(p => p.role === "tecnico"); if (!tec || tec.pos != null) throw "tecnico";
-  const pos = S.players.filter(p => p.role !== "tecnico").map(p => p.pos); if (new Set(pos).size !== n - 1 || pos.some(x => x == null)) throw "posicoes";
+  const pos = S.players.filter(p => p.role !== "tecnico").map(p => p.pos); if ((n <= 12 && new Set(pos).size !== n - 1) || pos.some(x => x == null) || new Set(pos).size !== Math.min(11, n - 1)) throw "posicoes";
   let t = 1000, guard = 0;
   while (S.phase === "game" && guard++ < 3000) {
     const G = S.g; t += 1000;
@@ -28,7 +28,7 @@ for (let g = 0; g < 400; g++) {
       });
       S.players.forEach(p => E.applyAction(S, { t: "ready" }, p.pid, t));
     }
-    else if (G.step === "pick") { const ids = S.players.filter(p => p.role !== "tecnico").map(p => p.pid).sort(() => Math.random() - .5).slice(0, E.SIZES[Math.min(9, n - 1)][G.m]); const nt = S.players.find(p => p.role !== "tecnico"); if (E.applyAction(S, { t: "pick", ids }, nt.pid, t)) throw "nao-tecnico escalou"; if (!E.applyAction(S, { t: "pick", ids }, tec.pid, t)) throw "pick"; }
+    else if (G.step === "pick") { const ids = S.players.filter(p => p.role !== "tecnico").sort(() => Math.random() - .5).filter((p, k, A) => A.findIndex(y => y.pos === p.pos) === k).map(p => p.pid).slice(0, E.SIZES[Math.min(10, n - 1)][G.m]); const nt = S.players.find(p => p.role !== "tecnico"); if (E.applyAction(S, { t: "pick", ids }, nt.pid, t)) throw "nao-tecnico escalou"; if (!E.applyAction(S, { t: "pick", ids }, tec.pid, t)) throw "pick"; }
     else if (G.step === "vote") { if (E.applyAction(S, { t: "vote", v: 0 }, tec.pid, t)) throw "tecnico votou"; S.players.forEach(p => E.applyAction(S, { t: "vote", v: Math.random() < .7 ? 1 : 0 }, p.pid, t)); }
     else if (G.step === "play") {
       G.team.forEach(id => { const p = S.players.find(x => x.pid === id); if (p.role !== "vendido" && !p.used && Math.random() < .5) { const s = E.POS[p.pos].s; if (s === "g" && E.applyAction(S, { t: "power", k: "par" }, id, t)) st.powers.par = (st.powers.par || 0) + 1; if (s === "a" && E.applyAction(S, { t: "power", k: "pen" }, id, t)) st.powers.pen = (st.powers.pen || 0) + 1; } });

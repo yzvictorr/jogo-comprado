@@ -359,7 +359,7 @@ function onSrv(m) {
   if (m.t === "S") {
     const prev = S; S = m.S; if (S.now) NET.off = S.now - Date.now();
     NET.queue = NET.queue.filter(it => it.s > (S.seq || 0));
-    if (S.phase === "lobby" && !me() && !NET.joined && S.players.length < 10) { NET.joined = true; act({ t: "join", name: UI.name }); }
+    if (S.phase === "lobby" && !me() && !NET.joined && S.players.length < 16) { NET.joined = true; act({ t: "join", name: UI.name }); }
     if (me() && store("jc_av") && (me().av || "") !== store("jc_av")) act({ t: "avatar", av: store("jc_av") });
     if (prev && prev.phase !== S.phase) window.scrollTo(0, 0);
     if (!prev) UI.fxSeen = Math.max(0, ...(S.fxl || []).map(f => f.id));
@@ -483,7 +483,7 @@ document.addEventListener("click", e => {
     case "hiderole": UI.hideRole = !UI.hideRole; return r();
     case "peek": UI.peek = !UI.peek; return r();
     case "ready": SFX.tick(); return act({ t: "ready" });
-    case "tpick": { const N = sizes()[S.g.m]; UI.pick = UI.pick || []; const i = UI.pick.indexOf(k); if (i >= 0) UI.pick.splice(i, 1); else if (UI.pick.length < N) UI.pick.push(k); else { UI.pick.shift(); UI.pick.push(k); } SFX.tick(); return r(); }
+    case "tpick": { const N = sizes()[S.g.m]; UI.pick = UI.pick || []; const i = UI.pick.indexOf(k), kp = (S.players.find(x => x.pid === k) || {}).pos, same = UI.pick.findIndex(id => id !== k && (S.players.find(x => x.pid === id) || {}).pos === kp); if (i < 0 && same >= 0) { UI.pick[same] = k; SFX.tick(); return r(); } if (i >= 0) UI.pick.splice(i, 1); else if (UI.pick.length < N) UI.pick.push(k); else { UI.pick.shift(); UI.pick.push(k); } SFX.tick(); return r(); }
     case "tconfirm": { const ids = UI.pick.slice(); UI.pick = []; return act({ t: "pick", ids }); }
     case "vote": SFX.tick(); return act({ t: "vote", v: k === "1" ? 1 : 0 });
     case "card": if (k === "entregar") buzz([40, 30, 40]); return act({ t: "card", v: k });
@@ -922,7 +922,7 @@ function shTrophy(c, x, y, s) {
 /* ==== /SHOW ==== */
 
 /* ==== TUTO START ==== */
-const TUTO_CFG = {"key": "tuto1_jc", "name": "Jogo Comprado", "anchor": "[data-a=\"rules\"]", "small": ".icb", "steps": [{"i": "🕵️", "t": "Tem vendido no time", "d": "Todo mundo defende o mesmo clube, mas alguns foram <b>comprados pela máfia das apostas</b>. De 4 a 10 jogadores."}, {"i": "📋", "t": "O técnico escala", "d": "A cada jogo, o técnico escolhe os titulares. O elenco vota para aprovar ou vetar a escalação."}, {"i": "🤫", "t": "Jogar ou entregar", "d": "Cada titular escolhe em segredo: jogar pra ganhar ou entregar. Só os vendidos podem entregar, e <b>uma entrega basta para perder</b>."}, {"i": "🗣️", "t": "Reunião no vestiário", "d": "Depois do jogo, a galera discute quem está suspeito. O lance suspeito mostra só o setor, nunca o nome."}, {"i": "🏆", "t": "Quem leva?", "d": "Ficha limpa ganha se vencer a maioria dos jogos. Os vendidos ganham se o time perder."}]};
+const TUTO_CFG = {"key": "tuto1_jc", "name": "Jogo Comprado", "anchor": "[data-a=\"rules\"]", "small": ".icb", "steps": [{"i": "🕵️", "t": "Tem vendido no time", "d": "Todo mundo defende o mesmo clube, mas alguns foram <b>comprados pela máfia das apostas</b>. De 4 a 16 jogadores."}, {"i": "📋", "t": "O técnico escala", "d": "A cada jogo, o técnico escolhe os titulares. O elenco vota para aprovar ou vetar a escalação."}, {"i": "🤫", "t": "Jogar ou entregar", "d": "Cada titular escolhe em segredo: jogar pra ganhar ou entregar. Só os vendidos podem entregar, e <b>uma entrega basta para perder</b>."}, {"i": "🗣️", "t": "Reunião no vestiário", "d": "Depois do jogo, a galera discute quem está suspeito. O lance suspeito mostra só o setor, nunca o nome."}, {"i": "🏆", "t": "Quem leva?", "d": "Ficha limpa ganha se vencer a maioria dos jogos. Os vendidos ganham se o time perder."}]};
 /* ==== TUTORIAL RÁPIDO (aparece na primeira visita; botão "Tutorial" para ver de novo) ==== */
 (function () {
   const C = TUTO_CFG; let i = 0, el = null;

@@ -1,6 +1,6 @@
 # Jogo Comprado 🕵️💰
 
-O jogo de blefe do futebol. Todo mundo joga no mesmo time, mas alguns foram comprados pela máfia das apostas. Online, cada um no próprio celular. De 4 a 10 jogadores por sala.
+O jogo de blefe do futebol. Todo mundo joga no mesmo time, mas alguns foram comprados pela máfia das apostas. Online, cada um no próprio celular. De 4 a 16 jogadores por sala.
 
 🌐 **Jogar:** https://jogo-comprado.vercel.app
 

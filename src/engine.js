@@ -7,9 +7,10 @@
    3 derrotas: os vendidos ganham (mas o técnico ainda pode abrir a CPI e virar o placar). */
 const DEF = { olh: 1, fun: 1, cpi: 1, tPick: 90, meet: 60, club: 0 };
 // titulares por jogo e número de vendidos, pelo número de jogadores de linha (todo mundo menos o técnico)
-const SIZES = { 3: [2, 2, 2, 2, 2], 4: [2, 3, 2, 3, 3], 5: [2, 3, 2, 3, 3], 6: [2, 3, 4, 3, 4], 7: [2, 3, 3, 4, 4], 8: [3, 4, 4, 5, 5], 9: [3, 4, 4, 5, 5] };
-const NBAD = { 3: 1, 4: 1, 5: 2, 6: 2, 7: 3, 8: 3, 9: 3 };
-const COLORS = ["#ff4d61", "#3fa9f5", "#f7c948", "#19c37d", "#a98bff", "#ff8a3d", "#2fe0c0", "#ff6fb5", "#c3e86b", "#ffffff"];
+const SIZES = { 3: [2, 2, 2, 2, 2], 4: [2, 3, 2, 3, 3], 5: [2, 3, 2, 3, 3], 6: [2, 3, 4, 3, 4], 7: [2, 3, 3, 4, 4], 8: [3, 4, 4, 5, 5], 9: [3, 4, 4, 5, 5], 10: [3, 4, 5, 5, 6] };
+const NBAD = { 3: 1, 4: 1, 5: 2, 6: 2, 7: 3, 8: 3, 9: 3, 10: 4, 11: 4, 12: 5, 13: 5, 14: 5, 15: 5 };
+const MAX_PLAYERS = 16;
+const COLORS = ["#ff4d61", "#3fa9f5", "#f7c948", "#19c37d", "#a98bff", "#ff8a3d", "#2fe0c0", "#ff6fb5", "#c3e86b", "#ffffff", "#8d99ae", "#1e6bd6", "#e056fd", "#ffd6a5", "#9b5de5", "#00bbf9"];
 const ROLE_MS = 16000, VOTE_MS = 30000, CARD_MS = 25000, MATCH_MS = 17000, DEL_MS = 60000, CPI_MS = 75000;
 // 4-3-3: posição, setor (g goleiro, d defesa, m meio, a ataque) e lugar no campinho (x, y em %)
 const POS = [
@@ -47,13 +48,13 @@ function newGame(code, pid, name) {
   addPlayer(S, pid, name); return S;
 }
 function addPlayer(S, pid, name) {
-  if (P(S, pid) || S.players.length >= 10) return false;
+  if (P(S, pid) || S.players.length >= MAX_PLAYERS) return false;
   const used = new Set(S.players.map(p => p.color));
   S.players.push({ pid, name: cleanTxt(name, 16) || "Jogador", color: COLORS.find(c => !used.has(c)) || COLORS[S.players.length % COLORS.length], av: "" });
   return true;
 }
 function field(S) { return S.players.filter(p => p.role !== "tecnico"); }
-function nField(S) { return Math.min(9, Math.max(3, field(S).length)); }
+function nField(S) { return Math.min(10, Math.max(3, field(S).length)); }
 function need(S) { return SIZES[nField(S)][S.g.m]; }
 function twoFails(S) { return nField(S) >= 7 && S.g.m === 3; } // no 4º jogo com 7+ de linha, só perde com 2 entregas
 function club(S) { return CLUBES[S.settings.club] || CLUBES[0]; }
@@ -61,12 +62,14 @@ function tecPid(S) { const p = S.players.find(x => x.role === "tecnico"); return
 function setorOf(p) { return p && p.pos != null ? POS[p.pos].s : "m"; }
 
 function start(S, t) {
-  const ids = shuffle(S.players.map(p => p.pid)), tec = ids[0], rest = ids.slice(1), m = Math.min(9, rest.length);
+  const ids = shuffle(S.players.map(p => p.pid)), tec = ids[0], rest = ids.slice(1), m = Math.min(15, rest.length);
   const bad = new Set(rest.slice(0, NBAD[m])), good = rest.filter(id => !bad.has(id));
   // posições: o goleiro e um de cada setor primeiro, o resto embaralhado
   const order = [0].concat(shuffle([1, 2, 3, 4]).slice(0, 1), shuffle([5, 6, 7]).slice(0, 1), shuffle([8, 9, 10]).slice(0, 1));
   const restSlots = shuffle([...Array(11).keys()].filter(i => !order.includes(i)));
-  const slots = shuffle(order.concat(restSlots).slice(0, rest.length));
+  // mais de 11 na linha: os que sobram dividem posição com alguém (o técnico escolhe um dos dois)
+  const extra = []; while (order.length + restSlots.length + extra.length < rest.length) extra.push(...shuffle([...Array(10).keys()].map(i => i + 1)));
+  const slots = shuffle(order.concat(restSlots, extra).slice(0, rest.length));
   S.players.forEach(p => { p.ready = false; p.used = 0; p.intel = []; delete p.pos; p.role = p.pid === tec ? "tecnico" : bad.has(p.pid) ? "vendido" : "time"; });
   rest.forEach((pid, i) => { P(S, pid).pos = slots[i]; });
   if (S.settings.olh && good.length >= 2) P(S, good[rnd(good.length)]).role = "olheiro";
@@ -195,7 +198,7 @@ function applyAction(S, a, pid, t) {
     return true;
   }
   if (a.t === "pick" && G.step === "pick" && p.role === "tecnico") {
-    const ids = Array.isArray(a.ids) ? [...new Set(a.ids.map(String))] : []; if (ids.length !== need(S) || !ids.every(id => { const x = P(S, id); return x && x.role !== "tecnico"; })) return false;
+    const ids = Array.isArray(a.ids) ? [...new Set(a.ids.map(String))] : []; if (ids.length !== need(S) || !ids.every(id => { const x = P(S, id); return x && x.role !== "tecnico"; }) || new Set(ids.map(id => P(S, id).pos)).size !== ids.length) return false;
     doPick(S, ids, t); return true;
   }
   if (a.t === "vote" && G.step === "vote" && p.role !== "tecnico") { G.votes[pid] = a.v ? 1 : 0; voteDone(S, t); return true; }
