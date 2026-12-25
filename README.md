@@ -44,4 +44,8 @@ Clube da turma, olheiro, funções das posições, manchete do jornal, CPI, temp
 Modo claro e escuro, modo streamer (esconde o código da sala e o seu papel), QR code para entrar, revanche com um toque, prêmios da partida (Ator do ano, Olho de águia, Pé-quente…) e imagem do resultado para compartilhar.
 
 ## Fim da partida
+Depois da contagem, a tela cheia mostra quem venceu: a máfia, com chuva de notas, ou o time, com o troféu. A abertura da CPI também tem a sua cena.
+
+**Replay da máfia:** na tela final, um botão abre a "câmera do vestiário" e conta a temporada jogo a jogo: quem entregou, quem estava vendido e disfarçou, quem votou contra a escalação, quem usou a função da posição e quem plantou cada mentira no jornal. No desfecho aparecem as entregas e mentiras de cada vendido, a delação e o palpite da CPI. Esses segredos só saem do servidor quando a temporada acaba, então nada muda durante a partida.
+
 No fim da partida, o botão **Mandar o resultado no WhatsApp** gera uma imagem com quem era quem e o placar de cada jogo. Na primeira partida, dicas curtas aparecem na hora certa (dá para desligar).

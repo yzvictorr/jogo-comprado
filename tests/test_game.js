@@ -1,3 +1,4 @@
+// EST=arquivo.json guarda uma partida pronta para olhar a tela final
 // partidas automáticas do Jogo Comprado (técnico fixo, 11 posições, olheiro, funções e CPI)
 Object.assign(global, require("../src/dados.js"));
 const E = require("../src/engine.js");
@@ -54,8 +55,11 @@ for (let g = 0; g < 400; g++) {
     else if (G.step === "delacao") { const v = S.players.find(p => p.role === "vendido"), c = S.players.filter(p => p.role !== "vendido" && p.role !== "tecnico"); E.applyAction(S, { t: "delata", pid: c[Math.floor(Math.random() * c.length)].pid }, v.pid, t); }
     else if (G.step === "cpi") { st.cpi++; const nb = S.players.filter(p => p.role === "vendido").length, c = S.players.filter(p => p.role !== "tecnico").sort(() => Math.random() - .5).slice(0, nb).map(p => p.pid); if (!E.applyAction(S, { t: "cpi", ids: c }, tec.pid, t)) throw "cpi"; }
     E.gameTick(S, t);
+    if (S.phase === "game") S.players.forEach(p => { const V = E.view(S, p.pid).g; if (V.res.some(r => r.pw || r.cards) || (V.match && (V.match.pw || V.match.cards)) || (V.heads || []).some(h => h.by !== undefined)) throw "replay vazou antes do fim"; });
   }
   if (S.phase !== "final") throw "nao terminou " + S.g.step;
+  { const V = E.view(S, S.players[1].pid).g; if (V.res.some(r => !r.pw || !r.cards) || V.vh.some(v => v.m == null) || (V.heads || []).some(h => h.by === undefined)) throw "faltou dado do replay"; }
+  if (process.env.EST && n >= 7 && n <= 10 && (S.g.heads || []).length > 2) { const o = JSON.parse(require("fs").existsSync(process.env.EST) ? require("fs").readFileSync(process.env.EST, "utf8") : "{}"); o[S.win.side] = E.view(S, "p1"); require("fs").writeFileSync(process.env.EST, JSON.stringify(o)); }
   st.games++; st.side[S.win.side] = (st.side[S.win.side] || 0) + 1; const r = S.win.reason.split(/[:.]/)[0].slice(0, 44); st.reasons[r] = (st.reasons[r] || 0) + 1;
   if (g === 5) { E.applyAction(S, { t: "rematch" }, "p0", t); if (S.phase !== "game") throw "revanche"; }
 }

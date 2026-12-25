@@ -91,7 +91,7 @@ function voteDone(S, t, timeout) {
   if (!timeout && !live.every(p => G.votes[p.pid] != null)) return false;
   voters.forEach(p => { if (G.votes[p.pid] == null) G.votes[p.pid] = 1; }); // quem não votou aprova
   const yes = voters.filter(p => G.votes[p.pid] === 1).length, no = voters.length - yes, ok = yes > no;
-  G.last = { team: G.team.slice(), votes: Object.assign({}, G.votes), ok, m: G.m }; (G.vh = G.vh || []).push({ team: G.team.slice(), votes: Object.assign({}, G.votes) });
+  G.last = { team: G.team.slice(), votes: Object.assign({}, G.votes), ok, m: G.m }; (G.vh = G.vh || []).push({ m: G.m, team: G.team.slice(), votes: Object.assign({}, G.votes) });
   fx(S, { k: "vote", ok, yes, no }, t);
   if (ok) { G.rejects = 0; G.step = "play"; G.cards = {}; G.pw = {}; G.dl = t + CARD_MS; addLog(S, `O vestiário aprovou a escalação (${yes} a ${no})`, t); }
   else {
@@ -126,7 +126,7 @@ function cardsDone(S, t, timeout) {
   if (pen && !pen.ok) ev.push({ m: mn(86, 95), k: "pen", s: 0, txt: "Pênalti decisivo perdido", who: P(S, pen.pid).name, pos: POS[P(S, pen.pid).pos].k, miss: true });
   ev.sort((a, b) => a.m - b.m); let a = 0, b = 0; ev.forEach(e => { if (e.k === "gol" || (e.k === "pen" && !e.miss)) { e.s ? b++ : a++; } e.sc = [a, b]; });
   gf = a; ga = b;
-  const R = { m: G.m, team: G.team.slice(), ent: eff, raw: ent, lost, opp: G.opps[G.m % G.opps.length], gf, ga, ev, t, saved: !!saved, pen: pen ? pen.ok : null, sets: counted.map(id => setorOf(P(S, id))), cards: Object.assign({}, G.cards), xi: onPitch.map(x => x.pid || null) };
+  const R = { m: G.m, team: G.team.slice(), ent: eff, raw: ent, lost, opp: G.opps[G.m % G.opps.length], gf, ga, ev, t, saved: !!saved, pen: pen ? pen.ok : null, sets: counted.map(id => setorOf(P(S, id))), cards: Object.assign({}, G.cards), pw: Object.assign({}, G.pw), xi: onPitch.map(x => x.pid || null) };
   G.res.push(R); G.match = R; G.step = "match"; G.dl = t + MATCH_MS; tlSnap(S);
   addLog(S, `Jogo ${G.m + 1}: ${club(S).s} ${gf} x ${ga} ${opp.s}${eff ? ` · ${eff} ${eff === 1 ? "lance suspeito" : "lances suspeitos"} (${[...new Set(R.sets)].map(s => SETOR[s]).join(", ")})` : ""}`, t);
   return true;
@@ -150,9 +150,9 @@ function toMeeting(S, t) { const G = S.g; G.step = "meeting"; G.dl = t + S.setti
 function liesLeft(S) { return LIES - ((S.g && S.g.heads) || []).filter(h => h.lie).length; }
 function newsDone(S, t, timeout) {
   const G = S.g; if (!timeout && !S.players.every(p => !isOn(S, p.pid) || G.nw.sug[p.pid])) return false;
-  const L = Object.values(G.nw.sug), ids = shuffle((L.length ? L[rnd(L.length)] : shuffle(field(S).map(p => p.pid)).slice(0, 2)).slice());
+  const L = Object.keys(G.nw.sug), by = L.length ? L[rnd(L.length)] : null, ids = shuffle((by ? G.nw.sug[by] : shuffle(field(S).map(p => p.pid)).slice(0, 2)).slice());
   const real = ids.some(id => P(S, id).role === "vendido") ? 1 : 0, lie = G.nw.lie || 0;
-  (G.heads = G.heads || []).push({ m: G.m - 1, ids, say: lie ? 1 - real : real, lie }); G.nw = null;
+  (G.heads = G.heads || []).push({ m: G.m - 1, ids, say: lie ? 1 - real : real, lie, by }); G.nw = null;
   const h = G.heads[G.heads.length - 1]; addLog(S, `Manchete: ${headTxt(S, h)}`, t); fx(S, { k: "news" }, t); toMeeting(S, t); return true;
 }
 function headTxt(S, h) { const [a, b] = h.ids.map(id => P(S, id).name); return h.say ? `tem vendido entre ${a} e ${b}` : `${a} e ${b} estão limpos`; }
@@ -179,7 +179,7 @@ function usePower(S, p, a, t) {
   }
   if (f.k === "lei") {
     const ids = Array.isArray(a.ids) ? [...new Set(a.ids.map(String))] : []; if (ids.length !== 2 || ids.includes(p.pid) || !ids.every(id => { const x = P(S, id); return x && x.role !== "tecnico"; })) return false;
-    p.used = 1; p.intel.push({ k: "lei", ids, v: ids.some(id => P(S, id).role === "vendido") ? 1 : 0 }); return true;
+    p.used = 1; p.intel.push({ k: "lei", m: (G.res[G.res.length - 1] || { m: 0 }).m, ids, v: ids.some(id => P(S, id).role === "vendido") ? 1 : 0 }); return true;
   }
   return false;
 }
@@ -281,8 +281,9 @@ function view(S, pid) {
     if (G.step === "vote") V.g.votes = Object.fromEntries(Object.keys(G.votes).map(k => [k, k === pid ? G.votes[k] : -1]));
     V.g.cards = Object.fromEntries(Object.keys(G.cards).map(k => [k, k === pid ? G.cards[k] : "ok"]));
     V.g.pw = Object.fromEntries(Object.entries(G.pw || {}).filter(([, v]) => v === pid));
-    V.g.res.forEach(r => { delete r.cards; });
-    if (V.g.match) delete V.g.match.cards;
+    V.g.res.forEach(r => { delete r.cards; delete r.pw; }); // quem usou função e quem sugeriu a manchete só aparecem no replay do fim
+    if (V.g.heads) V.g.heads.forEach(h => { delete h.by; });
+    if (V.g.match) { delete V.g.match.cards; delete V.g.match.pw; }
     if (V.g.del) delete V.g.del;
     // manchete: ninguém vê a sugestão dos outros; só os vendidos sabem o que foi plantado
     const bad = me && me.role === "vendido"; if (V.g.heads && !bad) V.g.heads.forEach(h => { delete h.lie; });
