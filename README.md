@@ -42,3 +42,6 @@ Clube da turma, olheiro, funções das posições, manchete do jornal, CPI, temp
 
 ## Extras
 Modo claro e escuro, modo streamer (esconde o código da sala e o seu papel), QR code para entrar, revanche com um toque, prêmios da partida (Ator do ano, Olho de águia, Pé-quente…) e imagem do resultado para compartilhar.
+
+## Fim da partida
+No fim da partida, o botão **Mandar o resultado no WhatsApp** gera uma imagem com quem era quem e o placar de cada jogo. Na primeira partida, dicas curtas aparecem na hora certa (dá para desligar).
