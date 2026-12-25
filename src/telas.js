@@ -39,16 +39,9 @@ function heroArt() {
     <div class="v-env"></div><div class="v-stamp">VENDIDO?</div><div class="v-bench"></div><span class="v-prop b1">⚽</span><span class="v-prop b2">👟</span><span class="v-prop b3">🧴</span>
     <div class="v-bug"><span>${esc(CLUBES[2].s)}</span><b>0 × 1</b><i>LANCE SUSPEITO</i></div></div>`;
 }
-function homeView() {
-  if (UI.invite && !NET.code) return inviteView();
-  return `<section class="hero7"><div class="hcol"><div class="hlogo">${MARCA}</div><span class="kick">De 4 a 16 jogadores · online</span>
-    <h1>Tem gente vendida<br><em>no seu time.</em></h1>
-    <p>Todo mundo joga no mesmo time, mas alguns foram comprados pela máfia das apostas. O técnico escala, o vestiário aprova e os titulares decidem em segredo: <b>jogar pra ganhar ou entregar o jogo</b>. Descubra quem está vendido antes de a temporada acabar.</p>
-    <div class="row hcta"><a class="btn gold big" href="#jogar">Jogar agora</a><button class="btn big" data-a="rules">Como funciona</button></div></div>
-    ${heroArt()}</section>
-  <div class="steps4">${[["📋", "O técnico escala", "Cada um tem uma posição num time de 11. O técnico escolhe quem da galera é titular; o resto do time é do clube."], ["🗳️", "O vestiário vota", "Todos aprovam ou vetam a escalação, e o voto de cada um fica à mostra. 5 vetos seguidos e o elenco racha."], ["💼", "Ganhar ou entregar", "Os titulares escolhem em segredo. Uma entrega basta pra perder, e o lance suspeito só diz de que setor veio."], ["🕵️", "Olheiro, delação e CPI", "O olheiro sabe quem foi comprado. Se o time for campeão, os vendidos tentam delatá-lo; se a máfia vencer, o técnico abre a CPI."]].map(([i, t, d], k) => `<div class="st4"><span class="st-n">0${k + 1}</span><span class="st-ic">${i}</span><b>${t}</b><span>${d}</span></div>`).join("")}</div>
-  ${UI.invite ? `<div class="flash invite" style="margin-top:18px">${ico("casa")} Você foi convidado para a sala <b>${codeTxt(UI.invite)}</b>. Coloque seu nome e clique em <b>Entrar</b>.</div>` : ""}
-  <div class="card col play" id="jogar" style="margin-top:22px">
+// cartão de criar/entrar na sala, usado pela página inicial
+function playCard() {
+  return `<div class="card col play" id="jogar">
     <div class="row"><span class="pi">${ico("grupo")}</span><div><h3>Jogar online</h3><span class="muted small">Crie uma sala e mande o link. De 4 a 16 pessoas, cada uma no seu celular.</span></div></div>
     <label class="f" for="nm">Seu nome<input type="text" id="nm" maxlength="16" value="${esc(UI.name)}" placeholder="Ex.: Igão" autocomplete="off"></label>
     <div class="f">Sua camisa${kitPicker(store("jc_av"), UI.name)}</div>
@@ -56,6 +49,17 @@ function homeView() {
     ${rooms().length ? `<div class="row"><span class="small muted">Voltar para:</span>${rooms().slice(0, 3).map(r => `<button class="btn sm" data-a="rejoin" data-k="${esc(r.code)}">Sala ${codeTxt(r.code)}</button>`).join("")}</div>` : ""}`
     : `<div class="warn">O servidor das salas ainda não foi configurado nesta versão (arquivo <b>config.js</b>).</div>`}
     <div class="err">${esc(UI.err)}</div></div>`;
+}
+function homeView() {
+  if (UI.invite && !NET.code) return inviteView();
+  const H = [["Ana", 0, 9], ["Beto", 3, 11], ["Caio", 7, 5], ["Duda", 2, 1], ["Edu", 19, 10]];
+  return `<section class="hm hm-jc"><header><span>Dossiê 07/26</span><span>Confidencial</span></header>
+    <div class="rel"><h1>Tem gente vendida no seu time</h1>
+      <p>Todo mundo joga no mesmo time, mas alguns foram comprados pela <mark tabindex="0">máfia das apostas</mark>. O técnico escala, o vestiário aprova e os titulares decidem em segredo: jogar pra ganhar ou <mark tabindex="0">entregar o jogo</mark>.</p>
+      <p>Descubra quem está vendido antes de a temporada acabar.</p></div>
+    <div class="susp" aria-hidden="true">${H.map(([n, k, num], i) => `<figure class="f${i}">${kitSVG(k, String(num), { back: 1, name: n })}<figcaption>${n}</figcaption></figure>`).join("")}<svg class="circ" viewBox="0 0 120 150"><path d="M64 6C22 2 6 40 8 82s26 66 58 62 50-40 46-80S92 8 50 12" pathLength="1"/></svg><b class="stp">Vendido?</b></div>
+    <div class="anexo">${playCard()}<div class="row hbt"><button class="btn" data-a="rules">Como funciona</button></div></div>
+    <div class="autos"><h2>Como acontece</h2><ol>${[["O técnico escala", "Ele escolhe quem da turma é titular. O resto dos 11 é do clube."], ["O vestiário vota", "O voto fica à mostra. Cinco vetos seguidos e o elenco racha."], ["Ganhar ou entregar", "Cada titular decide em segredo. Uma entrega basta para perder, e o lance suspeito só revela o setor."], ["Delação e CPI", "Se o time for campeão, os vendidos tentam adivinhar o olheiro. Se a máfia vencer, o técnico abre a CPI."]].map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join("")}</ol></div></section>`;
 }
 
 /* ---------- sala ---------- */
@@ -71,6 +75,7 @@ function lobbyView() {
       <label class="f">Olheiro e delação${seg("olh", st.olh, [[1, "Com olheiro"], [0, "Sem olheiro"]], dis)}<small class="muted">Um jogador honesto é o olheiro e sabe quem são os vendidos. Se o time for campeão, os vendidos ainda podem tentar adivinhar quem é ele e roubar o título.</small></label>
       <label class="f">Funções das posições${seg("fun", st.fun, [[1, "Com funções"], [0, "Sem funções"]], dis)}<small class="muted">Cada setor tem um poder pra usar uma vez: 🧤 Paredão, 🛡️ Marcação, 🔎 Leitura de jogo e ⚡ Pênalti decisivo.</small></label>
       <label class="f">CPI das apostas${seg("cpi", st.cpi, [[1, "Com CPI"], [0, "Sem CPI"]], dis)}<small class="muted">Se a máfia vencer, o técnico tem uma última chance: apontar todos os vendidos. Se acertar, o time vira o placar.</small></label>
+      <label class="f">Manchete do jornal${seg("man", st.man, [[1, "Com manchete"], [0, "Sem manchete"]], dis)}<small class="muted">Depois de cada jogo sai uma notícia dizendo se tem vendido entre duas pessoas. Mas os vendidos podem plantar até 2 mentiras na temporada.</small></label>
       <div class="grid2"><label class="f">Tempo para escalar${seg("tPick", st.tPick, [[60, "60 s"], [90, "90 s"], [120, "2 min"]], dis)}</label><label class="f">Reunião no vestiário${seg("meet", st.meet, [[45, "45 s"], [60, "60 s"], [90, "90 s"]], dis)}</label></div>
       <div class="lineups">${[4, 5, 6, 7, 8, 9, 10].map(k => `<span class="${Math.min(10, Math.max(4, n)) === k ? "on" : ""}"><b>${k}</b> jogadores · técnico + ${k - 1} em campo · ${NB[k - 1]} ${NB[k - 1] === 1 ? "vendido" : "vendidos"}</span>`).join("")}</div>
     </div>
@@ -156,6 +161,24 @@ function intelBox() {
   const m = me(); if (!m || !m.intel || !m.intel.length) return "";
   return `<div class="intel"><b>🔒 Só você sabe</b>${m.intel.map(x => x.k === "mar" ? `<div>🛡️ Marcação: <b>${esc(pl(x.pid).name)}</b> ${x.v === "entregar" ? `<span class="bad">ENTREGOU</span>` : `<span class="good">jogou pra ganhar</span>`} no jogo ${x.m + 1}.</div>` : `<div>🔎 Leitura de jogo: entre <b>${esc(pl(x.ids[0]).name)}</b> e <b>${esc(pl(x.ids[1]).name)}</b> ${x.v ? `<span class="bad">tem pelo menos um vendido</span>` : `<span class="good">ninguém está vendido</span>`}.</div>`).join("")}<small class="muted">Você pode contar no chat, ou mentir.</small></div>`;
 }
+/* manchete do jornal: a última em destaque e as anteriores em lista; os vendidos veem quais são falsas */
+function headSay(h) { const [a, b] = h.ids.map(id => `<b>${esc(pl(id).name)}</b>`); return h.say ? `Tem vendido entre ${a} e ${b}` : `${a} e ${b} estão limpos`; }
+function newsBox(small) {
+  const H = (S.g && S.g.heads) || []; if (!H.length) return "";
+  const L = H[H.length - 1], lie = h => h.lie ? ` <em class="jnl-f">falsa</em>` : "", old = H.slice(0, -1).reverse();
+  if (small) return `<details class="jnl-mini"><summary>📰 Manchetes até agora (${H.length})</summary>${H.map(h => `<div>Jogo ${h.m + 1}: ${headSay(h)}${lie(h)}</div>`).join("")}</details>`;
+  return `<div class="jnl"><div class="jnl-top"><span>Diário do Vestiário</span><span>Edição do jogo ${L.m + 1}</span></div><h3>${headSay(L)}${lie(L)}</h3><small>Pode ser verdade. Ou pode ter sido plantada pelos vendidos.</small>${old.length ? `<div class="jnl-old">${old.map(h => `<div>Jogo ${h.m + 1}: ${headSay(h)}${lie(h)}</div>`).join("")}</div>` : ""}</div>`;
+}
+function newsPanel(head) {
+  const G = S.g, W = G.nw || { sug: {} }, m = me(), sent = W.sug[MYPID], bad = myRole() === "vendido", left = 2 - (G.heads || []).filter(h => h.lie).length;
+  const c = fieldP().filter(p => p.pid !== MYPID); UI.news = (UI.news || []).filter(id => c.some(p => p.pid === id)); const ok = UI.news.length === 2;
+  const why = !bad ? "Só quem está vendido pode" : W.lie ? "Um comparsa já plantou nesta edição" : left <= 0 ? "Vocês já usaram as 2 mentiras" : `A notícia sai ao contrário. Restam ${left}`;
+  return `<div class="card col apanel">${head("Fechamento do jornal", "Quem o jornal deve investigar?", G.dl)}
+    <p class="small">Escolha <b>duas pessoas</b>. O jornal sorteia a sugestão de alguém e publica se tem vendido entre elas. Ninguém vê o que você enviou.</p>
+    ${!m ? "" : sent ? `<div class="flash">Enviado. Esperando o resto do elenco.</div>` : `<div class="plgrid">${c.map(p => plCard(p.pid, { a: "npick", sel: UI.news.includes(p.pid) })).join("")}</div>
+    <div class="jnl-send"><button class="btn gold big" data-a="nsend" data-k="0" ${ok ? "" : "disabled"}>Enviar sugestão (${UI.news.length}/2)</button><button class="btn jnl-lie" data-a="nsend" data-k="1" ${ok && bad && !W.lie && left > 0 ? "" : "disabled"}><b>Enviar e plantar mentira</b><small>${why}</small></button></div>`}
+    <span class="small muted">${Object.keys(W.sug).length} de ${S.players.length} enviaram</span></div>`;
+}
 function mainPanel() {
   const G = S.g, m = me(), T = tecP(), N = sizes()[G.m], O = oppC(G.opps[G.m % G.opps.length]);
   const head = (k, h, dl) => `<div class="ahead"><span class="kick">${k}</span><span class="spacer"></span>${dlEl(dl)}</div><h2 class="aph">${h}</h2>`;
@@ -164,7 +187,7 @@ function mainPanel() {
   if (G.step === "pick") {
     const mine = amTec(); UI.pick = (UI.pick || []).filter(id => fieldP().some(p => p.pid === id)).slice(0, N);
     return `<div class="card col apanel">${head(`Jogo ${G.m + 1} · contra o ${esc(O.n)}`, mine ? `Escale ${N} titulares da galera` : `${esc(T ? T.name : "O técnico")} está escalando ${N} titulares`, G.dl)}
-      <div class="vs">${crest(clubC(), "md")}<span>×</span>${crest(O, "md")}</div>
+      ${newsBox(1)}<div class="vs">${crest(clubC(), "md")}<span>×</span>${crest(O, "md")}</div>
       ${pitchHTML(mine ? UI.pick : [], "pick", mine ? UI.pick : [])}
       ${mine ? `<div class="row"><button class="btn gold big" data-a="tconfirm" ${UI.pick.length === N ? "" : "disabled"}>Confirmar escalação (${UI.pick.length}/${N})</button><span class="small muted">Toque nos jogadores da galera. As outras vagas ficam com os jogadores do clube.</span></div>` : `<p class="small muted">Cada um joga na sua posição. Falem no chat: quem vocês querem em campo?</p>`}</div>`;
   }
@@ -172,7 +195,7 @@ function mainPanel() {
     const my = G.votes[MYPID], voters = fieldP();
     return `<div class="card col apanel">${head(`Jogo ${G.m + 1} · votação no vestiário`, "Vocês aprovam essa escalação?", G.dl)}
       <p class="small muted">${esc(T ? T.name : "O técnico")} escalou ${G.team.length} titulares da galera. A maioria do elenco precisa aprovar. ${G.rejects ? `Já foram <b>${G.rejects}</b> veto${G.rejects > 1 ? "s" : ""} seguido${G.rejects > 1 ? "s" : ""}: no 5º, os vendidos ganham.` : ""}</p>
-      ${pitchHTML(G.team, "show")}${benchHTML(G.team)}
+      ${newsBox(1)}${pitchHTML(G.team, "show")}${benchHTML(G.team)}
       ${m && m.role !== "tecnico" ? `<div class="vbtn2"><button class="vy ${my === 1 ? "on" : ""}" data-a="vote" data-k="1">👍 Aprovar</button><button class="vn ${my === 0 ? "on" : ""}" data-a="vote" data-k="0">✋ Vetar</button></div>` : `<div class="flash small">O vestiário está votando a sua escalação.</div>`}
       <div class="voted">${voters.map(p => `<span class="${G.votes[p.pid] != null ? "ok" : ""}" style="--c:${p.color}"><i class="av">${AV(p)}</i>${esc(p.name)}</span>`).join("")}</div></div>`;
   }
@@ -186,9 +209,11 @@ function mainPanel() {
       ${nField() >= 7 && G.m === 3 ? `<p class="small">Neste jogo o time só perde com <b>2 entregas</b>.</p>` : ""}</div>`;
   }
   if (G.step === "match") return `<div class="card col apanel matchp" id="matchbox">${matchHTML()}</div>`;
+  if (G.step === "news") return newsPanel(head);
   if (G.step === "meeting") {
     const R = G.res[G.res.length - 1], L = G.last;
     return `<div class="card col apanel">${head("Reunião no vestiário", R && R.lost ? "Perdemos. Quem entregou?" : "Vencemos. Mas dá pra confiar em todo mundo?", G.dl)}
+      ${newsBox()}
       ${R ? `<div class="sumula"><div class="tvres ${R.lost ? "l" : "w"}"><span>${esc(clubC().s)}</span><b class="num">${R.gf} × ${R.ga}</b><span class="o">${esc(oppC(R.opp).s)}</span><i>${R.lost ? "DERROTA" : "VITÓRIA"}</i></div>
         <div class="su-sus">${R.ent ? `🚨 <b>${R.ent}</b> ${R.ent === 1 ? "lance suspeito" : "lances suspeitos"}: <b>${[...new Set(R.sets)].map(s => SETORV[s]).join(", ")}</b>` : "Nenhum lance suspeito: todo mundo jogou pra ganhar"}${R.saved ? " · 🧤 o paredão salvou uma entrega" : ""}${R.pen != null ? ` · ⚡ pênalti decisivo ${R.pen ? "convertido" : "perdido"}` : ""}</div>
         <div class="su-team"><span class="small muted">Titulares:</span>${R.team.map(id => tag(id, `<em class="bpos">${posOf(pl(id)) ? posOf(pl(id)).k : ""}</em>`)).join("")}</div></div>` : ""}
@@ -239,7 +264,7 @@ function sidePanel() {
   const T = tecP();
   return `<div class="card col"><h3>O elenco</h3><div class="plist2">${T ? `<div class="pl2 rk-tecnico" style="--c:${T.color}"><i class="av">${AV(T)}</i><b>${esc(T.name)}</b><span class="pill tec">técnico</span>${T.pid === MYPID ? `<span class="pill you">você</span>` : ""}</div>` : ""}
     ${fieldP().slice().sort((a, b) => (a.pos == null ? 99 : a.pos) - (b.pos == null ? 99 : b.pos)).map(p => { const q = posOf(p); return `<div class="pl2 ${p.role ? "rk-" + p.role : ""}" style="--c:${p.color}"><i class="av">${AV(p)}</i><b>${esc(p.name)}</b>${p.pid === MYPID ? `<span class="pill you">você</span>` : ""}${p.role === "vendido" && p.pid !== MYPID ? `<span class="pill bad">vendido</span>` : ""}${q ? `<span class="ppos">${q.k}</span>` : ""}</div>`; }).join("")}</div>
-    <span class="small muted">${nBad()} ${nBad() === 1 ? "vendido" : "vendidos"} no elenco${S.settings.olh ? " · 1 olheiro" : ""}${S.settings.fun ? " · funções ligadas" : ""}</span></div>`;
+    <span class="small muted">${nBad()} ${nBad() === 1 ? "vendido" : "vendidos"} no elenco${S.settings.olh ? " · 1 olheiro" : ""}${S.settings.fun ? " · funções ligadas" : ""}${S.settings.man ? " · até 2 manchetes falsas" : ""}</span></div>`;
 }
 function logBox() { return `<div class="card col"><h3>Súmula</h3><div class="log">${S.log.slice(-12).reverse().map(l => `<div>${esc(l.txt)}</div>`).join("")}</div></div>`; }
 function gameView() {
@@ -257,10 +282,11 @@ function finalView() {
   const w = S.win, C = clubC(), bad = w.side === "vendidos", none = w.side === "ninguem";
   const head = bad ? `<div class="champtf">${trofeu3d({ html: maleta(), c: "#ff3b4a" })}</div><span class="kick">A máfia venceu</span><h1>Jogo comprado</h1>` : none ? `<span class="kick">Temporada encerrada</span><h1>Sem campeão</h1>` : `<div class="champtf">${trofeu3d({ img: crestImg(C), c: C.a })}</div><span class="kick">Campeão da temporada</span><h1>${esc(C.n)}</h1>`;
   const G = S.g;
-  return `<section class="champ2 ${bad ? "mafia" : ""}" style="--c:${bad ? "#ff3b4a" : C.a}">${head}<p>${esc(w.reason)}</p></section>
+  return `<section class="champ2 ${bad ? "mafia" : ""}" style="--c:${bad ? "#ff3b4a" : C.a}">${head}<p>${esc(w.reason)}</p></section>${shareTop()}
   <div class="card col"><h3>Quem era quem</h3><div class="reveal">${w.rank.map(r => { const p = pl(r.pid), q = r.pos != null ? POSV[r.pos] : null; return `<div class="rv r-${r.role} ${r.won ? "won" : ""}" style="--c:${p.color}"><span class="plk">${AV(p)}</span><b>${esc(p.name)}</b><em>${ROLE[r.role] ? ROLE[r.role].n : ""}${q ? " · " + q.k : ""}</em>${r.won ? `<small>venceu</small>` : ""}</div>`; }).join("")}</div>
     ${G && G.cpi ? `<p class="small">CPI: o técnico apontou ${G.cpi.ids.map(id => esc(pl(id).name)).join(", ")} e acertou ${G.cpi.hit}.</p>` : ""}</div>
   ${G ? `<div class="card col"><h3>A temporada</h3><div class="seasonres">${G.res.map(R => `<div class="sr ${R.lost ? "l" : "w"}"><span>Jogo ${R.m + 1}</span>${crest(oppC(R.opp), "sm")}<b class="num">${R.gf} × ${R.ga}</b><small>${R.ent ? R.ent + " entrega" + (R.ent > 1 ? "s" : "") : "limpo"}</small><div class="sr-t">${R.team.map(id => `<i class="av" title="${esc(pl(id).name)}">${AV(pl(id))}</i>`).join("")}</div></div>`).join("")}</div></div>` : ""}
+  ${G && G.heads && G.heads.length ? `<div class="card col"><h3>As manchetes</h3><div class="jnl-fin">${G.heads.map(h => `<div class="${h.lie ? "f" : "v"}"><span>Jogo ${h.m + 1}: ${headSay(h)}</span><em>${h.lie ? "MENTIRA" : "VERDADE"}</em></div>`).join("")}</div></div>` : ""}
   ${endBar()}`;
 }
 
@@ -273,5 +299,6 @@ function rulesModal() {
     <h4>Funções das posições</h4><p>Com a opção ligada, cada setor tem um poder para usar uma vez na temporada. 🧤 <b>Paredão</b> (goleiro titular): anula a primeira entrega do jogo. 🛡️ <b>Marcação</b> (defesa): na reunião, vê em segredo se alguém do último jogo entregou. 🔎 <b>Leitura de jogo</b> (meio): descobre em segredo se tem vendido entre duas pessoas. ⚡ <b>Pênalti decisivo</b> (ataque titular): se o time perder por uma entrega só, cobra um pênalti com 50% de chance de virar. Os vendidos também têm funções, e podem mentir sobre o que viram.</p>
     <h4>Como vencer</h4><p>O time é campeão com <b>3 vitórias</b>. Os vendidos vencem com <b>3 derrotas</b> ou com 5 vetos seguidos.</p>
     <h4>Olheiro e delação</h4><p>Com a opção ligada, um jogador de ficha limpa é o <b>olheiro</b> e sabe quem são os vendidos. Se o time for campeão, os vendidos têm uma última chance: apontar quem é o olheiro. Se acertarem, o título é anulado.</p>
+    <h4>Manchete do jornal</h4><p>Com a opção ligada, depois de cada jogo todo mundo sugere em segredo <b>duas pessoas</b>. O jornal sorteia uma das sugestões e publica se tem vendido entre elas. Só que os vendidos podem <b>plantar uma mentira</b>, e aí a notícia sai ao contrário. Eles têm 2 mentiras por temporada, e o jogo só mostra quais eram falsas no fim. Vendido que nunca mente facilita a vida do time.</p>
     <h4>CPI das apostas</h4><p>Com a opção ligada, se a máfia vencer, o técnico abre a CPI e aponta quem ele acha que está vendido. Se acertar <b>todos</b>, o time vira o placar.</p></div></div>`;
 }

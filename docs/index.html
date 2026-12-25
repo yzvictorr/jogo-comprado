@@ -910,6 +910,17 @@ html.light .kg-num .kg-in{background:rgba(0,0,0,.4)!important;color:#fff!importa
 html.light div.kg-num:not(#z):not(#y),html.light div.kg-num>span:not(#z):not(#y),html.light div.kg-num b:not(#z):not(#y){color:#e9e4ee!important;opacity:.85}
 html.light .kg-num button{color:#fff!important;background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.2)!important}
 /* TVL-CONTRASTE END */
+/* resultado no WhatsApp */
+.shtop{display:flex;justify-content:center;margin:14px 0 18px}
+.sharem{background:rgba(6,8,12,.93)}
+.sharem .btn.ghost{color:#fff!important;border-color:rgba(255,255,255,.5)!important;background:transparent!important}
+html body .btn.shwa.shwa.shwa{background:#25d366!important;color:#06210f!important;border-color:#128c4a!important;box-shadow:0 4px 0 #128c4a!important;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+html body .btn.shwa.shwa.shwa:hover{background:#3be07a!important}
+.btn.shwa .ico,.btn.shwa .ic{width:22px;height:22px}
+.sharebox .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.sharebox img{max-height:70vh}
+.shhint{margin:0;color:#fff;font-size:15px;text-align:center}
+@media(max-width:480px){.shtop .btn.shwa{font-size:17px;padding:14px 16px}}
 
 /* ===== Guerra de Clubes: visual ===== */
 
@@ -1774,6 +1785,63 @@ body .tvr .tv-bars i{background:rgba(0,0,0,.45)!important;border-color:#e23b2e!i
 .emo .ico{width:1.12em;height:1.12em;flex:none}
 .emo-flag{display:inline-block;width:1.3em;height:auto;border-radius:2px;vertical-align:-.12em;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
 /* EMO END */
+/* dicas da primeira partida */
+.tipbar{display:flex;align-items:center;gap:10px;margin:10px 0;padding:10px 10px 10px 14px;border-radius:12px;background:var(--panel,#17191f);color:var(--ink,#fff);border:1.5px solid var(--acc,#f5c542);font-size:15px;line-height:1.4}
+.tipbar p{margin:0!important;flex:1;min-width:0;color:inherit!important;font-size:15px!important;max-width:none!important}.tipbar .tipi{flex:none;font-size:18px;color:var(--acc,#f5c542)}
+.tipbar button{flex:none;min-height:40px;padding:0 14px;border-radius:9px;border:0;background:var(--acc,#f5c542);color:var(--on-acc,#111);font:700 14px var(--body,sans-serif);cursor:pointer}
+.tipbar button.off{background:transparent;color:inherit;opacity:.8;padding:0 8px;font-weight:600}
+@media (max-width:620px){.tipbar{flex-wrap:wrap}.tipbar p{flex-basis:calc(100% - 40px)}.tipbar button{margin-left:auto}.tipbar button.off{margin-left:0}}
+
+/* ================= PÁGINA INICIAL PRÓPRIA DESTE JOGO ================= */
+.top::after,header.top::after,#app::before,#app::after{display:none!important}
+.top+*,.top~main{margin-top:12px}
+.hm{position:relative}.hm *{box-sizing:border-box}
+.hm h1{margin:0;text-wrap:balance;line-height:1.02!important;letter-spacing:0!important}
+.hm p{margin:0;max-width:60ch;line-height:1.55}
+.hm .play{margin-top:0!important}
+
+.hm-jc{--pp:#efe6d2;--tk:#211a16;background:var(--pp) repeating-linear-gradient(transparent 0 31px,rgba(80,60,40,.07) 31px 32px);color:var(--tk);max-width:1060px;margin:14px auto 40px;padding:0 clamp(18px,5vw,64px) 44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 44px;box-shadow:0 2px 0 #cbbd9f,8px 10px 0 -2px #d9ccb0,0 30px 60px rgba(0,0,0,.45);transform:rotate(-.35deg)}
+.hm-jc header{grid-column:1/-1;display:flex;justify-content:space-between;border-bottom:2px solid var(--tk);padding:22px 0 10px;font:400 17px "Special Elite",monospace}
+.hm-jc header span:last-child{color:#a3121f}
+.rel{grid-column:1/-1;display:grid;gap:14px}.rel h1{font-size:clamp(44px,8.6vw,104px)!important;color:var(--tk);line-height:.96!important}
+.rel p{font-size:18px;color:#3a2f28}
+.rel mark{background:linear-gradient(#1b1512,#1b1512) right/0% 86% no-repeat;color:#a3121f;font-weight:700;padding:0 3px;animation:unred 1s 1.1s steps(9) backwards}
+.rel p mark:last-of-type{animation-delay:2s}
+@keyframes unred{from{background-size:100% 86%;color:transparent}}
+.susp{grid-column:1/-1;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:8px 0 14px}
+.susp figure{margin:0;background:#fff;padding:10px 10px 6px;box-shadow:0 4px 12px rgba(50,30,10,.3);display:grid;justify-items:center;gap:4px}
+.susp figure svg{width:100%;height:auto;max-height:130px}.susp figcaption{font:400 17px "Special Elite",monospace;color:var(--tk)}
+.susp .f0{transform:rotate(-3deg)}.susp .f1{transform:rotate(1.6deg) translateY(6px)}.susp .f2{transform:rotate(-1deg)}.susp .f3{transform:rotate(2.4deg) translateY(8px)}.susp .f4{transform:rotate(-2deg)}
+.susp .circ{position:absolute;left:38.5%;width:23%;top:-10px;height:calc(100% + 12px);overflow:visible;pointer-events:none}
+.susp .circ path{fill:none;stroke:#c4152a;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:1;animation:risco 1s 2.8s ease-out backwards}
+@keyframes risco{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.stp{position:absolute;right:2%;bottom:-8px;font:400 clamp(24px,4vw,44px)/1 var(--display);text-transform:uppercase;color:#c4152a;border:5px double #c4152a;padding:8px 14px 5px;transform:rotate(-9deg);mix-blend-mode:multiply;animation:carimbo .28s 3.9s cubic-bezier(.3,0,.9,.4) backwards}
+@keyframes carimbo{from{transform:rotate(-9deg) scale(2.6);opacity:0}}
+.anexo{display:grid;gap:12px;align-content:start;position:relative}
+.anexo .play{background:#fffdf6!important;color:var(--tk)!important;border:1px solid #bcae90!important;border-radius:3px!important;box-shadow:0 5px 14px rgba(50,30,10,.22)!important;--ink:#211a16;--muted:#65574b;--edge:rgba(40,20,30,.25);--panel:#fff;--panel2:#f6eee4}
+.anexo .play input{background:#fff!important;color:var(--tk)!important;border-color:#a39475!important}
+.anexo .play .muted{color:#65574b!important}
+.anexo::before{content:"";position:absolute;z-index:2;top:-16px;left:34px;width:20px;height:50px;border:3px solid #7d8288;border-radius:12px}
+.autos h2{margin:0 0 12px;font:400 24px "Special Elite",monospace!important;text-transform:none!important;color:var(--tk)}
+.autos ol{margin:0;padding:0 0 0 26px;display:grid;gap:14px}.autos li::marker{font:400 20px "Special Elite",monospace;color:#a3121f}
+.autos h3{margin:0;font:700 17.5px var(--body)!important;text-transform:none!important;color:var(--tk)}.autos p{color:#4a3d34;font-size:15.5px}
+@media (max-width:760px){.hm-jc{grid-template-columns:minmax(0,1fr);transform:none;margin:10px -4px 30px}.susp{grid-template-columns:repeat(3,minmax(0,1fr))}.susp .f0,.susp .f4{display:none}.susp .circ{left:33%;width:34%}}
+.hm .kits{max-height:172px;overflow-y:auto;scrollbar-width:thin;padding:2px}
+.hm .play,.hm .play *{animation-timeline:auto}
+.anexo .kitg2{grid-template-columns:1fr}.anexo .kg-locker{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;padding:8px}.anexo .kg-hook,.anexo .kg-spot{display:none}.anexo .kitbk{width:92px;margin:0}
+.anexo .play{--paper:#efe6d2}.anexo .play .kg-num .kg-in{background:rgba(0,0,0,.45)!important;color:#fff!important}
+/* manchete do jornal */
+.jnl{background:#f4ecd8;color:#1d1814;border-radius:4px;padding:14px 18px 16px;display:grid;gap:8px;box-shadow:0 10px 24px rgba(0,0,0,.35);transform:rotate(-.6deg)}
+.jnl-top{display:flex;justify-content:space-between;gap:10px;border-bottom:3px double #1d1814;padding-bottom:6px;font:700 12.5px var(--body);text-transform:uppercase;letter-spacing:.06em}
+.jnl h3{margin:2px 0;font:700 clamp(22px,4vw,32px)/1.15 Georgia,"Times New Roman",serif!important;text-transform:none!important;letter-spacing:0!important;color:#1d1814!important;overflow-wrap:anywhere}
+.jnl small,.jnl-old{color:#5b5046;font-size:14px}.jnl-old{border-top:1px solid #b9ab8e;padding-top:8px;display:grid;gap:4px}
+.jnl-f{font:800 12px var(--body);font-style:normal;background:#c4152a;color:#fff;border-radius:4px;padding:2px 7px;vertical-align:middle;white-space:nowrap}
+.jnl-mini{border:1px solid var(--edge);border-radius:10px;padding:8px 12px;font-size:14.5px}.jnl-mini summary{cursor:pointer;font-weight:700}.jnl-mini div{padding-top:6px}
+.jnl-send{display:flex;flex-wrap:wrap;gap:10px}.jnl-send .btn{flex:1 1 220px}
+.btn.jnl-lie{display:grid;gap:2px;justify-items:center;text-align:center;white-space:normal}.btn.jnl-lie small{font-size:13px;font-weight:600;text-transform:none}
+.jnl-fin{display:grid;gap:8px}.jnl-fin>div{display:flex;justify-content:space-between;align-items:center;gap:12px;border-left:5px solid #1fb95c;padding:6px 0 6px 12px}.jnl-fin .f{border-color:#ff3b4a}
+.jnl-fin em{font:800 13px var(--body);font-style:normal;color:#fff;background:#13803e;border-radius:5px;padding:4px 8px}.jnl-fin .f em{background:#c4152a}
+.jnl-fin{grid-template-columns:minmax(0,1fr)}.jnl-fin>div>span{flex:1 1 0;min-width:0;overflow-wrap:anywhere}.jnl-fin em{flex:none}
 </style></head><body>
 <div id="app"><div class="boot"><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="fjc_g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1216"/><stop offset="1" stop-color="#0e0608"/></linearGradient></defs><rect x="4" y="4" width="112" height="112" rx="26" fill="url(#fjc_g4)"/><rect x="4" y="4" width="112" height="112" rx="26" fill="none" stroke="#ff3b4a" stroke-width="5"/><g transform="translate(60 62) scale(0.62)"><g transform="translate(-22 -38) rotate(-14)"><rect x="-26" y="-14" width="52" height="28" rx="3" fill="#1f9d55" stroke="#0b3d20" stroke-width="2.5"/><circle r="8" fill="none" stroke="#0b3d20" stroke-width="2"/><text x="0" y="4" text-anchor="middle" font-size="11" fill="#0b3d20" font-family="Arial" font-weight="bold">$</text></g><g transform="translate(4 -38) rotate(8)"><rect x="-26" y="-14" width="52" height="28" rx="3" fill="#2fd16a" stroke="#0b3d20" stroke-width="2.5"/><circle r="8" fill="none" stroke="#0b3d20" stroke-width="2"/><text x="0" y="4" text-anchor="middle" font-size="11" fill="#0b3d20" font-family="Arial" font-weight="bold">$</text></g><g transform="translate(-8 -38) rotate(-3)"><rect x="-26" y="-14" width="52" height="28" rx="3" fill="#27b860" stroke="#0b3d20" stroke-width="2.5"/><circle r="8" fill="none" stroke="#0b3d20" stroke-width="2"/><text x="0" y="4" text-anchor="middle" font-size="11" fill="#0b3d20" font-family="Arial" font-weight="bold">$</text></g><rect x="-22" y="-44" width="44" height="18" rx="7" fill="none" stroke="#14161c" stroke-width="10"/><rect x="-22" y="-44" width="44" height="18" rx="7" fill="none" stroke="#5b4636" stroke-width="5"/><rect x="-62" y="-30" width="124" height="80" rx="13" fill="#14161c"/><rect x="-58" y="-26" width="116" height="72" rx="10" fill="#6b4a2f"/><rect x="-58" y="-26" width="116" height="34" rx="10" fill="#7d5838"/><rect x="-58" y="2" width="116" height="9" fill="#3b2818"/><rect x="-14" y="-6" width="28" height="22" rx="4" fill="#f7c948" stroke="#14161c" stroke-width="3"/><circle cy="5" r="3.2" fill="#14161c"/><g transform="translate(0 30)"><circle r="13" fill="#fff" stroke="#14161c" stroke-width="3"/><path d="M0 -6l5.7 4.1-2.2 6.7h-7l-2.2-6.7z" fill="#14161c"/></g></g></svg><b>JOGO <i>COMPRADO</i></b><div class="bar"><i></i></div><small>Conferindo quem está na folha de pagamento...</small></div></div></div><div id="toast" class="toast" role="status"></div>
 <script src="config.js"></script>
@@ -1823,16 +1891,9 @@ function heroArt() {
     <div class="v-env"></div><div class="v-stamp">VENDIDO?</div><div class="v-bench"></div><span class="v-prop b1">⚽</span><span class="v-prop b2">👟</span><span class="v-prop b3">🧴</span>
     <div class="v-bug"><span>${esc(CLUBES[2].s)}</span><b>0 × 1</b><i>LANCE SUSPEITO</i></div></div>`;
 }
-function homeView() {
-  if (UI.invite && !NET.code) return inviteView();
-  return `<section class="hero7"><div class="hcol"><div class="hlogo">${MARCA}</div><span class="kick">De 4 a 16 jogadores · online</span>
-    <h1>Tem gente vendida<br><em>no seu time.</em></h1>
-    <p>Todo mundo joga no mesmo time, mas alguns foram comprados pela máfia das apostas. O técnico escala, o vestiário aprova e os titulares decidem em segredo: <b>jogar pra ganhar ou entregar o jogo</b>. Descubra quem está vendido antes de a temporada acabar.</p>
-    <div class="row hcta"><a class="btn gold big" href="#jogar">Jogar agora</a><button class="btn big" data-a="rules">Como funciona</button></div></div>
-    ${heroArt()}</section>
-  <div class="steps4">${[["📋", "O técnico escala", "Cada um tem uma posição num time de 11. O técnico escolhe quem da galera é titular; o resto do time é do clube."], ["🗳️", "O vestiário vota", "Todos aprovam ou vetam a escalação, e o voto de cada um fica à mostra. 5 vetos seguidos e o elenco racha."], ["💼", "Ganhar ou entregar", "Os titulares escolhem em segredo. Uma entrega basta pra perder, e o lance suspeito só diz de que setor veio."], ["🕵️", "Olheiro, delação e CPI", "O olheiro sabe quem foi comprado. Se o time for campeão, os vendidos tentam delatá-lo; se a máfia vencer, o técnico abre a CPI."]].map(([i, t, d], k) => `<div class="st4"><span class="st-n">0${k + 1}</span><span class="st-ic">${i}</span><b>${t}</b><span>${d}</span></div>`).join("")}</div>
-  ${UI.invite ? `<div class="flash invite" style="margin-top:18px">${ico("casa")} Você foi convidado para a sala <b>${codeTxt(UI.invite)}</b>. Coloque seu nome e clique em <b>Entrar</b>.</div>` : ""}
-  <div class="card col play" id="jogar" style="margin-top:22px">
+// cartão de criar/entrar na sala, usado pela página inicial
+function playCard() {
+  return `<div class="card col play" id="jogar">
     <div class="row"><span class="pi">${ico("grupo")}</span><div><h3>Jogar online</h3><span class="muted small">Crie uma sala e mande o link. De 4 a 16 pessoas, cada uma no seu celular.</span></div></div>
     <label class="f" for="nm">Seu nome<input type="text" id="nm" maxlength="16" value="${esc(UI.name)}" placeholder="Ex.: Igão" autocomplete="off"></label>
     <div class="f">Sua camisa${kitPicker(store("jc_av"), UI.name)}</div>
@@ -1840,6 +1901,17 @@ function homeView() {
     ${rooms().length ? `<div class="row"><span class="small muted">Voltar para:</span>${rooms().slice(0, 3).map(r => `<button class="btn sm" data-a="rejoin" data-k="${esc(r.code)}">Sala ${codeTxt(r.code)}</button>`).join("")}</div>` : ""}`
     : `<div class="warn">O servidor das salas ainda não foi configurado nesta versão (arquivo <b>config.js</b>).</div>`}
     <div class="err">${esc(UI.err)}</div></div>`;
+}
+function homeView() {
+  if (UI.invite && !NET.code) return inviteView();
+  const H = [["Ana", 0, 9], ["Beto", 3, 11], ["Caio", 7, 5], ["Duda", 2, 1], ["Edu", 19, 10]];
+  return `<section class="hm hm-jc"><header><span>Dossiê 07/26</span><span>Confidencial</span></header>
+    <div class="rel"><h1>Tem gente vendida no seu time</h1>
+      <p>Todo mundo joga no mesmo time, mas alguns foram comprados pela <mark tabindex="0">máfia das apostas</mark>. O técnico escala, o vestiário aprova e os titulares decidem em segredo: jogar pra ganhar ou <mark tabindex="0">entregar o jogo</mark>.</p>
+      <p>Descubra quem está vendido antes de a temporada acabar.</p></div>
+    <div class="susp" aria-hidden="true">${H.map(([n, k, num], i) => `<figure class="f${i}">${kitSVG(k, String(num), { back: 1, name: n })}<figcaption>${n}</figcaption></figure>`).join("")}<svg class="circ" viewBox="0 0 120 150"><path d="M64 6C22 2 6 40 8 82s26 66 58 62 50-40 46-80S92 8 50 12" pathLength="1"/></svg><b class="stp">Vendido?</b></div>
+    <div class="anexo">${playCard()}<div class="row hbt"><button class="btn" data-a="rules">Como funciona</button></div></div>
+    <div class="autos"><h2>Como acontece</h2><ol>${[["O técnico escala", "Ele escolhe quem da turma é titular. O resto dos 11 é do clube."], ["O vestiário vota", "O voto fica à mostra. Cinco vetos seguidos e o elenco racha."], ["Ganhar ou entregar", "Cada titular decide em segredo. Uma entrega basta para perder, e o lance suspeito só revela o setor."], ["Delação e CPI", "Se o time for campeão, os vendidos tentam adivinhar o olheiro. Se a máfia vencer, o técnico abre a CPI."]].map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join("")}</ol></div></section>`;
 }
 
 /* ---------- sala ---------- */
@@ -1855,6 +1927,7 @@ function lobbyView() {
       <label class="f">Olheiro e delação${seg("olh", st.olh, [[1, "Com olheiro"], [0, "Sem olheiro"]], dis)}<small class="muted">Um jogador honesto é o olheiro e sabe quem são os vendidos. Se o time for campeão, os vendidos ainda podem tentar adivinhar quem é ele e roubar o título.</small></label>
       <label class="f">Funções das posições${seg("fun", st.fun, [[1, "Com funções"], [0, "Sem funções"]], dis)}<small class="muted">Cada setor tem um poder pra usar uma vez: 🧤 Paredão, 🛡️ Marcação, 🔎 Leitura de jogo e ⚡ Pênalti decisivo.</small></label>
       <label class="f">CPI das apostas${seg("cpi", st.cpi, [[1, "Com CPI"], [0, "Sem CPI"]], dis)}<small class="muted">Se a máfia vencer, o técnico tem uma última chance: apontar todos os vendidos. Se acertar, o time vira o placar.</small></label>
+      <label class="f">Manchete do jornal${seg("man", st.man, [[1, "Com manchete"], [0, "Sem manchete"]], dis)}<small class="muted">Depois de cada jogo sai uma notícia dizendo se tem vendido entre duas pessoas. Mas os vendidos podem plantar até 2 mentiras na temporada.</small></label>
       <div class="grid2"><label class="f">Tempo para escalar${seg("tPick", st.tPick, [[60, "60 s"], [90, "90 s"], [120, "2 min"]], dis)}</label><label class="f">Reunião no vestiário${seg("meet", st.meet, [[45, "45 s"], [60, "60 s"], [90, "90 s"]], dis)}</label></div>
       <div class="lineups">${[4, 5, 6, 7, 8, 9, 10].map(k => `<span class="${Math.min(10, Math.max(4, n)) === k ? "on" : ""}"><b>${k}</b> jogadores · técnico + ${k - 1} em campo · ${NB[k - 1]} ${NB[k - 1] === 1 ? "vendido" : "vendidos"}</span>`).join("")}</div>
     </div>
@@ -1940,6 +2013,24 @@ function intelBox() {
   const m = me(); if (!m || !m.intel || !m.intel.length) return "";
   return `<div class="intel"><b>🔒 Só você sabe</b>${m.intel.map(x => x.k === "mar" ? `<div>🛡️ Marcação: <b>${esc(pl(x.pid).name)}</b> ${x.v === "entregar" ? `<span class="bad">ENTREGOU</span>` : `<span class="good">jogou pra ganhar</span>`} no jogo ${x.m + 1}.</div>` : `<div>🔎 Leitura de jogo: entre <b>${esc(pl(x.ids[0]).name)}</b> e <b>${esc(pl(x.ids[1]).name)}</b> ${x.v ? `<span class="bad">tem pelo menos um vendido</span>` : `<span class="good">ninguém está vendido</span>`}.</div>`).join("")}<small class="muted">Você pode contar no chat, ou mentir.</small></div>`;
 }
+/* manchete do jornal: a última em destaque e as anteriores em lista; os vendidos veem quais são falsas */
+function headSay(h) { const [a, b] = h.ids.map(id => `<b>${esc(pl(id).name)}</b>`); return h.say ? `Tem vendido entre ${a} e ${b}` : `${a} e ${b} estão limpos`; }
+function newsBox(small) {
+  const H = (S.g && S.g.heads) || []; if (!H.length) return "";
+  const L = H[H.length - 1], lie = h => h.lie ? ` <em class="jnl-f">falsa</em>` : "", old = H.slice(0, -1).reverse();
+  if (small) return `<details class="jnl-mini"><summary>📰 Manchetes até agora (${H.length})</summary>${H.map(h => `<div>Jogo ${h.m + 1}: ${headSay(h)}${lie(h)}</div>`).join("")}</details>`;
+  return `<div class="jnl"><div class="jnl-top"><span>Diário do Vestiário</span><span>Edição do jogo ${L.m + 1}</span></div><h3>${headSay(L)}${lie(L)}</h3><small>Pode ser verdade. Ou pode ter sido plantada pelos vendidos.</small>${old.length ? `<div class="jnl-old">${old.map(h => `<div>Jogo ${h.m + 1}: ${headSay(h)}${lie(h)}</div>`).join("")}</div>` : ""}</div>`;
+}
+function newsPanel(head) {
+  const G = S.g, W = G.nw || { sug: {} }, m = me(), sent = W.sug[MYPID], bad = myRole() === "vendido", left = 2 - (G.heads || []).filter(h => h.lie).length;
+  const c = fieldP().filter(p => p.pid !== MYPID); UI.news = (UI.news || []).filter(id => c.some(p => p.pid === id)); const ok = UI.news.length === 2;
+  const why = !bad ? "Só quem está vendido pode" : W.lie ? "Um comparsa já plantou nesta edição" : left <= 0 ? "Vocês já usaram as 2 mentiras" : `A notícia sai ao contrário. Restam ${left}`;
+  return `<div class="card col apanel">${head("Fechamento do jornal", "Quem o jornal deve investigar?", G.dl)}
+    <p class="small">Escolha <b>duas pessoas</b>. O jornal sorteia a sugestão de alguém e publica se tem vendido entre elas. Ninguém vê o que você enviou.</p>
+    ${!m ? "" : sent ? `<div class="flash">Enviado. Esperando o resto do elenco.</div>` : `<div class="plgrid">${c.map(p => plCard(p.pid, { a: "npick", sel: UI.news.includes(p.pid) })).join("")}</div>
+    <div class="jnl-send"><button class="btn gold big" data-a="nsend" data-k="0" ${ok ? "" : "disabled"}>Enviar sugestão (${UI.news.length}/2)</button><button class="btn jnl-lie" data-a="nsend" data-k="1" ${ok && bad && !W.lie && left > 0 ? "" : "disabled"}><b>Enviar e plantar mentira</b><small>${why}</small></button></div>`}
+    <span class="small muted">${Object.keys(W.sug).length} de ${S.players.length} enviaram</span></div>`;
+}
 function mainPanel() {
   const G = S.g, m = me(), T = tecP(), N = sizes()[G.m], O = oppC(G.opps[G.m % G.opps.length]);
   const head = (k, h, dl) => `<div class="ahead"><span class="kick">${k}</span><span class="spacer"></span>${dlEl(dl)}</div><h2 class="aph">${h}</h2>`;
@@ -1948,7 +2039,7 @@ function mainPanel() {
   if (G.step === "pick") {
     const mine = amTec(); UI.pick = (UI.pick || []).filter(id => fieldP().some(p => p.pid === id)).slice(0, N);
     return `<div class="card col apanel">${head(`Jogo ${G.m + 1} · contra o ${esc(O.n)}`, mine ? `Escale ${N} titulares da galera` : `${esc(T ? T.name : "O técnico")} está escalando ${N} titulares`, G.dl)}
-      <div class="vs">${crest(clubC(), "md")}<span>×</span>${crest(O, "md")}</div>
+      ${newsBox(1)}<div class="vs">${crest(clubC(), "md")}<span>×</span>${crest(O, "md")}</div>
       ${pitchHTML(mine ? UI.pick : [], "pick", mine ? UI.pick : [])}
       ${mine ? `<div class="row"><button class="btn gold big" data-a="tconfirm" ${UI.pick.length === N ? "" : "disabled"}>Confirmar escalação (${UI.pick.length}/${N})</button><span class="small muted">Toque nos jogadores da galera. As outras vagas ficam com os jogadores do clube.</span></div>` : `<p class="small muted">Cada um joga na sua posição. Falem no chat: quem vocês querem em campo?</p>`}</div>`;
   }
@@ -1956,7 +2047,7 @@ function mainPanel() {
     const my = G.votes[MYPID], voters = fieldP();
     return `<div class="card col apanel">${head(`Jogo ${G.m + 1} · votação no vestiário`, "Vocês aprovam essa escalação?", G.dl)}
       <p class="small muted">${esc(T ? T.name : "O técnico")} escalou ${G.team.length} titulares da galera. A maioria do elenco precisa aprovar. ${G.rejects ? `Já foram <b>${G.rejects}</b> veto${G.rejects > 1 ? "s" : ""} seguido${G.rejects > 1 ? "s" : ""}: no 5º, os vendidos ganham.` : ""}</p>
-      ${pitchHTML(G.team, "show")}${benchHTML(G.team)}
+      ${newsBox(1)}${pitchHTML(G.team, "show")}${benchHTML(G.team)}
       ${m && m.role !== "tecnico" ? `<div class="vbtn2"><button class="vy ${my === 1 ? "on" : ""}" data-a="vote" data-k="1">👍 Aprovar</button><button class="vn ${my === 0 ? "on" : ""}" data-a="vote" data-k="0">✋ Vetar</button></div>` : `<div class="flash small">O vestiário está votando a sua escalação.</div>`}
       <div class="voted">${voters.map(p => `<span class="${G.votes[p.pid] != null ? "ok" : ""}" style="--c:${p.color}"><i class="av">${AV(p)}</i>${esc(p.name)}</span>`).join("")}</div></div>`;
   }
@@ -1970,9 +2061,11 @@ function mainPanel() {
       ${nField() >= 7 && G.m === 3 ? `<p class="small">Neste jogo o time só perde com <b>2 entregas</b>.</p>` : ""}</div>`;
   }
   if (G.step === "match") return `<div class="card col apanel matchp" id="matchbox">${matchHTML()}</div>`;
+  if (G.step === "news") return newsPanel(head);
   if (G.step === "meeting") {
     const R = G.res[G.res.length - 1], L = G.last;
     return `<div class="card col apanel">${head("Reunião no vestiário", R && R.lost ? "Perdemos. Quem entregou?" : "Vencemos. Mas dá pra confiar em todo mundo?", G.dl)}
+      ${newsBox()}
       ${R ? `<div class="sumula"><div class="tvres ${R.lost ? "l" : "w"}"><span>${esc(clubC().s)}</span><b class="num">${R.gf} × ${R.ga}</b><span class="o">${esc(oppC(R.opp).s)}</span><i>${R.lost ? "DERROTA" : "VITÓRIA"}</i></div>
         <div class="su-sus">${R.ent ? `🚨 <b>${R.ent}</b> ${R.ent === 1 ? "lance suspeito" : "lances suspeitos"}: <b>${[...new Set(R.sets)].map(s => SETORV[s]).join(", ")}</b>` : "Nenhum lance suspeito: todo mundo jogou pra ganhar"}${R.saved ? " · 🧤 o paredão salvou uma entrega" : ""}${R.pen != null ? ` · ⚡ pênalti decisivo ${R.pen ? "convertido" : "perdido"}` : ""}</div>
         <div class="su-team"><span class="small muted">Titulares:</span>${R.team.map(id => tag(id, `<em class="bpos">${posOf(pl(id)) ? posOf(pl(id)).k : ""}</em>`)).join("")}</div></div>` : ""}
@@ -2023,7 +2116,7 @@ function sidePanel() {
   const T = tecP();
   return `<div class="card col"><h3>O elenco</h3><div class="plist2">${T ? `<div class="pl2 rk-tecnico" style="--c:${T.color}"><i class="av">${AV(T)}</i><b>${esc(T.name)}</b><span class="pill tec">técnico</span>${T.pid === MYPID ? `<span class="pill you">você</span>` : ""}</div>` : ""}
     ${fieldP().slice().sort((a, b) => (a.pos == null ? 99 : a.pos) - (b.pos == null ? 99 : b.pos)).map(p => { const q = posOf(p); return `<div class="pl2 ${p.role ? "rk-" + p.role : ""}" style="--c:${p.color}"><i class="av">${AV(p)}</i><b>${esc(p.name)}</b>${p.pid === MYPID ? `<span class="pill you">você</span>` : ""}${p.role === "vendido" && p.pid !== MYPID ? `<span class="pill bad">vendido</span>` : ""}${q ? `<span class="ppos">${q.k}</span>` : ""}</div>`; }).join("")}</div>
-    <span class="small muted">${nBad()} ${nBad() === 1 ? "vendido" : "vendidos"} no elenco${S.settings.olh ? " · 1 olheiro" : ""}${S.settings.fun ? " · funções ligadas" : ""}</span></div>`;
+    <span class="small muted">${nBad()} ${nBad() === 1 ? "vendido" : "vendidos"} no elenco${S.settings.olh ? " · 1 olheiro" : ""}${S.settings.fun ? " · funções ligadas" : ""}${S.settings.man ? " · até 2 manchetes falsas" : ""}</span></div>`;
 }
 function logBox() { return `<div class="card col"><h3>Súmula</h3><div class="log">${S.log.slice(-12).reverse().map(l => `<div>${esc(l.txt)}</div>`).join("")}</div></div>`; }
 function gameView() {
@@ -2041,10 +2134,11 @@ function finalView() {
   const w = S.win, C = clubC(), bad = w.side === "vendidos", none = w.side === "ninguem";
   const head = bad ? `<div class="champtf">${trofeu3d({ html: maleta(), c: "#ff3b4a" })}</div><span class="kick">A máfia venceu</span><h1>Jogo comprado</h1>` : none ? `<span class="kick">Temporada encerrada</span><h1>Sem campeão</h1>` : `<div class="champtf">${trofeu3d({ img: crestImg(C), c: C.a })}</div><span class="kick">Campeão da temporada</span><h1>${esc(C.n)}</h1>`;
   const G = S.g;
-  return `<section class="champ2 ${bad ? "mafia" : ""}" style="--c:${bad ? "#ff3b4a" : C.a}">${head}<p>${esc(w.reason)}</p></section>
+  return `<section class="champ2 ${bad ? "mafia" : ""}" style="--c:${bad ? "#ff3b4a" : C.a}">${head}<p>${esc(w.reason)}</p></section>${shareTop()}
   <div class="card col"><h3>Quem era quem</h3><div class="reveal">${w.rank.map(r => { const p = pl(r.pid), q = r.pos != null ? POSV[r.pos] : null; return `<div class="rv r-${r.role} ${r.won ? "won" : ""}" style="--c:${p.color}"><span class="plk">${AV(p)}</span><b>${esc(p.name)}</b><em>${ROLE[r.role] ? ROLE[r.role].n : ""}${q ? " · " + q.k : ""}</em>${r.won ? `<small>venceu</small>` : ""}</div>`; }).join("")}</div>
     ${G && G.cpi ? `<p class="small">CPI: o técnico apontou ${G.cpi.ids.map(id => esc(pl(id).name)).join(", ")} e acertou ${G.cpi.hit}.</p>` : ""}</div>
   ${G ? `<div class="card col"><h3>A temporada</h3><div class="seasonres">${G.res.map(R => `<div class="sr ${R.lost ? "l" : "w"}"><span>Jogo ${R.m + 1}</span>${crest(oppC(R.opp), "sm")}<b class="num">${R.gf} × ${R.ga}</b><small>${R.ent ? R.ent + " entrega" + (R.ent > 1 ? "s" : "") : "limpo"}</small><div class="sr-t">${R.team.map(id => `<i class="av" title="${esc(pl(id).name)}">${AV(pl(id))}</i>`).join("")}</div></div>`).join("")}</div></div>` : ""}
+  ${G && G.heads && G.heads.length ? `<div class="card col"><h3>As manchetes</h3><div class="jnl-fin">${G.heads.map(h => `<div class="${h.lie ? "f" : "v"}"><span>Jogo ${h.m + 1}: ${headSay(h)}</span><em>${h.lie ? "MENTIRA" : "VERDADE"}</em></div>`).join("")}</div></div>` : ""}
   ${endBar()}`;
 }
 
@@ -2057,6 +2151,7 @@ function rulesModal() {
     <h4>Funções das posições</h4><p>Com a opção ligada, cada setor tem um poder para usar uma vez na temporada. 🧤 <b>Paredão</b> (goleiro titular): anula a primeira entrega do jogo. 🛡️ <b>Marcação</b> (defesa): na reunião, vê em segredo se alguém do último jogo entregou. 🔎 <b>Leitura de jogo</b> (meio): descobre em segredo se tem vendido entre duas pessoas. ⚡ <b>Pênalti decisivo</b> (ataque titular): se o time perder por uma entrega só, cobra um pênalti com 50% de chance de virar. Os vendidos também têm funções, e podem mentir sobre o que viram.</p>
     <h4>Como vencer</h4><p>O time é campeão com <b>3 vitórias</b>. Os vendidos vencem com <b>3 derrotas</b> ou com 5 vetos seguidos.</p>
     <h4>Olheiro e delação</h4><p>Com a opção ligada, um jogador de ficha limpa é o <b>olheiro</b> e sabe quem são os vendidos. Se o time for campeão, os vendidos têm uma última chance: apontar quem é o olheiro. Se acertarem, o título é anulado.</p>
+    <h4>Manchete do jornal</h4><p>Com a opção ligada, depois de cada jogo todo mundo sugere em segredo <b>duas pessoas</b>. O jornal sorteia uma das sugestões e publica se tem vendido entre elas. Só que os vendidos podem <b>plantar uma mentira</b>, e aí a notícia sai ao contrário. Eles têm 2 mentiras por temporada, e o jogo só mostra quais eram falsas no fim. Vendido que nunca mente facilita a vida do time.</p>
     <h4>CPI das apostas</h4><p>Com a opção ligada, se a máfia vencer, o técnico abre a CPI e aponta quem ele acha que está vendido. Se acertar <b>todos</b>, o time vira o placar.</p></div></div>`;
 }
 
@@ -2455,7 +2550,7 @@ function render() {
   const ae = document.activeElement, keep = ae && ae.id ? { id: ae.id, s: ae.selectionStart } : null;
   const key = S ? S.phase : "home"; const changed = key !== render.key, sy = changed ? 0 : window.scrollY; render.key = key;
   const ch = document.querySelector(".chat .msgs"), atBottom = !ch || ch.scrollHeight - ch.scrollTop - ch.clientHeight < 40;
-  setApp(topBar() + `<main class="wrap ${changed ? "enter" : ""}">${S ? room() : homeView()}</main>` + (UI.rules ? rulesModal() : "") + (UI.qr ? qrModal() : "") + "");
+  setApp(topBar() + `<main class="wrap ${changed ? "enter" : ""}">${window.tipBar ? tipBar() : ""}${S ? room() : homeView()}</main>` + (UI.rules ? rulesModal() : "") + (UI.qr ? qrModal() : "") + "");
   if (UI.qr) drawQR();
   if (keep) { const el = document.getElementById(keep.id); if (el) { el.focus(); if (keep.s != null && el.setSelectionRange) try { el.setSelectionRange(keep.s, keep.s); } catch (e) { } } }
   window.scrollTo(0, sy);
@@ -2503,6 +2598,7 @@ function effects(prev) {
   if (G.step === "cpi" && PG.step !== "cpi") { SFX.bad(); banner("🏛️ O técnico abriu a CPI das apostas!", "bad"); }
   if (G.step === "play" && PG.step !== "play" && G.team.includes(MYPID)) { SFX.turn(); if (isMobile()) { UI.tab = "jogo"; render(); } }
   if (G.step === "vote" && PG.step !== "vote") SFX.tick();
+  if (G.step === "news" && PG.step !== "news") { SFX.turn(); UI.news = []; if (isMobile()) { UI.tab = "jogo"; render(); } }
   (S.fxl || []).filter(f => f.id > UI.fxSeen).forEach(f => {
     UI.fxSeen = Math.max(UI.fxSeen, f.id);
     if (f.k === "vote") banner(f.ok ? `✅ Escalação aprovada (${f.yes} a ${f.no})` : `❌ Escalação vetada (${f.yes} a ${f.no})`, f.ok ? "gold" : "bad");
@@ -2554,6 +2650,8 @@ document.addEventListener("click", e => {
     case "pmar": if (UI.marAsk !== k) { UI.marAsk = k; toast("Toque de novo em " + pl(k).name + " para marcar"); return; } UI.marAsk = null; return act({ t: "power", k: "mar", pid: k });
     case "plei": { UI.lei = UI.lei || []; const i = UI.lei.indexOf(k); if (i >= 0) UI.lei.splice(i, 1); else { UI.lei.push(k); if (UI.lei.length > 2) UI.lei.shift(); } SFX.tick(); return r(); }
     case "pleigo": { const ids = (UI.lei || []).slice(); UI.lei = []; return act({ t: "power", k: "lei", ids }); }
+    case "npick": { UI.news = UI.news || []; const i = UI.news.indexOf(k); if (i >= 0) UI.news.splice(i, 1); else { UI.news.push(k); if (UI.news.length > 2) UI.news.shift(); } SFX.tick(); return r(); }
+    case "nsend": { const ids = (UI.news || []).slice(); UI.news = []; SFX.tick(); return act({ t: "news", ids, lie: k === "1" ? 1 : 0 }); }
     case "cpipick": { const nb = nBad(); UI.cpi = UI.cpi || []; const i = UI.cpi.indexOf(k); if (i >= 0) UI.cpi.splice(i, 1); else { UI.cpi.push(k); if (UI.cpi.length > nb) UI.cpi.shift(); } SFX.tick(); return r(); }
     case "cpigo": { const ids = (UI.cpi || []).slice(); UI.cpi = []; return act({ t: "cpi", ids }); }
     case "delata": if (UI.delAsk !== k) { UI.delAsk = k; toast("Toque de novo em " + pl(k).name + " para delatar"); return; } UI.delAsk = null; return act({ t: "delata", pid: k });
@@ -2685,8 +2783,18 @@ function vezTxt() {
 function trofeuDe() { const w = S.win; if (!w) return {}; return w.side === "vendidos" ? { html: maleta(), c: "#ff3b4a" } : { img: crestImg(clubC()), c: clubC().a }; }
 function shareData() {
   const w = S.win; if (!w) return null; const bad = w.side === "vendidos";
-  return { logo: MARCA, title: "Jogo Comprado", file: "jogo-comprado-resultado", winner: { name: bad ? "A máfia venceu" : w.side === "ninguem" ? "Sem campeão" : clubC().n + " campeão", av: bad ? maleta() : AV(pl(w.rank[0].pid)) }, reason: w.reason, unit: "quem era quem",
+  return { logo: MARCA, title: "Jogo Comprado", file: "jogo-comprado-resultado", winner: { name: bad ? "A máfia venceu" : w.side === "ninguem" ? "Sem campeão" : clubC().n, av: bad ? maleta() : AV(pl(w.rank[0].pid)) }, reason: w.reason, unit: "quem era quem", head: "Quem era quem", nopos: true, two: w.rank.length > 5, kick: bad ? "Escândalo" : w.side === "ninguem" ? "Fim da temporada" : "Campeão", acc: bad ? "#e02638" : null, trophy: bad ? 0 : 1, line: bad ? "a máfia venceu!" : w.side === "ninguem" ? "temporada sem campeão." : clubC().n + " campeão!", awards: shAwards(), art: shArt(),
     rows: w.rank.map(r => { const p = pl(r.pid); return { name: p.name, v: r.won ? 1 : 0.15, label: ROLE[r.role] ? ROLE[r.role].n : "", color: r.role === "vendido" ? "#ff3b4a" : r.role === "olheiro" ? "#3fa9f5" : r.role === "tecnico" ? "#f7c948" : "#2fd16a", av: AV(p) }; }) };
+}
+// a temporada jogo a jogo: placar e quantas entregas
+function shArt() {
+  const R = S.g && S.g.res; if (!R || !R.length) return null;
+  return { t: "A temporada", draw(c, b, T) {
+    const rh = Math.min(74, b.h / R.length);
+    R.forEach((r, i) => { const y = b.y + i * rh, h2 = rh - 8, m = y + h2 / 2, col = r.lost ? "#ff3b4a" : "#1fb95c"; c.fillStyle = T.soft; shRR(c, b.x, y, b.w, h2, 12); c.fill(); c.fillStyle = col; shRR(c, b.x, y, 12, h2, 6); c.fill();
+      c.textAlign = "left"; c.fillStyle = T.ink; c.font = `400 ${Math.min(32, h2 * .62)}px ${T.disp}`; c.fillText(`${r.gf} × ${r.ga}`, b.x + 30, m + 11); c.font = `700 ${Math.min(22, h2 * .5)}px ${T.body}`; c.fillText(shClip(c, oppC(r.opp).n, b.w - 330), b.x + 132, m + 8);
+      c.textAlign = "right"; c.fillText(r.ent ? `${r.ent} entrega${r.ent > 1 ? "s" : ""}` : "limpo", b.x + b.w - 18, m + 8); });
+  } };
 }
 // prêmios do Jogo Comprado: no fim todo mundo vê as cartas de cada jogo e o histórico de votos
 function awardsData() {
@@ -2695,8 +2803,10 @@ function awardsData() {
   G.res.forEach(R => { R.team.forEach(id => { add(R.lost ? "lost" : "won", id); if (R.cards && R.cards[id] === "entregar") add("ent", id); }); });
   (G.vh || []).forEach(V => { const bad = V.team.some(id => role(id) === "vendido"); Object.entries(V.votes).forEach(([id, v]) => { if (v === 0) { add("veto", id); if (bad && role(id) !== "vendido") add("eagle", id); } }); });
   const top = (k, f) => Object.entries(cnt[k] || {}).filter(([id]) => !f || f(id)).sort((a, b) => b[1] - a[1])[0];
-  let x = top("ent"); if (x) out.push({ ic: "🎭", t: "Ator do ano", pid: x[0], why: `entregou ${x[1]} ${x[1] === 1 ? "jogo" : "jogos"} na cara de todo mundo` });
-  x = top("eagle"); if (x) out.push({ ic: "🦅", t: "Olho de águia", pid: x[0], why: `vetou ${x[1]} ${x[1] === 1 ? "escalação" : "escalações"} que tinha vendido` });
+  (G.heads || []).forEach(h => { if (h.lie && pl(h.lie)) add("fake", h.lie); });
+  let x = top("fake"); if (x) out.push({ ic: "📰", t: "Fonte anônima", pid: x[0], why: `plantou ${x[1]} ${x[1] === 1 ? "manchete falsa" : "manchetes falsas"}` });
+  x = top("ent"); if (x) out.push({ ic: "🎭", t: "Ator do ano", pid: x[0], why: `entregou ${x[1]} ${x[1] === 1 ? "jogo" : "jogos"} na cara dura` });
+  x = top("eagle"); if (x) out.push({ ic: "🦅", t: "Olho de águia", pid: x[0], why: `vetou ${x[1]} ${x[1] === 1 ? "escalação" : "escalações"} com vendido` });
   x = top("veto"); if (x && x[1] >= 2) out.push({ ic: "🕵️", t: "Mais desconfiado", pid: x[0], why: `vetou ${x[1]} escalações` });
   x = top("won", id => role(id) !== "vendido"); if (x) out.push({ ic: "🍀", t: "Pé-quente", pid: x[0], why: `titular em ${x[1]} ${x[1] === 1 ? "vitória" : "vitórias"}` });
   x = top("lost", id => role(id) !== "vendido"); if (x && x[1] >= 2) out.push({ ic: "🧊", t: "Pé-frio", pid: x[0], why: `honesto, mas titular em ${x[1]} derrotas` });
@@ -2884,17 +2994,18 @@ function awBox(list) {
 function endBar(o) {
   o = o || {}; const h = typeof isHost === "function" && isHost();
   let aw = ""; try { aw = typeof awardsData === "function" ? awBox(awardsData()) : ""; } catch (e) { }
-  return aw + `<div class="endbar2">${h ? `<button class="btn gold big" data-a="rematch">${typeof ico === "function" ? ico("setas") : ""} Revanche</button><button class="btn" data-a="again">${esc(o.again || "Mudar as configurações")}</button>` : `<button class="btn gold big" data-a="askrematch">Pedir revanche</button><span class="small muted">o anfitrião começa com um toque</span>`}<button class="btn" data-a="sharecard">${typeof ico === "function" ? ico("balao") : ""} Compartilhar o resultado</button></div>`;
+  return aw + `<div class="endbar2">${h ? `<button class="btn gold big" data-a="rematch">${typeof ico === "function" ? ico("setas") : ""} Revanche</button><button class="btn" data-a="again">${esc(o.again || "Mudar as configurações")}</button>` : `<button class="btn gold big" data-a="askrematch">Pedir revanche</button><span class="small muted">o anfitrião começa com um toque</span>`}</div>`;
 }
 document.addEventListener("click", e => {
-  const b = e.target.closest && e.target.closest('[data-a="rematch"],[data-a="askrematch"],[data-a="sharecard"],[data-a="sharedl"],[data-a="sharego"],[data-a="shareclose"]'); if (!b) return;
+  const b = e.target.closest && e.target.closest('[data-a="rematch"],[data-a="askrematch"],[data-a="sharecard"],[data-a="sharedl"],[data-a="sharego"],[data-a="shareclose"],[data-a="sharecopy"]'); if (!b) return;
   const a = b.dataset.a; e.stopPropagation(); e.preventDefault();
   if (a === "rematch" && typeof act === "function") act({ t: "rematch" });
   if (a === "askrematch" && typeof act === "function") { act({ t: "chat", txt: "🔁 Bora revanche!" }); b.disabled = true; b.textContent = "Pedido enviado"; }
   if (a === "sharecard") shareCard();
+  if (a === "sharecopy" && SHOW.card) shCopy(b);
   if (a === "shareclose") { const m = document.querySelector(".sharem"); if (m) m.remove(); }
   if (a === "sharedl" && SHOW.card) { const l = document.createElement("a"); l.href = URL.createObjectURL(SHOW.card.blob); l.download = SHOW.card.name; document.body.appendChild(l); l.click(); l.remove(); }
-  if (a === "sharego" && SHOW.card) { const f = new File([SHOW.card.blob], SHOW.card.name, { type: "image/png" }); navigator.share({ files: [f], title: SHOW.card.title, text: SHOW.card.text }).catch(() => { }); }
+  if (a === "sharego" && SHOW.card) { const f = new File([SHOW.card.blob], SHOW.card.name, { type: "image/png" }); navigator.share({ files: [f], title: SHOW.card.title, text: SHOW.card.text }).then(() => { const m = document.querySelector(".sharem"); if (m) m.remove(); }).catch(() => { }); }
 }, true);
 function shSvgImg(svg) {
   return new Promise(res => {
@@ -2903,65 +3014,91 @@ function shSvgImg(svg) {
   });
 }
 function shCssv(n, d) { const v = getComputedStyle(document.documentElement).getPropertyValue(n).trim(); return v || d; }
+/* botão de destaque logo abaixo do campeão, em toda tela final */
+function shareTop() { return `<div class="shtop"><button class="btn big shwa" data-a="sharecard">${typeof ico === "function" ? ico("balao") : ""} Mandar o resultado no WhatsApp</button></div>`; }
+// imagem do resultado (1080 × 1350): campeão, classificação, um painel próprio de cada jogo (D.art), prêmios e o endereço para jogar
 async function shareCard() {
   let D; try { D = typeof shareData === "function" ? shareData() : null; } catch (e) { D = null; }
   if (!D) return;
-  const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d");
-  const paper = shCssv("--paper", "#0c0d10"), panel = shCssv("--panel", "#14161c"), ink = shCssv("--ink", "#f4f1ea"), acc = shCssv("--acc", "#f7c948"), acc2 = shCssv("--acc2", "#3fa9f5");
-  const disp = shCssv("--display", "Anton, sans-serif"), body = shCssv("--body", "Archivo, sans-serif");
+  const W = 1080, H = 1350, X = 70, IW = W - X * 2, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d");
+  const paper = shCssv("--paper", "#0c0d10"), ink = shCssv("--ink", "#f4f1ea"), acc = D.acc || shCssv("--acc", "#f7c948"), acc2 = shCssv("--acc2", "#3fa9f5"), onAcc = D.acc ? "#fff" : shCssv("--on-acc", "#111");
+  const disp = shCssv("--display", "Anton, sans-serif"), body = shCssv("--body", "Archivo, sans-serif"), light = document.documentElement.classList.contains("light");
   try { await Promise.all([document.fonts.load(`90px ${disp}`), document.fonts.load(`700 30px ${body}`)]); } catch (e) { }
-  const light = document.documentElement.classList.contains("light");
+  const T = { ink, acc, acc2, disp, body, light, onAcc, soft: light ? "rgba(0,0,0,.09)" : "rgba(255,255,255,.1)", box: light ? "rgba(255,255,255,.78)" : "rgba(0,0,0,.38)" };
+  const tx = (t, x, y, font, col, al, a) => { c.font = font; c.fillStyle = col || ink; c.textAlign = al || "left"; c.globalAlpha = a == null ? 1 : a; c.fillText(t, x, y); c.globalAlpha = 1; };
+  const panel = (x, y, w, h, t) => { c.fillStyle = T.box; shRR(c, x, y, w, h, 24); c.fill(); if (t) { c.font = `800 21px ${body}`; tx(shClip(c, t.toUpperCase(), w - 56), x + 28, y + 40, `800 21px ${body}`, light ? ink : acc); } };
   // fundo: cor do tema, dois focos de luz, listras e granulado
   c.fillStyle = paper; c.fillRect(0, 0, W, H);
-  const g1 = c.createRadialGradient(140, 120, 0, 140, 120, 760); g1.addColorStop(0, shAl(c, acc, .33)); g1.addColorStop(1, "transparent"); c.fillStyle = g1; c.fillRect(0, 0, W, H);
-  const g2 = c.createRadialGradient(W - 80, H - 200, 0, W - 80, H - 200, 700); g2.addColorStop(0, shAl(c, acc2, .27)); g2.addColorStop(1, "transparent"); c.fillStyle = g2; c.fillRect(0, 0, W, H);
-  c.save(); c.globalAlpha = light ? .05 : .04; c.fillStyle = ink; for (let x = -H; x < W; x += 46) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x + 22, 0); c.lineTo(x + 22 + H, H); c.lineTo(x + H, H); c.fill(); } c.restore();
-  c.save(); for (let i = 0; i < 9000; i++) { c.globalAlpha = Math.random() * .06; c.fillStyle = Math.random() < .5 ? "#000" : "#fff"; c.fillRect(Math.random() * W, Math.random() * H, 2, 2); } c.restore();
-  // moldura
-  c.strokeStyle = acc; c.lineWidth = 6; c.globalAlpha = .9; shRR(c, 30, 30, W - 60, H - 60, 34); c.stroke(); c.globalAlpha = 1;
-  // logo
-  const logo = await shSvgImg(D.logo); if (logo) { const lw = 430, lh = lw * (logo.height / logo.width || .48); c.drawImage(logo, (W - lw) / 2, 58, lw, lh); }
-  // faixa
-  let y = 300; c.font = `800 24px ${body}`; c.textAlign = "center"; const band = `RESULTADO FINAL  ·  ${new Date().toLocaleDateString("pt-BR")}${D.mode ? "  ·  " + D.mode.toUpperCase() : ""}`; const bw = c.measureText(band).width + 60;
-  c.fillStyle = acc; shRR(c, (W - bw) / 2, y - 34, bw, 50, 25); c.fill(); c.fillStyle = shCssv("--on-acc", "#111"); c.fillText(band, W / 2, y);
-  // troféu com a camisa do campeão
-  y = 360; shTrophy(c, W / 2, y, 1.65); const av = await shSvgImg(D.winner && D.winner.av);
-  c.save(); c.beginPath(); c.arc(W / 2, y + 92, 58, 0, Math.PI * 2); c.fillStyle = "#fffbea"; c.fill(); c.lineWidth = 6; c.strokeStyle = "#c8901a"; c.stroke(); c.clip(); if (av) c.drawImage(av, W / 2 - 50, y + 42, 100, 100); c.restore();
-  // nome do campeão
-  y = 700; c.fillStyle = ink; c.font = `400 ${shFit(c, D.winner.name.toUpperCase(), disp, 120, W - 160)}px ${disp}`; c.fillText(D.winner.name.toUpperCase(), W / 2, y);
-  c.font = `600 30px ${body}`; c.globalAlpha = .85; shWrap(c, D.reason || "", W / 2, y + 56, W - 200, 38, 2); c.globalAlpha = 1;
-  // classificação
-  y = 820; const rows = (D.rows || []).slice(0, 6), mx = Math.max(1, ...rows.map(r => +r.v || 0));
-  c.fillStyle = light ? "rgba(255,255,255,.75)" : "rgba(0,0,0,.35)"; shRR(c, 80, y, W - 160, 70 + rows.length * 66, 26); c.fill();
-  c.textAlign = "left"; c.font = `800 22px ${body}`; c.fillStyle = acc; c.fillText((D.unit ? "CLASSIFICAÇÃO · " + D.unit : "CLASSIFICAÇÃO").toUpperCase(), 116, y + 46);
-  for (let i = 0; i < rows.length; i++) {
-    const r = rows[i], ry = y + 74 + i * 66;
-    c.font = `400 40px ${disp}`; c.fillStyle = i === 0 ? acc : ink; c.textAlign = "center"; c.fillText(String(i + 1), 132, ry + 38); c.textAlign = "left";
-    const im = await shSvgImg(r.av); if (im) c.drawImage(im, 166, ry, 50, 50);
-    c.font = `700 30px ${body}`; c.fillStyle = ink; c.fillText(shClip(c, r.name, 330), 232, ry + 36);
-    const bx = 580, bw2 = 250, frac = Math.max(.04, (+r.v || 0) / mx); c.fillStyle = light ? "rgba(0,0,0,.08)" : "rgba(255,255,255,.08)"; shRR(c, bx, ry + 14, bw2, 22, 11); c.fill(); c.fillStyle = r.color || acc; shRR(c, bx, ry + 14, bw2 * frac, 22, 11); c.fill();
-    c.font = `400 34px ${disp}`; c.fillStyle = ink; c.textAlign = "right"; c.fillText(r.label != null ? String(r.label) : String(r.v), W - 116, ry + 38); c.textAlign = "left";
+  const g1 = c.createRadialGradient(140, 120, 0, 140, 120, 820); g1.addColorStop(0, shAl(c, acc, .36)); g1.addColorStop(1, shAl(c, acc, 0)); c.fillStyle = g1; c.fillRect(0, 0, W, H);
+  const g2 = c.createRadialGradient(W - 80, H - 200, 0, W - 80, H - 200, 760); g2.addColorStop(0, shAl(c, acc2, .28)); g2.addColorStop(1, shAl(c, acc2, 0)); c.fillStyle = g2; c.fillRect(0, 0, W, H);
+  c.save(); c.globalAlpha = .045; c.fillStyle = ink; for (let x = -H; x < W; x += 46) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x + 22, 0); c.lineTo(x + 22 + H, H); c.lineTo(x + H, H); c.fill(); } c.restore();
+  c.save(); for (let i = 0; i < 6000; i++) { c.globalAlpha = Math.random() * .06; c.fillStyle = Math.random() < .5 ? "#000" : "#fff"; c.fillRect(Math.random() * W, Math.random() * H, 2, 2); } c.restore();
+  c.strokeStyle = acc; c.lineWidth = 6; shRR(c, 26, 26, W - 52, H - 52, 34); c.stroke();
+  // topo: logo e data
+  const logo = await shSvgImg(D.logo); if (logo) { const r = logo.height / logo.width || .48, lw = Math.min(360, 170 / r); c.drawImage(logo, X, 52, lw, lw * r); }
+  tx(new Date().toLocaleDateString("pt-BR"), W - X, 112, `800 28px ${body}`, ink, "right"); if (D.mode) { c.font = `700 24px ${body}`; tx(shClip(c, D.mode, 420), W - X, 148, `700 24px ${body}`, ink, "right", .75); }
+  // campeão
+  const av = await shSvgImg(D.winner.av), hy = 246;
+  if (D.trophy !== 0) shTrophy(c, X + 104, hy, 1.62);
+  c.save(); c.beginPath(); c.arc(X + 104, hy + 92, 60, 0, Math.PI * 2); c.fillStyle = "#fffbea"; c.shadowColor = "rgba(0,0,0,.35)"; c.shadowBlur = 18; c.fill(); c.shadowBlur = 0; c.lineWidth = 6; c.strokeStyle = D.trophy === 0 ? acc : "#c8901a"; c.stroke(); c.clip(); if (av) c.drawImage(av, X + 52, hy + 40, 104, 104); c.restore();
+  const nx = X + 244, nw = W - X - nx, kick = (D.kick || "Campeão").toUpperCase(); c.font = `800 24px ${body}`; const kw = c.measureText(kick).width + 36;
+  c.fillStyle = acc; shRR(c, nx, hy + 4, kw, 42, 21); c.fill(); tx(kick, nx + 18, hy + 34, `800 24px ${body}`, onAcc);
+  const nm = D.winner.name.toUpperCase(), ns = shFit(c, nm, disp, 104, nw); c.font = `400 ${ns}px ${disp}`; tx(shClip(c, nm, nw), nx, hy + 152, `400 ${ns}px ${disp}`, ink);
+  c.font = `600 28px ${body}`; c.fillStyle = ink; c.textAlign = "left"; c.globalAlpha = .88; shWrap(c, D.reason || "", nx, hy + 200, nw, 36, 2); c.globalAlpha = 1;
+  // classificação: linhas com barra até 6 pessoas; duas colunas quando a sala é grande
+  const all = D.rows || [], big = all.length > 6 || D.two, y = 508, foot = H - 122;
+  const cols = big ? 2 : 1, per = Math.ceil(all.length / cols), roomy = all.length <= 4 && !big, rh = big ? Math.min(56, Math.floor(400 / per)) : roomy ? 66 : all.length > 5 ? 50 : 56, ph = 62 + per * rh + 12;
+  panel(X, y, IW, ph, D.unit ? D.head || "Classificação · " + D.unit : "Classificação");
+  const mx = Math.max(1, ...all.map(r => +r.v || 0));
+  for (let i = 0; i < all.length; i++) {
+    const r = all[i], col = Math.floor(i / per), cw = IW / cols, x0 = X + col * cw, ry = y + 58 + (i % per) * rh, cy = ry + rh / 2, isz = Math.min(rh - 8, 50), x1 = x0 + cw - 28;
+    if (!D.nopos) tx(String(i + 1), x0 + 46, cy + 12, `400 ${big ? 28 : 36}px ${disp}`, i === 0 ? (light ? ink : acc) : ink, "center");
+    const ax = x0 + (D.nopos ? 26 : 72), im = await shSvgImg(r.av); if (im) c.drawImage(im, ax, cy - isz / 2, isz, isz);
+    const lb = r.label != null ? String(r.label) : String(r.v), lf = `400 ${big ? 24 : 32}px ${disp}`; c.font = lf; const lw = c.measureText(lb).width;
+    if (big) { c.fillStyle = shAl(c, r.color || acc, .24); shRR(c, x1 - lw - 20, cy - 19, lw + 32, 38, 19); c.fill(); tx(lb, x1 - 4, cy + 9, lf, ink, "right"); }
+    else tx(lb, x1, cy + 12, lf, ink, "right");
+    const nmx = ax + isz + 14, bw = big ? 0 : 240, bx = x1 - Math.max(lw, 120) - 24 - bw; c.font = `700 ${big ? 24 : 29}px ${body}`;
+    tx(shClip(c, r.name, (big ? x1 - lw - 30 : bx - 16) - nmx), nmx, cy + 10, `700 ${big ? 24 : 29}px ${body}`, ink);
+    if (!big) { c.fillStyle = T.soft; shRR(c, bx, cy - 10, bw, 20, 10); c.fill(); c.fillStyle = r.color || acc; shRR(c, bx, cy - 10, Math.max(20, bw * Math.max(0, +r.v || 0) / mx), 20, 10); c.fill(); }
   }
-  // gráfico da partida, ocupando o espaço que sobra
-  const top = y + 70 + rows.length * 66 + 28, bot = H - 120, tl = D.tl;
-  if (tl && tl.length > 1 && bot - top > 170 && typeof S !== "undefined" && S) {
-    c.fillStyle = light ? "rgba(255,255,255,.75)" : "rgba(0,0,0,.35)"; shRR(c, 80, top, W - 160, bot - top, 26); c.fill();
-    c.textAlign = "left"; c.font = `800 22px ${body}`; c.fillStyle = acc; c.fillText("COMO FOI A PARTIDA", 116, top + 44);
-    const L = 120, R = W - 120, T = top + 70, B = bot - 36, n = tl.length; let m2 = 1; tl.forEach(r => Object.values(r).forEach(v => m2 = Math.max(m2, v || 0)));
-    c.strokeStyle = light ? "rgba(0,0,0,.08)" : "rgba(255,255,255,.08)"; c.lineWidth = 2; for (let k = 0; k <= 3; k++) { const yy = T + (B - T) * k / 3; c.beginPath(); c.moveTo(L, yy); c.lineTo(R, yy); c.stroke(); }
-    S.players.forEach(p => { if (!tl.some(r => r[p.pid] != null)) return; c.strokeStyle = p.color; c.lineWidth = 6; c.lineJoin = "round"; c.lineCap = "round"; c.beginPath(); tl.forEach((r, i) => { const xx = L + (R - L) * i / (n - 1), yy = B - (B - T) * (r[p.pid] || 0) / m2; i ? c.lineTo(xx, yy) : c.moveTo(xx, yy); }); c.stroke(); const lx = R, ly = B - (B - T) * (tl[n - 1][p.pid] || 0) / m2; c.fillStyle = p.color; c.beginPath(); c.arc(lx, ly, 9, 0, Math.PI * 2); c.fill(); });
-    c.font = `600 20px ${body}`; c.fillStyle = ink; c.globalAlpha = .6; c.textAlign = "center"; c.fillText(`${n} rodadas`, W / 2, bot - 8); c.globalAlpha = 1;
+  // painel do jogo à esquerda, prêmios à direita
+  const top = y + ph + 20, h = foot - top; let aw = (D.awards || []).slice(0, Math.max(1, Math.floor((h - 56) / 84)));
+  const tl = D.tl && D.tl.length > 1 && D.tl.some(r => Object.values(r).some(v => v > 0)) ? D.tl : null, art = D.art || (tl ? { t: "Como foi a partida", draw: (c, b, T) => shLine(c, b, T, tl) } : null);
+  if (h > 150) {
+    const aW = art && aw.length ? 390 : IW, gW = aw.length ? IW - aW - 20 : IW;
+    if (art) { panel(X, top, gW, h, art.t); c.save(); try { await art.draw(c, { x: X + 28, y: top + 60, w: gW - 56, h: h - 84 }, T); } catch (e) { console.warn("painel da imagem", e); } c.restore(); c.globalAlpha = 1; }
+    if (aw.length) {
+      const ax = X + IW - aW; panel(ax, top, aW, h, "Prêmios da partida"); const sh = Math.min(104, (h - 64) / aw.length);
+      aw.forEach((a, i) => { const ay = top + 58 + i * sh + (sh - 76) / 2; tx(a.ic, ax + 28, ay + 48, `42px ${body}`, ink); c.font = `800 18px ${body}`; tx(shClip(c, a.t.toUpperCase(), aW - 118), ax + 92, ay + 18, `800 18px ${body}`, ink, "left", .72); c.font = `400 30px ${disp}`; tx(shClip(c, a.who, aW - 118), ax + 92, ay + 49, `400 30px ${disp}`, ink); let ws = 18; do { c.font = `600 ${ws}px ${body}`; } while (c.measureText(a.why || "").width > aW - 118 && ws-- > 15); ws = Math.max(15, ws); c.font = `600 ${ws}px ${body}`; tx(shClip(c, a.why || "", aW - 118), ax + 92, ay + 73, `600 ${ws}px ${body}`, ink, "left", .8); });
+    }
   }
-  // rodapé
-  c.textAlign = "center"; c.font = `700 26px ${body}`; c.fillStyle = ink; c.globalAlpha = .75; c.fillText("Jogue com os amigos: " + location.host, W / 2, H - 70); c.globalAlpha = 1;
-  const blob = await new Promise(r => cv.toBlob(r, "image/png")); if (!blob) return;
-  const name = (D.file || "resultado") + ".png", url = URL.createObjectURL(blob);
-  SHOW.card = { blob, name, title: D.title || "Resultado", text: `${D.winner.name} venceu! ${D.reason || ""}`.trim() };
-  const canShare = navigator.canShare && navigator.canShare({ files: [new File([blob], name, { type: "image/png" })] });
+  // rodapé: convite com o endereço do jogo
+  c.fillStyle = acc; shRR(c, X, H - 104, IW, 58, 29); c.fill(); c.font = `800 27px ${body}`; tx(shClip(c, "Bora jogar? " + location.host, IW - 60), W / 2, H - 66, `800 27px ${body}`, onAcc, "center");
+  let blob = null; try { blob = await new Promise(r => cv.toBlob(r, "image/png")); } catch (e) { } if (!blob) { if (typeof toast === "function") toast("Não deu para gerar a imagem."); return; }
+  shShow(blob, (D.file || "resultado") + ".png", D.title || "Resultado", `🏆 ${D.title}: ${D.line || D.winner.name + " venceu!"}\nBora jogar? ${location.origin}`);
+}
+// mostra a imagem pronta. No celular abre a lista de apps (WhatsApp); no computador copia para colar na conversa
+function shShow(blob, name, title, text) {
+  SHOW.card = { blob, name, title, text }; const url = URL.createObjectURL(blob), mob = matchMedia("(pointer:coarse)").matches;
+  let can = false; try { can = !!(navigator.canShare && navigator.canShare({ files: [new File([blob], name, { type: "image/png" })] })); } catch (e) { }
+  const cp = !mob && !!(navigator.clipboard && window.ClipboardItem), go = can && (mob || !cp);
   const old = document.querySelector(".sharem"); if (old) old.remove();
-  const m = document.createElement("div"); m.className = "sharem"; m.innerHTML = `<div class="sharebox"><img src="${url}" alt="Resultado"><div class="row">${canShare ? `<button class="btn gold big" data-a="sharego">Compartilhar</button>` : ""}<button class="btn ${canShare ? "" : "gold big"}" data-a="sharedl">Baixar a imagem</button><button class="btn ghost" data-a="shareclose">Fechar</button></div></div>`;
+  const m = document.createElement("div"); m.className = "sharem"; m.innerHTML = `<div class="sharebox"><img src="${url}" alt="Imagem do resultado"><div class="row">${go ? `<button class="btn big shwa" data-a="sharego">Mandar no WhatsApp</button>` : cp ? `<button class="btn big shwa" data-a="sharecopy">Copiar a imagem</button>` : ""}<button class="btn ${go || cp ? "" : "big shwa"}" data-a="sharedl">Baixar</button><button class="btn ghost" data-a="shareclose">Fechar</button></div><p class="shhint" role="status">${go ? "Escolha o WhatsApp na lista e depois o grupo." : cp ? "Depois é só colar na conversa do WhatsApp com Ctrl+V." : "Baixe a imagem e mande no grupo."}</p></div>`;
   m.addEventListener("click", ev => { if (ev.target === m) m.remove(); }); document.body.appendChild(m);
 }
+async function shCopy(b) {
+  const h = document.querySelector(".sharem .shhint");
+  try { await navigator.clipboard.write([new ClipboardItem({ "image/png": SHOW.card.blob })]); b.textContent = "Copiada!"; if (h) h.textContent = "Agora abra o WhatsApp e cole na conversa com Ctrl+V."; }
+  catch (e) { if (h) h.textContent = "O navegador não deixou copiar. Use o botão Baixar."; }
+}
+// gráfico de linhas da partida
+function shLine(c, b, T, tl) {
+  const n = tl.length, R = b.x + b.w - 12, B = b.y + b.h - 10; let m = 1; tl.forEach(r => Object.values(r).forEach(v => m = Math.max(m, v || 0)));
+  c.strokeStyle = T.soft; c.lineWidth = 2; for (let k = 0; k <= 3; k++) { const y = b.y + (B - b.y) * k / 3; c.beginPath(); c.moveTo(b.x, y); c.lineTo(R, y); c.stroke(); }
+  const Y = v => B - (B - b.y) * Math.max(0, v || 0) / m;
+  S.players.forEach(p => { if (!tl.some(r => r[p.pid] != null)) return; c.strokeStyle = c.fillStyle = p.color; c.lineWidth = 6; c.lineJoin = c.lineCap = "round"; c.beginPath(); tl.forEach((r, i) => { const x = b.x + (R - b.x) * i / (n - 1); i ? c.lineTo(x, Y(r[p.pid])) : c.moveTo(x, Y(r[p.pid])); }); c.stroke(); c.beginPath(); c.arc(R, Y(tl[n - 1][p.pid]), 10, 0, Math.PI * 2); c.fill(); });
+}
+function shAwards() { try { return (typeof awardsData === "function" ? awardsData() : []).map(a => ({ ic: a.ic, t: a.t, why: a.why, who: (S.players.find(p => p.pid === a.pid) || {}).name })).filter(a => a.who); } catch (e) { return []; } }
 function shAl(c, col, a) { c.fillStyle = "#000"; c.fillStyle = col; const v = c.fillStyle; if (v[0] === "#") { const n = parseInt(v.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; } return v.replace(/rgba?\(([^)]*?)(,\s*[\d.]+)?\)/, (m, x) => `rgba(${x.split(",").slice(0, 3).join(",")},${a})`); }
 function shRR(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 function shFit(c, t, f, max, w) { let s = max; c.font = `400 ${s}px ${f}`; while (s > 40 && c.measureText(t).width > w) { s -= 4; c.font = `400 ${s}px ${f}`; } return s; }
@@ -2985,7 +3122,16 @@ function shTrophy(c, x, y, s) {
 
 /* ==== TUTO START ==== */
 const TUTO_CFG = {"key": "tuto1_jc", "name": "Jogo Comprado", "anchor": "[data-a=\"rules\"]", "small": ".icb", "steps": [{"i": "🕵️", "t": "Tem vendido no time", "d": "Todo mundo defende o mesmo clube, mas alguns foram <b>comprados pela máfia das apostas</b>. De 4 a 16 jogadores."}, {"i": "📋", "t": "O técnico escala", "d": "A cada jogo, o técnico escolhe os titulares. O elenco vota para aprovar ou vetar a escalação."}, {"i": "🤫", "t": "Jogar ou entregar", "d": "Cada titular escolhe em segredo: jogar pra ganhar ou entregar. Só os vendidos podem entregar, e <b>uma entrega basta para perder</b>."}, {"i": "🗣️", "t": "Reunião no vestiário", "d": "Depois do jogo, a galera discute quem está suspeito. O lance suspeito mostra só o setor, nunca o nome."}, {"i": "🏆", "t": "Quem leva?", "d": "Ficha limpa ganha se vencer a maioria dos jogos. Os vendidos ganham se o time perder."}]};
-/* ==== TUTORIAL RÁPIDO (aparece na primeira visita; botão "Tutorial" para ver de novo) ==== */
+// dicas da primeira partida: aparece a primeira que ainda não foi vista e cuja condição vale agora
+const TUTO_TIPS = [
+  { k: "role", w: S => S.phase === "game" && S.g.step === "role", t: "Este é o seu <b>papel secreto</b>. Não mostre a tela para ninguém. Se você foi comprado, o seu time é a máfia." },
+  { k: "pick", w: S => S.phase === "game" && S.g.step === "pick", t: "O técnico escala os titulares. Repare <b>quem ele escolhe e quem reclama</b>: isso é pista." },
+  { k: "vote", w: S => S.phase === "game" && S.g.step === "vote", t: "Aprove ou vete a escalação. O voto fica à mostra. Cinco vetos seguidos dão vitória para a máfia." },
+  { k: "play", w: S => S.phase === "game" && S.g.step === "play", t: "Só os titulares decidem agora, em segredo. <b>Uma única entrega</b> já derruba o time. Quem é ficha limpa sempre joga para ganhar." },
+  { k: "meet", w: S => S.phase === "game" && S.g.step === "meeting", t: "Hora de discutir: quem estava em campo quando o time perdeu? Cruze com as escalações anteriores." },
+  { k: "news", w: S => S.phase === "game" && S.g.step === "news", t: "Sugira <b>duas pessoas</b> para o jornal investigar. Depois desconfie: os vendidos podem plantar até 2 manchetes falsas." }
+];
+/* ==== TUTORIAL RÁPIDO (abre pelo botão "Tutorial") ==== */
 (function () {
   const C = TUTO_CFG; let i = 0, el = null;
   const LS = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
@@ -3009,15 +3155,26 @@ const TUTO_CFG = {"key": "tuto1_jc", "name": "Jogo Comprado", "anchor": "[data-a
   document.addEventListener("click", ev => {
     const t = ev.target.closest && ev.target.closest("[data-tu]");
     if (t) { ev.preventDefault(); ev.stopPropagation(); const a = t.dataset.tu;
-      if (a === "open") return open(); if (a === "close") return close(); if (a === "next") i = Math.min(C.steps.length - 1, i + 1); if (a === "prev") i = Math.max(0, i - 1); if (a === "go") i = +t.dataset.k; return draw(); }
+      if (a === "tipok" || a === "tipoff") { if (a === "tipoff") LS.set(C.key + "_fim", "1"); else done(cur); cur = null; const b = t.closest(".tipbar"); if (b) b.remove(); return; } if (a === "open") return open(); if (a === "close") return close(); if (a === "next") i = Math.min(C.steps.length - 1, i + 1); if (a === "prev") i = Math.max(0, i - 1); if (a === "go") i = +t.dataset.k; return draw(); }
     if (el && el.style.display !== "none" && ev.target === el) close();
   }, true);
   document.addEventListener("keydown", ev => { if (!el || el.style.display === "none") return; if (ev.key === "Escape") close(); if (ev.key === "ArrowRight" && i < C.steps.length - 1) { i++; draw(); } if (ev.key === "ArrowLeft" && i) { i--; draw(); } });
   // botão "Tutorial" ao lado do botão de regras
   const mark = () => { document.querySelectorAll(C.anchor).forEach(b => { if (b.dataset.tuok) return; b.dataset.tuok = "1"; const n = document.createElement("button"); n.className = b.className + " tuto-open"; n.dataset.tu = "open"; n.type = "button"; n.title = "Tutorial rápido"; n.innerHTML = C.small && b.matches(C.small) ? "🎓" : "🎓 Tutorial"; b.insertAdjacentElement("afterend", n); }); };
   new MutationObserver(mark).observe(document.documentElement, { childList: true, subtree: true });
-  const home = () => { try { return typeof S === "undefined" || !S || S.phase === "lobby"; } catch (e) { return true; } };
-  window.addEventListener("load", () => { mark(); setTimeout(() => { if (!LS.get(C.key) && home() && !/[?&]embed/.test(location.search)) open(); }, 900); });
+  window.addEventListener("load", mark); // o tutorial só abre pelo botão; quem está começando recebe dicas durante a primeira partida
+  if (LS.get(C.key) && !LS.get(C.key + "_v2")) LS.set(C.key + "_fim", "1"); // já conhecia o jogo antes das dicas existirem
+  LS.set(C.key + "_v2", "1");
+  let cur = null, curAt = 0; const seen = () => { try { return JSON.parse(LS.get(C.key + "_d") || "[]"); } catch (e) { return []; } }, done = k => { const s = seen(); if (k && !s.includes(k)) LS.set(C.key + "_d", JSON.stringify(s.concat(k))); };
+  window.tipBar = () => {
+    if (LS.get(C.key + "_fim") || typeof S === "undefined" || !S || /[?&]embed/.test(location.search)) return "";
+    if (/^(final|done|dmend)$/.test(S.phase)) { if (seen().length) LS.set(C.key + "_fim", "1"); return ""; } // acabou a primeira partida
+    const sn = seen(), t = TUTO_TIPS.find(x => { try { return !sn.includes(x.k) && x.w(S, MYPID); } catch (e) { return false; } });
+    if (cur && (!t || t.k !== cur) && Date.now() - curAt > 4000) done(cur);
+    if (!t) { cur = null; return ""; }
+    if (t.k !== cur) { cur = t.k; curAt = Date.now(); }
+    return `<aside class="tipbar" aria-label="Dica da primeira partida"><span class="tipi">💡</span><p>${t.t}</p><button data-tu="tipok" type="button">Entendi</button><button data-tu="tipoff" type="button" class="off">Sem dicas</button></aside>`;
+  };
 })();
 /* ==== TUTO END ==== */
 
@@ -3065,7 +3222,7 @@ function TV_WATCH() {
     return w;
   }
   function fix(root) {
-    if (!root || root.nodeType !== 1 && root.nodeType !== 3) return;
+    if (!root || root.nodeType !== 1 && root.nodeType !== 3 || root.nodeType === 3 && !root.parentNode) return;
     const tw = document.createTreeWalker(root.nodeType === 3 ? root.parentNode : root, NodeFilter.SHOW_TEXT, { acceptNode: n => { RE.lastIndex = 0; if (!RE.test(n.nodeValue)) return NodeFilter.FILTER_REJECT; const el = n.parentElement; return !el || el.closest(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
     const list = []; while (tw.nextNode()) list.push(tw.currentNode);
     for (const n of list) {

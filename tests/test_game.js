@@ -1,12 +1,13 @@
 // partidas automáticas do Jogo Comprado (técnico fixo, 11 posições, olheiro, funções e CPI)
 Object.assign(global, require("../src/dados.js"));
 const E = require("../src/engine.js");
-const st = { games: 0, side: {}, reasons: {}, leaks: 0, matches: 0, powers: {}, saved: 0, pens: 0, cpi: 0 };
+const st = { games: 0, side: {}, reasons: {}, leaks: 0, matches: 0, powers: {}, saved: 0, pens: 0, cpi: 0, news: 0, lies: 0 };
 for (let g = 0; g < 400; g++) {
   const n = 4 + g % 13, S = E.newGame("TEST", "p0", "Ana");
   for (let i = 1; i < n; i++) E.applyAction(S, { t: "join", name: "J" + i }, "p" + i, 0);
   E.applyAction(S, { t: "set", k: "olh", v: g % 2 }, "p0", 0);
   E.applyAction(S, { t: "set", k: "cpi", v: g % 3 ? 1 : 0 }, "p0", 0);
+  const man = g % 4 ? 1 : 0; E.applyAction(S, { t: "set", k: "man", v: man }, "p0", 0);
   if (!E.applyAction(S, { t: "start" }, "p0", 0)) throw "nao comecou";
   const tec = S.players.find(p => p.role === "tecnico"); if (!tec || tec.pos != null) throw "tecnico";
   const pos = S.players.filter(p => p.role !== "tecnico").map(p => p.pos); if ((n <= 12 && new Set(pos).size !== n - 1) || pos.some(x => x == null) || new Set(pos).size !== Math.min(11, n - 1)) throw "posicoes";
@@ -18,8 +19,23 @@ for (let g = 0; g < 400; g++) {
       V.players.forEach(x => { const R = S.players.find(y => y.pid === x.pid); if (x.pid !== p.pid && x.role && R.role !== "tecnico" && !(p.role === "vendido" && R.role === "vendido") && !(p.role === "olheiro" && R.role === "vendido")) st.leaks++; if (x.pid !== p.pid && x.intel) st.leaks++; });
       if (V.g.cards && Object.entries(V.g.cards).some(([k, v]) => k !== p.pid && v !== "ok")) st.leaks++;
       if (V.g.res.some(r => r.cards)) st.leaks++;
+      if (p.role !== "vendido" && ((V.g.heads || []).some(h => "lie" in h) || (V.g.nw && V.g.nw.lie))) st.leaks++;
+      if (V.g.nw && Object.entries(V.g.nw.sug).some(([k, v]) => k !== p.pid && v !== 1)) st.leaks++;
     });
-    if (G.step === "role") S.players.forEach(p => E.applyAction(S, { t: "ready" }, p.pid, t));
+    if (G.step === "news") {
+      if (!man) throw "manchete desligada apareceu"; const nh = (G.heads || []).length, used = (G.heads || []).filter(h => h.lie).length; let armed = false;
+      S.players.forEach((p, i) => {
+        if (g % 5 === 0 && i === 1) return; // alguém que não envia: fecha pelo tempo
+        const c = S.players.filter(x => x.role !== "tecnico" && x.pid !== p.pid).sort(() => Math.random() - .5).map(x => x.pid);
+        if (E.applyAction(S, { t: "news", ids: [c[0], p.pid] }, p.pid, t) || E.applyAction(S, { t: "news", ids: [c[0], tec.pid] }, p.pid, t) || E.applyAction(S, { t: "news", ids: [c[0]] }, p.pid, t)) throw "sugestao invalida aceita";
+        const lie = Math.random() < .5; if (lie && p.role === "vendido" && used < 2) armed = true;
+        if (!E.applyAction(S, { t: "news", ids: c.slice(0, 2), lie }, p.pid, t)) throw "sugestao recusada";
+      });
+      if (g % 5 === 0) { if (G.step !== "news") throw "fechou antes"; t = G.dl; E.gameTick(S, t); }
+      if (G.step !== "meeting" || G.heads.length !== nh + 1) throw "manchete nao saiu"; const h = G.heads[nh], real = h.ids.some(id => S.players.find(x => x.pid === id).role === "vendido") ? 1 : 0;
+      if (!!h.lie !== armed || h.say !== (armed ? 1 - real : real)) throw "manchete errada"; if (G.heads.filter(x => x.lie).length > 2) throw "mentiras demais"; st.news++; if (h.lie) st.lies++;
+    }
+    else if (G.step === "role") S.players.forEach(p => E.applyAction(S, { t: "ready" }, p.pid, t));
     else if (G.step === "meeting") {
       S.players.forEach(p => {
         if (p.used || p.pos == null || Math.random() < .5) return; const s = E.POS[p.pos].s, R = G.res[G.res.length - 1], o = S.players.filter(x => x.pid !== p.pid && x.role !== "tecnico");
@@ -43,4 +59,4 @@ for (let g = 0; g < 400; g++) {
   st.games++; st.side[S.win.side] = (st.side[S.win.side] || 0) + 1; const r = S.win.reason.split(/[:.]/)[0].slice(0, 44); st.reasons[r] = (st.reasons[r] || 0) + 1;
   if (g === 5) { E.applyAction(S, { t: "rematch" }, "p0", t); if (S.phase !== "game") throw "revanche"; }
 }
-console.log("ok:", st.games, "partidas", JSON.stringify(st.side), "jogos", st.matches, "vazamentos", st.leaks, "poderes", JSON.stringify(st.powers), "paredões", st.saved, "pênaltis", st.pens, "CPIs", st.cpi); console.log(st.reasons);
+console.log("ok:", st.games, "partidas", JSON.stringify(st.side), "jogos", st.matches, "vazamentos", st.leaks, "poderes", JSON.stringify(st.powers), "paredões", st.saved, "pênaltis", st.pens, "CPIs", st.cpi, "manchetes", st.news, "mentiras", st.lies); if (st.leaks) { console.error("VAZOU"); process.exit(1); } console.log(st.reasons);

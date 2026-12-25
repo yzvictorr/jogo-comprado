@@ -10,13 +10,14 @@ if (false) module.exports = { CLUBES };
    O vestiário aprova ou veta, e os titulares decidem em segredo se jogam pra ganhar ou entregam.
    3 vitórias: o time é campeão (mas os vendidos ainda podem delatar o olheiro).
    3 derrotas: os vendidos ganham (mas o técnico ainda pode abrir a CPI e virar o placar). */
-const DEF = { olh: 1, fun: 1, cpi: 1, tPick: 90, meet: 60, club: 0 };
+const DEF = { olh: 1, fun: 1, cpi: 1, man: 1, tPick: 90, meet: 60, club: 0 };
 // titulares por jogo e número de vendidos, pelo número de jogadores de linha (todo mundo menos o técnico)
 const SIZES = { 3: [2, 2, 2, 2, 2], 4: [2, 3, 2, 3, 3], 5: [2, 3, 2, 3, 3], 6: [2, 3, 4, 3, 4], 7: [2, 3, 3, 4, 4], 8: [3, 4, 4, 5, 5], 9: [3, 4, 4, 5, 5], 10: [3, 4, 5, 5, 6] };
 const NBAD = { 3: 1, 4: 1, 5: 2, 6: 2, 7: 3, 8: 3, 9: 3, 10: 4, 11: 4, 12: 5, 13: 5, 14: 5, 15: 5 };
 const MAX_PLAYERS = 16;
 const COLORS = ["#ff4d61", "#3fa9f5", "#f7c948", "#19c37d", "#a98bff", "#ff8a3d", "#2fe0c0", "#ff6fb5", "#c3e86b", "#ffffff", "#8d99ae", "#1e6bd6", "#e056fd", "#ffd6a5", "#9b5de5", "#00bbf9"];
-const ROLE_MS = 16000, VOTE_MS = 30000, CARD_MS = 25000, MATCH_MS = 17000, DEL_MS = 60000, CPI_MS = 75000;
+const ROLE_MS = 16000, VOTE_MS = 30000, CARD_MS = 25000, MATCH_MS = 17000, DEL_MS = 60000, CPI_MS = 75000, NEWS_MS = 30000;
+const LIES = 2; // manchetes falsas que os vendidos podem plantar na temporada
 // 4-3-3: posição, setor (g goleiro, d defesa, m meio, a ataque) e lugar no campinho (x, y em %)
 const POS = [
   { k: "GOL", n: "Goleiro", s: "g", x: 50, y: 90 }, { k: "LD", n: "Lateral-direito", s: "d", x: 84, y: 70 }, { k: "ZAG", n: "Zagueiro", s: "d", x: 62, y: 76 },
@@ -143,8 +144,23 @@ function afterMatch(S, t) {
     if (olh) { G.step = "delacao"; G.dl = t + DEL_MS; G.del = null; addLog(S, "O time foi campeão... mas os vendidos ainda podem delatar o olheiro", t); return; }
     return finish(S, "time", "O time ganhou 3 jogos e foi campeão", t);
   }
-  G.m++; G.step = "meeting"; G.dl = t + S.settings.meet * 1000; S.players.forEach(p => p.ready = false);
+  G.m++;
+  if (S.settings.man) { G.step = "news"; G.dl = t + NEWS_MS; G.nw = { sug: {}, lie: null }; return; }
+  toMeeting(S, t);
 }
+function toMeeting(S, t) { const G = S.g; G.step = "meeting"; G.dl = t + S.settings.meet * 1000; S.players.forEach(p => p.ready = false); }
+/* Manchete: depois de cada jogo todo mundo sugere em segredo dois nomes. O jornal sorteia uma das sugestões e publica
+   se tem vendido entre os dois. Os vendidos podem trocar a notícia pela contrária, até LIES vezes na temporada.
+   Só fecha quando todos enviaram ou no fim do tempo, para a demora não entregar quem plantou. */
+function liesLeft(S) { return LIES - ((S.g && S.g.heads) || []).filter(h => h.lie).length; }
+function newsDone(S, t, timeout) {
+  const G = S.g; if (!timeout && !S.players.every(p => !isOn(S, p.pid) || G.nw.sug[p.pid])) return false;
+  const L = Object.values(G.nw.sug), ids = shuffle((L.length ? L[rnd(L.length)] : shuffle(field(S).map(p => p.pid)).slice(0, 2)).slice());
+  const real = ids.some(id => P(S, id).role === "vendido") ? 1 : 0, lie = G.nw.lie || 0;
+  (G.heads = G.heads || []).push({ m: G.m - 1, ids, say: lie ? 1 - real : real, lie }); G.nw = null;
+  const h = G.heads[G.heads.length - 1]; addLog(S, `Manchete: ${headTxt(S, h)}`, t); fx(S, { k: "news" }, t); toMeeting(S, t); return true;
+}
+function headTxt(S, h) { const [a, b] = h.ids.map(id => P(S, id).name); return h.say ? `tem vendido entre ${a} e ${b}` : `${a} e ${b} estão limpos`; }
 function endVendidos(S, reason, t) {
   const G = S.g;
   if (S.settings.cpi && tecPid(S)) { G.step = "cpi"; G.dl = t + CPI_MS; G.cpiWhy = reason; addLog(S, reason + ". O técnico abriu a CPI das apostas!", t); fx(S, { k: "cpi" }, t); return; }
@@ -188,7 +204,7 @@ function applyAction(S, a, pid, t) {
     if (a.t === "rename") { const n = cleanTxt(a.name, 16); if (!n) return false; p.name = n; return true; }
     if (a.t === "kick") { if (!host || a.pid === pid) return false; S.players = S.players.filter(x => x.pid !== a.pid); return true; }
     if (a.t === "set") {
-      if (!host) return false; const opts = { olh: [0, 1], fun: [0, 1], cpi: [0, 1], tPick: [60, 90, 120], meet: [45, 60, 90], club: CLUBES.map((_, i) => i) };
+      if (!host) return false; const opts = { olh: [0, 1], fun: [0, 1], cpi: [0, 1], man: [0, 1], tPick: [60, 90, 120], meet: [45, 60, 90], club: CLUBES.map((_, i) => i) };
       if (!opts[a.k]) return false; const v = +a.v; if (!opts[a.k].includes(v)) return false; S.settings[a.k] = v; return true;
     }
     if (a.t === "start") { if (!host || S.players.length < 4) return false; S.log = []; S.win = null; S.phase = "game"; S.startT = t; start(S, t); return true; }
@@ -209,6 +225,12 @@ function applyAction(S, a, pid, t) {
   if (a.t === "vote" && G.step === "vote" && p.role !== "tecnico") { G.votes[pid] = a.v ? 1 : 0; voteDone(S, t); return true; }
   if (a.t === "card" && G.step === "play" && G.team.includes(pid)) {
     const v = a.v === "entregar" && p.role === "vendido" ? "entregar" : "ganhar"; G.cards[pid] = v; cardsDone(S, t); return true;
+  }
+  if (a.t === "news" && G.step === "news") {
+    const ids = Array.isArray(a.ids) ? [...new Set(a.ids.map(String))] : [];
+    if (G.nw.sug[pid] || ids.length !== 2 || ids.includes(pid) || !ids.every(id => { const x = P(S, id); return x && x.role !== "tecnico"; })) return false;
+    G.nw.sug[pid] = ids; if (a.lie && p.role === "vendido" && !G.nw.lie && liesLeft(S) > 0) G.nw.lie = pid;
+    newsDone(S, t); return true;
   }
   if (a.t === "power") return usePower(S, p, a, t);
   if (a.t === "skip" && G.step === "match") { G.dl = Math.min(G.dl, t + 600); return true; }
@@ -241,6 +263,7 @@ function gameTick(S, t) {
   if (G.step === "vote" && t >= G.dl) return voteDone(S, t, true);
   if (G.step === "play") { if (t >= G.dl || G.team.every(id => !isOn(S, id) || G.cards[id])) { if (t >= G.dl || G.team.every(id => G.cards[id])) return cardsDone(S, t, true); } }
   if (G.step === "match" && t >= G.dl) { afterMatch(S, t); return true; }
+  if (G.step === "news" && (t >= G.dl || S.players.every(p => !isOn(S, p.pid) || G.nw.sug[p.pid]))) return newsDone(S, t, true);
   if (G.step === "meeting" && t >= G.dl) { toPick(S, t); return true; }
   if (G.step === "delacao" && t >= G.dl) { finish(S, "time", "O time ganhou 3 jogos e foi campeão (os vendidos não delataram ninguém)", t); return true; }
   if (G.step === "cpi" && t >= G.dl) { finish(S, "vendidos", `${G.cpiWhy}. O técnico não fechou a CPI a tempo`, t); return true; }
@@ -266,6 +289,9 @@ function view(S, pid) {
     V.g.res.forEach(r => { delete r.cards; });
     if (V.g.match) delete V.g.match.cards;
     if (V.g.del) delete V.g.del;
+    // manchete: ninguém vê a sugestão dos outros; só os vendidos sabem o que foi plantado
+    const bad = me && me.role === "vendido"; if (V.g.heads && !bad) V.g.heads.forEach(h => { delete h.lie; });
+    if (V.g.nw) V.g.nw = { sug: Object.fromEntries(Object.keys(G.nw.sug).map(k => [k, k === pid ? G.nw.sug[k] : 1])), lie: bad ? G.nw.lie : null };
   }
   return V;
 }

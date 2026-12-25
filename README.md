@@ -31,11 +31,14 @@ Os vendidos também têm funções, e podem mentir sobre o que viram.
 ## Olheiro e delação (opcional)
 Um jogador de ficha limpa é o **olheiro** e sabe quem são os vendidos, mas precisa disfarçar. Se o time for campeão, os vendidos têm uma última chance: apontar quem é o olheiro. Se acertarem, o título é anulado.
 
+## Manchete do jornal (opcional)
+Depois de cada jogo, todo mundo sugere em segredo duas pessoas. O jornal sorteia uma das sugestões e publica se tem vendido entre elas. Os vendidos podem plantar até **2 mentiras** por temporada: a notícia sai ao contrário. A tela final mostra quais eram falsas.
+
 ## CPI das apostas (opcional)
 Se a máfia vencer, o técnico abre a CPI e aponta os vendidos. Se acertar **todos**, o time vira o placar.
 
 ## Opções da sala
-Clube da turma, olheiro, funções das posições, CPI, tempo para escalar (60 s, 90 s ou 2 min) e tempo de reunião no vestiário (45, 60 ou 90 s).
+Clube da turma, olheiro, funções das posições, manchete do jornal, CPI, tempo para escalar (60 s, 90 s ou 2 min) e tempo de reunião no vestiário (45, 60 ou 90 s).
 
 ## Extras
 Modo claro e escuro, modo streamer (esconde o código da sala e o seu papel), QR code para entrar, revanche com um toque, prêmios da partida (Ator do ano, Olho de águia, Pé-quente…) e imagem do resultado para compartilhar.
