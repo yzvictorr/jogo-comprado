@@ -4,6 +4,8 @@ O jogo de blefe do futebol. Todo mundo joga no mesmo time, mas alguns foram comp
 
 🌐 **Jogar:** https://jogo-comprado.vercel.app
 
+🧱 **Todos os jogos da turma:** https://central-da-resenha.vercel.app (o botão no topo da página inicial leva até lá)
+
 ## Como funciona
 - O anfitrião escolhe o clube que a turma vai defender (40 clubes das Séries A e B).
 - Um jogador é sorteado como **técnico**. Todo mundo sabe quem é, e ele nunca é vendido.
