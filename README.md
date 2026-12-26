@@ -2,7 +2,7 @@
 
 Tem gente comprada no seu time. Jogo online de traição e futebol, cada pessoa no próprio celular, de 4 a 16 por sala.
 
-🌐 **Jogar:** https://jogo-comprado.vercel.app
+🌐 **Jogar:** https://traira-fc.vercel.app
 
 O **Jogo Comprado** agora faz parte do Traíra FC, com as mesmas regras. O segundo modo, **Rebaixados**, está pronto no código e aparece como **Em breve**.
 
@@ -48,4 +48,4 @@ Uma traíra com faixa de capitão e uma nota na boca. A marca fica em `src/marca
 - `src/sede.js` e `src/itens.js`: desenho da sede, do campo e dos objetos.
 - Modos em breve: a lista `EM_BREVE`, em `src/clubes.js`, bloqueia o modo no site e no servidor. Para liberar o Rebaixados, tire-o da lista.
 - Testes: `node tests/sala.js`, `node tests/comprado.js 200` e `node tests/rebaixados.js 20 10`.
-- O site fica na Vercel (pasta `docs`) e as salas no Cloudflare Workers (`wrangler.jsonc`). O servidor continua com o nome `jogo-comprado-salas`.
+- O site fica na Vercel (pasta `docs`) e as salas no Cloudflare Workers (`wrangler.jsonc`). O servidor continua com o nome `jogo-comprado-salas`. O endereço antigo, jogo-comprado.vercel.app, leva para o novo (`vercel.json`).

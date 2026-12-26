@@ -1,1 +1,8 @@
-{ "outputDirectory": "docs", "buildCommand": "", "framework": null }
+{
+  "outputDirectory": "docs",
+  "buildCommand": "",
+  "framework": null,
+  "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "jogo-comprado.vercel.app" }], "destination": "https://traira-fc.vercel.app/:path*", "permanent": false }
+  ]
+}
