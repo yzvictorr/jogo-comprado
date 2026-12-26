@@ -54,7 +54,7 @@ function homeView() {
   if (UI.invite && !NET.code) return inviteView();
   const H = [["Ana", 0, 9], ["Beto", 3, 11], ["Caio", 7, 5], ["Duda", 2, 1], ["Edu", 19, 10]];
   return `<section class="hm hm-jc"><header><span>Dossiê 07/26</span><span>Confidencial</span></header>
-    <div class="rel"><h1>Tem gente vendida no seu time</h1>
+    <div class="rel"><div class="hlogo">${MARCA}</div><h1>Tem gente vendida no seu time</h1>
       <p>Todo mundo joga no mesmo time, mas alguns foram comprados pela <mark tabindex="0">máfia das apostas</mark>. O técnico escala, o vestiário aprova e os titulares decidem em segredo: jogar pra ganhar ou <mark tabindex="0">entregar o jogo</mark>.</p>
       <p>Descubra quem está vendido antes de a temporada acabar.</p></div>
     <div class="susp" aria-hidden="true">${H.map(([n, k, num], i) => `<figure class="f${i}">${kitSVG(k, String(num), { back: 1, name: n })}<figcaption>${n}</figcaption></figure>`).join("")}<svg class="circ" viewBox="0 0 120 150"><path d="M64 6C22 2 6 40 8 82s26 66 58 62 50-40 46-80S92 8 50 12" pathLength="1"/></svg><b class="stp">Vendido?</b></div>

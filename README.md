@@ -49,3 +49,6 @@ Depois da contagem, a tela cheia mostra quem venceu: a máfia, com chuva de nota
 **Replay da máfia:** na tela final, um botão abre a "câmera do vestiário" e conta a temporada jogo a jogo: quem entregou, quem estava vendido e disfarçou, quem votou contra a escalação, quem usou a função da posição e quem plantou cada mentira no jornal. No desfecho aparecem as entregas e mentiras de cada vendido, a delação e o palpite da CPI. Esses segredos só saem do servidor quando a temporada acaba, então nada muda durante a partida.
 
 No fim da partida, o botão **Mandar o resultado no WhatsApp** gera uma imagem com quem era quem e o placar de cada jogo. Na primeira partida, dicas curtas aparecem na hora certa (dá para desligar).
+
+## Logo
+Uma pasta de investigação com a foto do camisa 10 e o carimbo "VENDIDO", também na página inicial. O desenho fica em `src/app.js` (`MARCA` e `LOGO`) e os ícones em `src/icons/` e `docs/`.
