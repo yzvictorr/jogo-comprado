@@ -11,7 +11,7 @@ O **Jogo Comprado** agora faz parte do Traíra FC, com as mesmas regras. O segun
 ## A sala
 - **Modo:** Jogo Comprado (4 a 16 pessoas). O Rebaixados (5 a 16) aparece na sala como "Em breve".
 - **Clube:** um dos 40 clubes das Séries A e B ou um clube inventado, com nome e cores da turma.
-- **Personagem:** cada pessoa monta o seu (pele, cabelo, acessório, uniforme e comemoração). Ele aparece no campo, na sede, no fim e na imagem do grupo.
+- **Personagem:** cada pessoa monta o seu numa vitrine que mostra cada opção no próprio boneco. São 14 partes: pele, olhos, boca, marcas, corte e cor do cabelo, barba, chapéus e óculos, joias, detalhes (faixa de capitão, luvas, cachecol, capa), camisa, chuteira, tipo de corpo e comemoração. É só visual, não muda nada no jogo. Ele aparece no campo, na sede, no fim e na imagem do grupo.
 - **Decoração:** cada pessoa coloca até 3 objetos nas salas da sede e pode mudar a cor das paredes.
 
 ## Modo Jogo Comprado

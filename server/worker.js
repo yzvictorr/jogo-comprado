@@ -542,7 +542,7 @@ function newGame(code, pid, name, look, x) {
 function entra(S, pid, name, look) {
   if (S.players.some(p => p.pid === pid) || S.players.length >= MAX_PLAYERS) return false;
   const used = S.players.map(p => p.color);
-  S.players.push({ pid, name: limpa(name, 14) || "Sem nome", look: limpa(look, 12), color: CORES.find(c => !used.includes(c)) || CORES[0], wait: S.phase !== "lobby" }); return true;
+  S.players.push({ pid, name: limpa(name, 14) || "Sem nome", look: limpa(look, 44), color: CORES.find(c => !used.includes(c)) || CORES[0], wait: S.phase !== "lobby" }); return true;
 }
 // volta para a sala de espera sem deixar nada da partida anterior
 function zera(S) {
@@ -556,7 +556,7 @@ function applyAction(S, a, pid, t) {
   if (a.t === "join") return entra(S, pid, a.name, a.look);
   const p = S.players.find(x => x.pid === pid); if (!p) return false; const host = S.hostPid === pid, sala = S.phase === "lobby";
   switch (a.t) {
-    case "eu": p.name = limpa(a.name, 14) || p.name; p.look = limpa(a.look, 12); return true;
+    case "eu": p.name = limpa(a.name, 14) || p.name; p.look = limpa(a.look, 44); return true;
     case "chat": { const x = limpa(a.txt, 160); if (!x) return false; S.chat.push({ pid, x }); if (S.chat.length > 60) S.chat.shift(); return true; }
     case "cor": if (!sala || !CORES.includes(a.c) || S.players.some(x => x.color === a.c)) return false; p.color = a.c; return true;
     case "kick": if (!host || !sala || a.pid === pid) return false; S.players = S.players.filter(x => x.pid !== a.pid); delete S.deco[a.pid]; return true;

@@ -6,11 +6,24 @@ const MODOS = {
   rebaixados: ["Rebaixados", "5 a 16 pessoas", "Todos cuidam do mesmo clube, em 17º lugar. Só que alguém quer ver a queda.", 5]
 };
 const breve = k => EM_BREVE.includes(k);
-const TURMA = [["Duda", "2.3.0.1.1.1"], ["Caio", "0.1.3.0.2.0"], ["Nando", "4.8.0.0.1.4"], ["Bia", "1.5.4.0.3.3"], ["Igor", "3.4.0.7.0.2"], ["Léo", "5.2.0.6.1.0"]].map(([name, look], i) => ({ pid: "ini" + i, name, look, color: ["#2f7f93", "#ffb21f", "#8a4fbf", "#5b8c3a", "#ff7a1f", "#d9488b"][i] }));
+const TURMA = [["Duda", "2.16.0.0.1.1.3.1.0.0.2.5.0.0"], ["Caio", "0.9.3.0.2.5.0.0.4.0.0.1.1.0"], ["Nando", "4.11.0.12.7.4.0.5.2.0.3.3.0.2"], ["Bia", "1.12.4.0.3.3.1.0.0.1.0.2.4.3"], ["Igor", "3.4.7.7.0.9.0.3.0.0.1.4.3.0"], ["Léo", "5.10.0.6.5.8.0.1.0.0.0.7.0.1"]].map(([name, look], i) => ({ pid: "ini" + i, name, look, color: ["#2f7f93", "#ffb21f", "#8a4fbf", "#5b8c3a", "#ff7a1f", "#d9488b"][i] }));
 const clubeAtual = () => S ? clubeDe(S.settings) : CLUBES.find(c => c.n === UI.clube) || CLUBES[0];
+/* vitrine do personagem: cada aba mostra as opções desenhadas no próprio boneco */
+const ABAS = [["Rosto", [["Pele", 0], ["Olhos", 6], ["Boca", 7], ["Marcas", 9]]], ["Cabelo", [["Corte", 1], ["Cor", 2], ["Barba", 8]]], ["Acessórios", [["Na cabeça", 3], ["Joias", 10], ["Detalhes", 12]]], ["Uniforme", [["Camisa", 4], ["Chuteira", 11]]], ["Corpo", [["Tipo", 13], ["Comemoração", 5]]]];
+const NOMEOPC = {
+  1: ["Careca", "Curto", "Espetado", "Longo", "Moicano", "Black power", "Topete", "Rabo de cavalo", "Cachinhos", "Degradê", "Nagô", "Dreads", "Chiquinhas", "Franja", "Mullet", "Calvo", "Cacheado"], 3: ["Nada", "Óculos", "Gorro", "Bucket", "Boné", "Testeira", "Fone", "Óculos escuros", "Bandana", "Coroa", "Máscara de jogo", "Boné para trás", "Juliet", "Chapéu de palha", "Cartola"],
+  4: ["Lisa", "Listrada", "Faixa", "Diagonal", "Metade", "Horizontal", "Xadrez", "Em V", "Mangas", "Cruz"], 5: ["Parado", "Braços abertos", "Avião", "Coração", "Reverência", "Mão na cintura", "Aponta para o céu", "Dab", "Dono da bola", "Braços cruzados"], 6: ["Normal", "Arregalado", "Sonolento", "Cílios", "Desconfiado", "Estrela"], 7: ["Do momento", "Sorrisão", "Língua", "Sério", "Chiclete", "Dente de ouro"],
+  8: ["Sem barba", "Bigode", "Cavanhaque", "Barba cheia", "Por fazer", "Bigodão"], 9: ["Nada", "Sardas", "Curativo", "Cicatriz", "Pintura de guerra", "Corado"], 10: ["Nada", "Brinco", "Argolas", "Corrente", "Corrente e brinco"], 12: ["Nada", "Faixa de capitão", "Luvas", "Munhequeiras", "Cachecol", "Capa"], 13: ["Normal", "Magro", "Forte", "Baixinho"]
+};
 function editor() {
-  const R = [["Pele", 0], ["Cabelo", 1], ["Cor do cabelo", 2], ["Acessório", 3], ["Uniforme", 4], ["Comemoração", 5]], q = clubeAtual();
-  return `<div class="boneco"><div class="retrato"><svg viewBox="-46 -62 92 112" aria-hidden="true">${boneco({ pid: "eu0", name: "", look: UI.look, color: (me() || {}).color || "#e5342b" }, 0, 0, 1, { humor: "feliz", c: [q.a, q.b] })}</svg><button class="bi" data-a="sorteia" aria-label="Sortear aparência">${ic("dado")}</button></div><div class="ajustes">${R.map(([n, i]) => `<div><button data-a="look" data-i="${i}" data-d="-1" aria-label="${n}: anterior">‹</button><span>${n}</span><button data-a="look" data-i="${i}" data-d="1" aria-label="${n}: próximo">›</button></div>`).join("")}</div></div>`;
+  const q = clubeAtual(), L = look(UI.look), cor = (me() || {}).color || "#e5342b", ab = ABAS[UI.aba || 0];
+  const bon = (lk, id) => boneco({ pid: id, name: "", look: lk, color: cor }, 0, 0, 1, { humor: "feliz", c: [q.a, q.b] });
+  const quadro = { 4: "-24 -12 48 48", 10: "-34 -56 68 68", 11: "-20 18 40 30", 12: "-38 -60 76 106", 13: "-46 -62 92 112", 5: "-46 -62 92 112" };
+  const opc = i => Array.from({ length: NLOOK[i] }, (_, v) => {
+    const on = L[i] === v, l2 = L.slice(); l2[i] = v; const nome = (NOMEOPC[i] || [])[v] || `Cor ${v + 1}`, pal = { 0: PELE, 2: TINTA, 11: CHUTEIRA }[i];
+    return `<button class="op ${pal ? "tinta" : ""} ${on ? "on" : ""}" data-a="look" data-i="${i}" data-v="${v}" aria-pressed="${on}" aria-label="${nome}" title="${nome}">${pal ? `<i style="background:${pal[v]}"></i>` : quadro[i] ? `<svg viewBox="${quadro[i]}" aria-hidden="true">${bon(l2.join("."), "op" + i + v)}</svg>` : `<svg viewBox="-34 -39 68 66" aria-hidden="true">${cabeca(l2.join("."), { cor, humor: "feliz" })}</svg>`}</button>`;
+  }).join("");
+  return `<div class="boneco"><div class="retrato"><svg viewBox="-46 -66 92 116" aria-hidden="true">${bon(UI.look, "eu0")}</svg><button class="bi" data-a="sorteia" aria-label="Sortear aparência">${ic("dado")}</button></div><div class="guarda"><div class="abas" role="group" aria-label="Partes do personagem">${ABAS.map(([n], i) => `<button data-a="abaLook" data-v="${i}" class="${(UI.aba || 0) === i ? "on" : ""}" aria-pressed="${(UI.aba || 0) === i}">${n}</button>`).join("")}</div><div class="vitrine">${ab[1].map(([n, i]) => `<h4>${n}${NOMEOPC[i] ? ` <span>${NOMEOPC[i][L[i]]}</span>` : ""}</h4><div class="ops">${opc(i)}</div>`).join("")}</div></div></div>`;
 }
 const DECO0 = { a: [[0, "financas", 212, 196], [11, "financas", 345, 196]], b: [[13, "saude", 250, 34], [6, "torcida", 60, 196]], c: [[2, "futebol", 372, 196]] };
 function inicio() {
