@@ -1,4 +1,4 @@
-// Servidor das salas do Jogo Comprado (Cloudflare Workers + Durable Objects).
+// Servidor das salas do Traíra FC (Cloudflare Workers + Durable Objects). O nome segue o do Jogo Comprado para usar o mesmo servidor.
 // O Cloudflare lê este arquivo quando o repositório está ligado em Workers & Pages.
 {
   "name": "jogo-comprado-salas",

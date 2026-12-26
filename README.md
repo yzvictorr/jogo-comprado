@@ -1,56 +1,51 @@
-# Jogo Comprado 🕵️💰
+# Traíra FC 🐟
 
-O jogo de blefe do futebol. Todo mundo joga no mesmo time, mas alguns foram comprados pela máfia das apostas. Online, cada um no próprio celular. De 4 a 16 jogadores por sala.
+Tem gente comprada no seu time. Jogo online de traição e futebol, cada pessoa no próprio celular, de 4 a 16 por sala.
 
 🌐 **Jogar:** https://jogo-comprado.vercel.app
 
-🧱 **Todos os jogos da turma:** https://central-da-resenha.vercel.app (o botão no topo da página inicial leva até lá)
+O **Jogo Comprado** agora faz parte do Traíra FC, com as mesmas regras. O segundo modo, **Rebaixados**, está pronto no código e aparece como **Em breve**.
 
-## Como funciona
-- O anfitrião escolhe o clube que a turma vai defender (40 clubes das Séries A e B).
-- Um jogador é sorteado como **técnico**. Todo mundo sabe quem é, e ele nunca é vendido.
-- Os outros recebem uma **posição** fixa num time de 11 (4-3-3) e um papel em segredo. A maioria tem **ficha limpa**, mas alguns estão **vendidos**: 1 com 4 ou 5 jogadores, 2 com 6 ou 7, 3 com 8 a 10. Os vendidos sabem quem são os comparsas.
-- A temporada tem até 5 jogos. Em cada um:
-  1. O **técnico** escolhe quem da galera é **titular**. Cada um joga na sua posição, e as outras vagas dos 11 ficam com jogadores do clube. Quem não foi escalado vai pro banco.
-  2. O elenco **vota** para aprovar ou vetar. Os votos ficam à mostra. Se a maioria vetar, o técnico escala de novo.
-  3. Com a escalação aprovada, cada titular escolhe em segredo: **jogar pra ganhar** ou **entregar o jogo**. Só os vendidos podem entregar.
-  4. A partida passa ao vivo, com placar de TV. Uma entrega basta pra perder. O **lance suspeito** mostra só o setor (goleiro, defesa, meio-campo ou ataque), nunca o nome. Com 8 jogadores ou mais, o 4º jogo só é perdido com 2 entregas.
-  5. **Reunião no vestiário**: súmula, titulares, votos revelados um por um e hora de usar as funções.
+🧱 **Todos os jogos da turma:** https://central-da-resenha.vercel.app
 
-## Funções das posições (opcional)
-Cada setor tem um poder para usar uma vez na temporada:
-- 🧤 **Paredão** (goleiro titular): anula a primeira entrega do jogo.
-- 🛡️ **Marcação** (defesa): na reunião, vê em segredo se alguém do último jogo entregou.
-- 🔎 **Leitura de jogo** (meio-campo): descobre em segredo se tem pelo menos um vendido entre duas pessoas.
-- ⚡ **Pênalti decisivo** (ataque titular): se o time perder por uma entrega só, cobra um pênalti com 50% de chance de virar.
+## A sala
+- **Modo:** Jogo Comprado (4 a 16 pessoas). O Rebaixados (5 a 16) aparece na sala como "Em breve".
+- **Clube:** um dos 40 clubes das Séries A e B ou um clube inventado, com nome e cores da turma.
+- **Personagem:** cada pessoa monta o seu (pele, cabelo, acessório, uniforme e comemoração). Ele aparece no campo, na sede, no fim e na imagem do grupo.
+- **Decoração:** cada pessoa coloca até 3 objetos nas salas da sede e pode mudar a cor das paredes.
 
-Os vendidos também têm funções, e podem mentir sobre o que viram.
+## Modo Jogo Comprado
+- Uma pessoa é o **técnico**, que todo mundo conhece e nunca é vendido. As outras recebem uma posição e um papel secreto: **ficha limpa** ou **vendido**.
+- A temporada tem até 5 jogos. Em cada um, o técnico escala, o elenco aprova ou veta, os titulares decidem em segredo se jogam pra ganhar ou entregam (só os vendidos podem), a partida passa ao vivo e a turma conversa na reunião.
+- As vagas que sobram no time ficam com jogadores reais do clube. Eles nunca são vendidos nem aparecem nas manchetes.
+- O time vence com **3 vitórias**. Os vendidos vencem com **3 derrotas** ou **5 vetos seguidos**.
+- Com 8 pessoas ou mais, o 4º jogo só é perdido com 2 entregas.
 
-## Como vencer
-- O time é campeão com **3 vitórias**.
-- Os vendidos vencem com **3 derrotas** ou com **5 escalações vetadas seguidas** (o elenco racha).
+Opcionais:
+- **Funções das posições:** Paredão, Marcação, Leitura de jogo e Pênalti decisivo, uma vez por temporada.
+- **Olheiro:** sabe quem são os vendidos. Se o time for campeão, os vendidos podem anular o título acertando quem é o olheiro.
+- **Manchete do jornal:** diz se há vendido entre duas pessoas. Os vendidos podem plantar até 2 mentiras.
+- **CPI das apostas:** se a máfia vencer, o técnico vira o placar se apontar todos os vendidos.
 
-## Olheiro e delação (opcional)
-Um jogador de ficha limpa é o **olheiro** e sabe quem são os vendidos, mas precisa disfarçar. Se o time for campeão, os vendidos têm uma última chance: apontar quem é o olheiro. Se acertarem, o título é anulado.
+No fim, o **Replay da máfia** conta jogo a jogo quem entregou, quem mentiu e quem desconfiou.
 
-## Manchete do jornal (opcional)
-Depois de cada jogo, todo mundo sugere em segredo duas pessoas. O jornal sorteia uma das sugestões e publica se tem vendido entre elas. Os vendidos podem plantar até **2 mentiras** por temporada: a notícia sai ao contrário. A tela final mostra quais eram falsas.
-
-## CPI das apostas (opcional)
-Se a máfia vencer, o técnico abre a CPI e aponta os vendidos. Se acertar **todos**, o time vira o placar.
-
-## Opções da sala
-Clube da turma, olheiro, funções das posições, manchete do jornal, CPI, tempo para escalar (60 s, 90 s ou 2 min) e tempo de reunião no vestiário (45, 60 ou 90 s).
+## Modo Rebaixados (em breve)
+- A turma inteira cuida do mesmo clube, que começa em 17º, e tem algumas rodadas para não cair.
+- Cada pessoa trabalha em um setor: **Finanças, Futebol, Saúde ou Torcida**. A cada rodada aparece um problema para resolver, com caixa limitado.
+- O estado dos setores pesa no resultado do jogo, e a sede vai quebrando ou melhorando na tela.
+- Pode haver **traidor** na diretoria sabotando em segredo. Nas reuniões, a turma vota em quem suspeita.
+- Os adversários são os clubes reais da Série A.
 
 ## Extras
-Modo claro e escuro, modo streamer (esconde o código da sala e o seu papel), QR code para entrar, revanche com um toque, prêmios da partida (Ator do ano, Olho de águia, Pé-quente…) e imagem do resultado para compartilhar.
-
-## Fim da partida
-Depois da contagem, a tela cheia mostra quem venceu: a máfia, com chuva de notas, ou o time, com o troféu. A abertura da CPI também tem a sua cena.
-
-**Replay da máfia:** na tela final, um botão abre a "câmera do vestiário" e conta a temporada jogo a jogo: quem entregou, quem estava vendido e disfarçou, quem votou contra a escalação, quem usou a função da posição e quem plantou cada mentira no jornal. No desfecho aparecem as entregas e mentiras de cada vendido, a delação e o palpite da CPI. Esses segredos só saem do servidor quando a temporada acaba, então nada muda durante a partida.
-
-No fim da partida, o botão **Mandar o resultado no WhatsApp** gera uma imagem com quem era quem e o placar de cada jogo. Na primeira partida, dicas curtas aparecem na hora certa (dá para desligar).
+Convite por link ou QR code, chat, modo streamer (esconde o código e o papel), dicas na primeira partida, revanche com um toque, prêmios e imagem do resultado para o grupo.
 
 ## Logo
-Uma pasta de investigação com a foto do camisa 10 e o carimbo "VENDIDO", também na página inicial. O desenho fica em `src/app.js` (`MARCA` e `LOGO`) e os ícones em `src/icons/` e `docs/`.
+Uma traíra com faixa de capitão e uma nota na boca. A marca fica em `src/marca.svg` e o ícone em `src/logo.svg`, com as versões em PNG em `src/icons/`.
+
+## Para mexer no código
+- `src/`: tudo o que se edita. `python build.py` gera `docs/index.html` (o site) e `server/worker.js` (as salas). Não edite os gerados à mão.
+- `src/comprado.js` e `src/rebaixados.js`: regras de cada modo. `src/engine.js`: a sala, comum aos dois.
+- `src/sede.js` e `src/itens.js`: desenho da sede, do campo e dos objetos.
+- Modos em breve: a lista `EM_BREVE`, em `src/clubes.js`, bloqueia o modo no site e no servidor. Para liberar o Rebaixados, tire-o da lista.
+- Testes: `node tests/sala.js`, `node tests/comprado.js 200` e `node tests/rebaixados.js 20 10`.
+- O site fica na Vercel (pasta `docs`) e as salas no Cloudflare Workers (`wrangler.jsonc`). O servidor continua com o nome `jogo-comprado-salas`.

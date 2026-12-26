@@ -1,6 +1,6 @@
 {
- "name": "Jogo Comprado",
- "short_name": "Jogo Comprado",
+ "name": "Traíra FC",
+ "short_name": "Traíra FC",
  "icons": [
   {
    "src": "icon-192.png",
@@ -13,8 +13,8 @@
    "type": "image/png"
   }
  ],
- "theme_color": "#0d0b10",
- "background_color": "#0d0b10",
+ "theme_color": "#2f7f93",
+ "background_color": "#2f7f93",
  "display": "standalone",
  "start_url": "./"
 }

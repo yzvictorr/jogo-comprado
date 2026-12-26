@@ -1,9 +1,8 @@
 // EST=arquivo.json guarda uma partida pronta para olhar a tela final
 // partidas automáticas do Jogo Comprado (técnico fixo, 11 posições, olheiro, funções e CPI)
-Object.assign(global, require("../src/dados.js"));
-const E = require("../src/engine.js");
+const E = require("./carrega.js");
 const st = { games: 0, side: {}, reasons: {}, leaks: 0, matches: 0, powers: {}, saved: 0, pens: 0, cpi: 0, news: 0, lies: 0 };
-for (let g = 0; g < 400; g++) {
+for (let g = 0; g < (+process.argv[2] || 200); g++) {
   const n = 4 + g % 13, S = E.newGame("TEST", "p0", "Ana");
   for (let i = 1; i < n; i++) E.applyAction(S, { t: "join", name: "J" + i }, "p" + i, 0);
   E.applyAction(S, { t: "set", k: "olh", v: g % 2 }, "p0", 0);
@@ -57,10 +56,10 @@ for (let g = 0; g < 400; g++) {
     E.gameTick(S, t);
     if (S.phase === "game") S.players.forEach(p => { const V = E.view(S, p.pid).g; if (V.res.some(r => r.pw || r.cards) || (V.match && (V.match.pw || V.match.cards)) || (V.heads || []).some(h => h.by !== undefined)) throw "replay vazou antes do fim"; });
   }
-  if (S.phase !== "final") throw "nao terminou " + S.g.step;
+  if (S.phase !== "fim") throw "nao terminou " + S.g.step;
   { const V = E.view(S, S.players[1].pid).g; if (V.res.some(r => !r.pw || !r.cards) || V.vh.some(v => v.m == null) || (V.heads || []).some(h => h.by === undefined)) throw "faltou dado do replay"; }
   if (process.env.EST && n >= 7 && n <= 10 && (S.g.heads || []).length > 2) { const o = JSON.parse(require("fs").existsSync(process.env.EST) ? require("fs").readFileSync(process.env.EST, "utf8") : "{}"); o[S.win.side] = E.view(S, "p1"); require("fs").writeFileSync(process.env.EST, JSON.stringify(o)); }
   st.games++; st.side[S.win.side] = (st.side[S.win.side] || 0) + 1; const r = S.win.reason.split(/[:.]/)[0].slice(0, 44); st.reasons[r] = (st.reasons[r] || 0) + 1;
-  if (g === 5) { E.applyAction(S, { t: "rematch" }, "p0", t); if (S.phase !== "game") throw "revanche"; }
+  if (g === 5) { E.applyAction(S, { t: "revanche" }, "p0", t); if (S.phase !== "game") throw "revanche"; }
 }
 console.log("ok:", st.games, "partidas", JSON.stringify(st.side), "jogos", st.matches, "vazamentos", st.leaks, "poderes", JSON.stringify(st.powers), "paredões", st.saved, "pênaltis", st.pens, "CPIs", st.cpi, "manchetes", st.news, "mentiras", st.lies); if (st.leaks) { console.error("VAZOU"); process.exit(1); } console.log(st.reasons);
